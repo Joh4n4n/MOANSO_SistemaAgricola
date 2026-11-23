@@ -41,6 +41,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="SubinspeccionyTratamiento\AplicacionTratamiento.cs" />
+    <Compile Include="SubinspeccionyTratamiento\DocumentoAplicacion.cs" />
+    <Compile Include="SubinspeccionyTratamiento\FichaModulo.cs" />
+    <Compile Include="SubinspeccionyTratamiento\InformeDesviacion.cs" />
+    <Compile Include="SubinspeccionyTratamiento\InspeccionFitosanitaria.cs" />
+    <Compile Include="SubinspeccionyTratamiento\ObservacionCampo.cs" />
+    <Compile Include="SubinspeccionyTratamiento\PreparacionAplicacion.cs" />
+    <Compile Include="SubinspeccionyTratamiento\SeguimientoAplicacion.cs" />
+    <Compile Include="SubinspeccionyTratamiento\SolicitudCorreccion.cs" />
+    <Compile Include="SubinspeccionyTratamiento\Tratamiento.cs" />
     <Compile Include="Sub Seguimiento\CaracteristicasEvaluacion.cs" />
     <Compile Include="Sub Seguimiento\Desviacion.cs" />
     <Compile Include="Sub Seguimiento\EvaluacionModulo.cs" />

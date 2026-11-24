@@ -16,5 +16,10 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
         {
             InitializeComponent();
         }
+
+        private void lbTipoIncidencia_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

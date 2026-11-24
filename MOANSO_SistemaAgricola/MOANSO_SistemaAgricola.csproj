@@ -54,23 +54,33 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Sub SeguimientoForms\SeguiDesviaciones.cs" />
+    <Compile Include="Sub SeguimientoForms\SeguiDesviaciones.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Sub SeguimientoForms\SeguiDesviaciones.Designer.cs">
       <DependentUpon>SeguiDesviaciones.cs</DependentUpon>
     </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiEvaluacion.cs" />
+    <Compile Include="Sub SeguimientoForms\SeguiEvaluacion.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Sub SeguimientoForms\SeguiEvaluacion.Designer.cs">
       <DependentUpon>SeguiEvaluacion.cs</DependentUpon>
     </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiModuloMantenedor.cs" />
+    <Compile Include="Sub SeguimientoForms\SeguiModuloMantenedor.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Sub SeguimientoForms\SeguiModuloMantenedor.Designer.cs">
       <DependentUpon>SeguiModuloMantenedor.cs</DependentUpon>
     </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiPlantaMantenedor.cs" />
+    <Compile Include="Sub SeguimientoForms\SeguiPlantaMantenedor.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Sub SeguimientoForms\SeguiPlantaMantenedor.Designer.cs">
       <DependentUpon>SeguiPlantaMantenedor.cs</DependentUpon>
     </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiProgramacion.cs" />
+    <Compile Include="Sub SeguimientoForms\SeguiProgramacion.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Sub SeguimientoForms\SeguiProgramacion.Designer.cs">
       <DependentUpon>SeguiProgramacion.cs</DependentUpon>
     </Compile>
@@ -86,6 +96,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Sub SeguimientoForms\SeguiDesviaciones.resx">
+      <DependentUpon>SeguiDesviaciones.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

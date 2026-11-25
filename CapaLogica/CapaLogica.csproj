@@ -41,6 +41,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="log Sub Seguimiento\logDesviacionesSeguimiento.cs" />
+    <Compile Include="log Sub Seguimiento\logEvaluacionModuloSeguimiento.cs" />
+    <Compile Include="log Sub Seguimiento\logCaracteristicasEvaluacionSeguimiento.cs" />
+    <Compile Include="log Sub Seguimiento\logPlantaSeguimiento.cs" />
+    <Compile Include="log Sub Seguimiento\logModuloSeguimiento.cs" />
+    <Compile Include="log Sub Seguimiento\logTipoIncidenciaSeguimiento.cs" />
     <Compile Include="log Sub Seguimiento\logProgramacionSeguimiento.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

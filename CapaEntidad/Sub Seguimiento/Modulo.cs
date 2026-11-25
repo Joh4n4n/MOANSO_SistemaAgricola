@@ -10,7 +10,7 @@ namespace CapaEntidad
     {
         public int idModulo {  get; set; }
 
-        public int Codigo { get; set; }
+        public string Codigo { get; set; }
 
         public string NombreModulo  { get; set; }
 

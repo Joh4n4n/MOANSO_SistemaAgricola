@@ -42,6 +42,8 @@
             this.cbFiltrarTipo = new System.Windows.Forms.ComboBox();
             this.btnRefrescarr = new System.Windows.Forms.Button();
             this.lbFiltrartipo = new System.Windows.Forms.Label();
+            this.lbEvaluacionDesviaciones = new System.Windows.Forms.Label();
+            this.cbEvaluacionDesvia = new System.Windows.Forms.ComboBox();
             this.gpNewDesvia.SuspendLayout();
             this.gbDesviaRegis.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgvSeguiDesviaciones)).BeginInit();
@@ -49,6 +51,8 @@
             // 
             // gpNewDesvia
             // 
+            this.gpNewDesvia.Controls.Add(this.cbEvaluacionDesvia);
+            this.gpNewDesvia.Controls.Add(this.lbEvaluacionDesviaciones);
             this.gpNewDesvia.Controls.Add(this.btnLimpiar);
             this.gpNewDesvia.Controls.Add(this.btnGuardar);
             this.gpNewDesvia.Controls.Add(this.txDescrip);
@@ -192,6 +196,23 @@
             this.lbFiltrartipo.TabIndex = 0;
             this.lbFiltrartipo.Text = "Filtrar por tipo:";
             // 
+            // lbEvaluacionDesviaciones
+            // 
+            this.lbEvaluacionDesviaciones.AutoSize = true;
+            this.lbEvaluacionDesviaciones.Location = new System.Drawing.Point(22, 112);
+            this.lbEvaluacionDesviaciones.Name = "lbEvaluacionDesviaciones";
+            this.lbEvaluacionDesviaciones.Size = new System.Drawing.Size(74, 16);
+            this.lbEvaluacionDesviaciones.TabIndex = 8;
+            this.lbEvaluacionDesviaciones.Text = "Evaluacion";
+            // 
+            // cbEvaluacionDesvia
+            // 
+            this.cbEvaluacionDesvia.FormattingEnabled = true;
+            this.cbEvaluacionDesvia.Location = new System.Drawing.Point(150, 107);
+            this.cbEvaluacionDesvia.Name = "cbEvaluacionDesvia";
+            this.cbEvaluacionDesvia.Size = new System.Drawing.Size(154, 24);
+            this.cbEvaluacionDesvia.TabIndex = 9;
+            // 
             // SeguiDesviaciones
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -226,5 +247,7 @@
         private System.Windows.Forms.ComboBox cbFiltrarTipo;
         private System.Windows.Forms.Button btnRefrescarr;
         private System.Windows.Forms.Label lbFiltrartipo;
+        private System.Windows.Forms.Label lbEvaluacionDesviaciones;
+        private System.Windows.Forms.ComboBox cbEvaluacionDesvia;
     }
 }

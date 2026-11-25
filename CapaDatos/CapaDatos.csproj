@@ -90,6 +90,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Conexion.cs" />
+    <Compile Include="dat Sub Seguimiento\datDesviacionesSeguimiento.cs" />
+    <Compile Include="dat Sub Seguimiento\datEvaluacionModuloSeguimiento.cs" />
+    <Compile Include="dat Sub Seguimiento\datCaracteristicasEvaluacionSeguimiento.cs" />
+    <Compile Include="dat Sub Seguimiento\datTipoIncidenciaSeguimiento.cs" />
+    <Compile Include="dat Sub Seguimiento\datPlantaSeguimiento.cs" />
+    <Compile Include="dat Sub Seguimiento\datModuloSeguimiento.cs" />
     <Compile Include="dat Sub Seguimiento\datProgramacionSeguimiento.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

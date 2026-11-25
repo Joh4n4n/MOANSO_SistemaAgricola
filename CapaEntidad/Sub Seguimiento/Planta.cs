@@ -10,10 +10,10 @@ namespace CapaEntidad
     {
         public int idPlanta { get; set; }
 
-        public int codigoPlanta {  get; set; }
+        public string codigoPlanta {  get; set; }
 
         public string NombreComun { get; set; }
         public string Variedad { get; set; }
-        public bool Activo { get; set; }
+        public string Activo { get; set; }
     }
 }

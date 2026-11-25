@@ -14,7 +14,6 @@ namespace CapaEntidad
 
         public string observaciones { get; set; }
 
-        public DateTime fecEvaluacion { get; set; }
         public int PlantasEvaluadas { get; set; }
         public int PlantasAfectadas { get; set; }
         public int Perdidas { get; set; }

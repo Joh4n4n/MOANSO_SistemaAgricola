@@ -102,6 +102,9 @@
     <EmbeddedResource Include="Sub SeguimientoForms\SeguiEvaluacion.resx">
       <DependentUpon>SeguiEvaluacion.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Sub SeguimientoForms\SeguiProgramacion.resx">
+      <DependentUpon>SeguiProgramacion.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

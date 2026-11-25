@@ -29,22 +29,22 @@
         private void InitializeComponent()
         {
             this.gpNewDesvia = new System.Windows.Forms.GroupBox();
-            this.gbDesviaRegis = new System.Windows.Forms.GroupBox();
-            this.lbTipoIncidencia = new System.Windows.Forms.Label();
-            this.lbFecha = new System.Windows.Forms.Label();
-            this.lbDescripcion = new System.Windows.Forms.Label();
-            this.cbtipoInci = new System.Windows.Forms.ComboBox();
-            this.dtpFechaDesvi = new System.Windows.Forms.DateTimePicker();
-            this.txDescrip = new System.Windows.Forms.TextBox();
-            this.btnGuardar = new System.Windows.Forms.Button();
             this.btnLimpiar = new System.Windows.Forms.Button();
-            this.lbFiltrartipo = new System.Windows.Forms.Label();
-            this.btnRefrescarr = new System.Windows.Forms.Button();
+            this.btnGuardar = new System.Windows.Forms.Button();
+            this.txDescrip = new System.Windows.Forms.TextBox();
+            this.dtpFechaDesvi = new System.Windows.Forms.DateTimePicker();
+            this.cbtipoInci = new System.Windows.Forms.ComboBox();
+            this.lbDescripcion = new System.Windows.Forms.Label();
+            this.lbFecha = new System.Windows.Forms.Label();
+            this.lbTipoIncidencia = new System.Windows.Forms.Label();
+            this.gbDesviaRegis = new System.Windows.Forms.GroupBox();
+            this.dtgvSeguiDesviaciones = new System.Windows.Forms.DataGridView();
             this.cbFiltrarTipo = new System.Windows.Forms.ComboBox();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.btnRefrescarr = new System.Windows.Forms.Button();
+            this.lbFiltrartipo = new System.Windows.Forms.Label();
             this.gpNewDesvia.SuspendLayout();
             this.gbDesviaRegis.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtgvSeguiDesviaciones)).BeginInit();
             this.SuspendLayout();
             // 
             // gpNewDesvia
@@ -64,46 +64,39 @@
             this.gpNewDesvia.TabStop = false;
             this.gpNewDesvia.Text = "Nueva Desviación";
             // 
-            // gbDesviaRegis
+            // btnLimpiar
             // 
-            this.gbDesviaRegis.Controls.Add(this.dataGridView1);
-            this.gbDesviaRegis.Controls.Add(this.cbFiltrarTipo);
-            this.gbDesviaRegis.Controls.Add(this.btnRefrescarr);
-            this.gbDesviaRegis.Controls.Add(this.lbFiltrartipo);
-            this.gbDesviaRegis.Location = new System.Drawing.Point(385, 26);
-            this.gbDesviaRegis.Name = "gbDesviaRegis";
-            this.gbDesviaRegis.Size = new System.Drawing.Size(403, 412);
-            this.gbDesviaRegis.TabIndex = 1;
-            this.gbDesviaRegis.TabStop = false;
-            this.gbDesviaRegis.Text = "Desviaciones Registradas";
+            this.btnLimpiar.Location = new System.Drawing.Point(193, 374);
+            this.btnLimpiar.Name = "btnLimpiar";
+            this.btnLimpiar.Size = new System.Drawing.Size(110, 23);
+            this.btnLimpiar.TabIndex = 7;
+            this.btnLimpiar.Text = "Limpiar";
+            this.btnLimpiar.UseVisualStyleBackColor = true;
             // 
-            // lbTipoIncidencia
+            // btnGuardar
             // 
-            this.lbTipoIncidencia.AutoSize = true;
-            this.lbTipoIncidencia.Location = new System.Drawing.Point(21, 62);
-            this.lbTipoIncidencia.Name = "lbTipoIncidencia";
-            this.lbTipoIncidencia.Size = new System.Drawing.Size(118, 16);
-            this.lbTipoIncidencia.TabIndex = 0;
-            this.lbTipoIncidencia.Text = "Tipo de Incidencia";
-            this.lbTipoIncidencia.Click += new System.EventHandler(this.lbTipoIncidencia_Click);
+            this.btnGuardar.Location = new System.Drawing.Point(37, 374);
+            this.btnGuardar.Name = "btnGuardar";
+            this.btnGuardar.Size = new System.Drawing.Size(110, 23);
+            this.btnGuardar.TabIndex = 6;
+            this.btnGuardar.Text = "Guardar";
+            this.btnGuardar.UseVisualStyleBackColor = true;
             // 
-            // lbFecha
+            // txDescrip
             // 
-            this.lbFecha.AutoSize = true;
-            this.lbFecha.Location = new System.Drawing.Point(21, 153);
-            this.lbFecha.Name = "lbFecha";
-            this.lbFecha.Size = new System.Drawing.Size(45, 16);
-            this.lbFecha.TabIndex = 1;
-            this.lbFecha.Text = "Fecha";
+            this.txDescrip.Location = new System.Drawing.Point(16, 230);
+            this.txDescrip.Multiline = true;
+            this.txDescrip.Name = "txDescrip";
+            this.txDescrip.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txDescrip.Size = new System.Drawing.Size(287, 129);
+            this.txDescrip.TabIndex = 5;
             // 
-            // lbDescripcion
+            // dtpFechaDesvi
             // 
-            this.lbDescripcion.AutoSize = true;
-            this.lbDescripcion.Location = new System.Drawing.Point(21, 200);
-            this.lbDescripcion.Name = "lbDescripcion";
-            this.lbDescripcion.Size = new System.Drawing.Size(79, 16);
-            this.lbDescripcion.TabIndex = 2;
-            this.lbDescripcion.Text = "Descripción";
+            this.dtpFechaDesvi.Location = new System.Drawing.Point(104, 148);
+            this.dtpFechaDesvi.Name = "dtpFechaDesvi";
+            this.dtpFechaDesvi.Size = new System.Drawing.Size(200, 22);
+            this.dtpFechaDesvi.TabIndex = 4;
             // 
             // cbtipoInci
             // 
@@ -117,57 +110,56 @@
             this.cbtipoInci.Size = new System.Drawing.Size(154, 24);
             this.cbtipoInci.TabIndex = 3;
             // 
-            // dtpFechaDesvi
+            // lbDescripcion
             // 
-            this.dtpFechaDesvi.Location = new System.Drawing.Point(104, 148);
-            this.dtpFechaDesvi.Name = "dtpFechaDesvi";
-            this.dtpFechaDesvi.Size = new System.Drawing.Size(200, 22);
-            this.dtpFechaDesvi.TabIndex = 4;
+            this.lbDescripcion.AutoSize = true;
+            this.lbDescripcion.Location = new System.Drawing.Point(21, 200);
+            this.lbDescripcion.Name = "lbDescripcion";
+            this.lbDescripcion.Size = new System.Drawing.Size(79, 16);
+            this.lbDescripcion.TabIndex = 2;
+            this.lbDescripcion.Text = "Descripción";
             // 
-            // txDescrip
+            // lbFecha
             // 
-            this.txDescrip.Location = new System.Drawing.Point(16, 230);
-            this.txDescrip.Multiline = true;
-            this.txDescrip.Name = "txDescrip";
-            this.txDescrip.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txDescrip.Size = new System.Drawing.Size(287, 129);
-            this.txDescrip.TabIndex = 5;
+            this.lbFecha.AutoSize = true;
+            this.lbFecha.Location = new System.Drawing.Point(21, 153);
+            this.lbFecha.Name = "lbFecha";
+            this.lbFecha.Size = new System.Drawing.Size(45, 16);
+            this.lbFecha.TabIndex = 1;
+            this.lbFecha.Text = "Fecha";
             // 
-            // btnGuardar
+            // lbTipoIncidencia
             // 
-            this.btnGuardar.Location = new System.Drawing.Point(37, 374);
-            this.btnGuardar.Name = "btnGuardar";
-            this.btnGuardar.Size = new System.Drawing.Size(110, 23);
-            this.btnGuardar.TabIndex = 6;
-            this.btnGuardar.Text = "Guardar";
-            this.btnGuardar.UseVisualStyleBackColor = true;
+            this.lbTipoIncidencia.AutoSize = true;
+            this.lbTipoIncidencia.Location = new System.Drawing.Point(21, 62);
+            this.lbTipoIncidencia.Name = "lbTipoIncidencia";
+            this.lbTipoIncidencia.Size = new System.Drawing.Size(118, 16);
+            this.lbTipoIncidencia.TabIndex = 0;
+            this.lbTipoIncidencia.Text = "Tipo de Incidencia";
+            this.lbTipoIncidencia.Click += new System.EventHandler(this.lbTipoIncidencia_Click);
             // 
-            // btnLimpiar
+            // gbDesviaRegis
             // 
-            this.btnLimpiar.Location = new System.Drawing.Point(193, 374);
-            this.btnLimpiar.Name = "btnLimpiar";
-            this.btnLimpiar.Size = new System.Drawing.Size(110, 23);
-            this.btnLimpiar.TabIndex = 7;
-            this.btnLimpiar.Text = "Limpiar";
-            this.btnLimpiar.UseVisualStyleBackColor = true;
+            this.gbDesviaRegis.Controls.Add(this.dtgvSeguiDesviaciones);
+            this.gbDesviaRegis.Controls.Add(this.cbFiltrarTipo);
+            this.gbDesviaRegis.Controls.Add(this.btnRefrescarr);
+            this.gbDesviaRegis.Controls.Add(this.lbFiltrartipo);
+            this.gbDesviaRegis.Location = new System.Drawing.Point(385, 26);
+            this.gbDesviaRegis.Name = "gbDesviaRegis";
+            this.gbDesviaRegis.Size = new System.Drawing.Size(403, 412);
+            this.gbDesviaRegis.TabIndex = 1;
+            this.gbDesviaRegis.TabStop = false;
+            this.gbDesviaRegis.Text = "Desviaciones Registradas";
             // 
-            // lbFiltrartipo
+            // dtgvSeguiDesviaciones
             // 
-            this.lbFiltrartipo.AutoSize = true;
-            this.lbFiltrartipo.Location = new System.Drawing.Point(6, 39);
-            this.lbFiltrartipo.Name = "lbFiltrartipo";
-            this.lbFiltrartipo.Size = new System.Drawing.Size(91, 16);
-            this.lbFiltrartipo.TabIndex = 0;
-            this.lbFiltrartipo.Text = "Filtrar por tipo:";
-            // 
-            // btnRefrescarr
-            // 
-            this.btnRefrescarr.Location = new System.Drawing.Point(275, 40);
-            this.btnRefrescarr.Name = "btnRefrescarr";
-            this.btnRefrescarr.Size = new System.Drawing.Size(75, 23);
-            this.btnRefrescarr.TabIndex = 1;
-            this.btnRefrescarr.Text = "Refrescar";
-            this.btnRefrescarr.UseVisualStyleBackColor = true;
+            this.dtgvSeguiDesviaciones.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dtgvSeguiDesviaciones.Location = new System.Drawing.Point(8, 75);
+            this.dtgvSeguiDesviaciones.Name = "dtgvSeguiDesviaciones";
+            this.dtgvSeguiDesviaciones.RowHeadersWidth = 51;
+            this.dtgvSeguiDesviaciones.RowTemplate.Height = 24;
+            this.dtgvSeguiDesviaciones.Size = new System.Drawing.Size(389, 322);
+            this.dtgvSeguiDesviaciones.TabIndex = 9;
             // 
             // cbFiltrarTipo
             // 
@@ -182,15 +174,23 @@
             this.cbFiltrarTipo.Size = new System.Drawing.Size(154, 24);
             this.cbFiltrarTipo.TabIndex = 8;
             // 
-            // dataGridView1
+            // btnRefrescarr
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(8, 75);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(389, 322);
-            this.dataGridView1.TabIndex = 9;
+            this.btnRefrescarr.Location = new System.Drawing.Point(275, 40);
+            this.btnRefrescarr.Name = "btnRefrescarr";
+            this.btnRefrescarr.Size = new System.Drawing.Size(75, 23);
+            this.btnRefrescarr.TabIndex = 1;
+            this.btnRefrescarr.Text = "Refrescar";
+            this.btnRefrescarr.UseVisualStyleBackColor = true;
+            // 
+            // lbFiltrartipo
+            // 
+            this.lbFiltrartipo.AutoSize = true;
+            this.lbFiltrartipo.Location = new System.Drawing.Point(6, 39);
+            this.lbFiltrartipo.Name = "lbFiltrartipo";
+            this.lbFiltrartipo.Size = new System.Drawing.Size(91, 16);
+            this.lbFiltrartipo.TabIndex = 0;
+            this.lbFiltrartipo.Text = "Filtrar por tipo:";
             // 
             // SeguiDesviaciones
             // 
@@ -200,12 +200,12 @@
             this.Controls.Add(this.gbDesviaRegis);
             this.Controls.Add(this.gpNewDesvia);
             this.Name = "SeguiDesviaciones";
-            this.Text = "Form1";
+            this.Text = "Desviaciones";
             this.gpNewDesvia.ResumeLayout(false);
             this.gpNewDesvia.PerformLayout();
             this.gbDesviaRegis.ResumeLayout(false);
             this.gbDesviaRegis.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtgvSeguiDesviaciones)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -222,7 +222,7 @@
         private System.Windows.Forms.TextBox txDescrip;
         private System.Windows.Forms.DateTimePicker dtpFechaDesvi;
         private System.Windows.Forms.Button btnLimpiar;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dtgvSeguiDesviaciones;
         private System.Windows.Forms.ComboBox cbFiltrarTipo;
         private System.Windows.Forms.Button btnRefrescarr;
         private System.Windows.Forms.Label lbFiltrartipo;

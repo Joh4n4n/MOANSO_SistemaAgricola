@@ -16,5 +16,14 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
         {
             InitializeComponent();
         }
+
+
+
+
+
+        private void btnLimpiarPro_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

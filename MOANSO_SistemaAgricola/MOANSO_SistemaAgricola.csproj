@@ -102,6 +102,9 @@
     <EmbeddedResource Include="Sub SeguimientoForms\SeguiEvaluacion.resx">
       <DependentUpon>SeguiEvaluacion.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Sub SeguimientoForms\SeguiModuloMantenedor.resx">
+      <DependentUpon>SeguiModuloMantenedor.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Sub SeguimientoForms\SeguiProgramacion.resx">
       <DependentUpon>SeguiProgramacion.cs</DependentUpon>
     </EmbeddedResource>

@@ -10,6 +10,11 @@ namespace CapaLogica.log_Sub_Seguimiento
 {
     public class logTipoIncidenciaSeguimiento
     {
+        private static readonly logTipoIncidenciaSeguimiento _instancia = new logTipoIncidenciaSeguimiento();
+        public static logTipoIncidenciaSeguimiento Instancia
+        {
+            get { return _instancia; }
+        }
         public List<TipoIncidencia> ListarTiposIncidencia()
         {
             return datTipoIncidenciaSeguimiento.Instancia.ListarTiposIncidencia();

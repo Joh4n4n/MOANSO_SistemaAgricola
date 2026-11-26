@@ -1,8 +1,5 @@
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props"
-          Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
-
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -15,7 +12,6 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
-
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugSymbols>true</DebugSymbols>
@@ -26,7 +22,6 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
-
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugType>pdbonly</DebugType>
@@ -36,7 +31,6 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
-
   <!-- REFERENCIAS -->
   <ItemGroup>
     <Reference Include="System" />
@@ -51,49 +45,41 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
   </ItemGroup>
-
   <!-- ARCHIVOS C# DEL PROYECTO -->
   <ItemGroup>
-
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
-
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-
     <!-- FORMULARIOS DE TRASPLANTES -->
-    <Compile Include="Sub_TrasplanteFroms\Pantalla4.cs">
+    <Compile Include="Sub Trasplante Froms\Pantalla4.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Sub_TrasplanteFroms\Pantalla4.Designer.cs">
+    <Compile Include="Sub Trasplante Froms\Pantalla4.Designer.cs">
       <DependentUpon>Pantalla4.cs</DependentUpon>
     </Compile>
-
-    <Compile Include="Sub_TrasplanteFroms\Pantalla3.cs">
+    <Compile Include="Sub Trasplante Froms\Pantalla3.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Sub_TrasplanteFroms\Pantalla3.Designer.cs">
+    <Compile Include="Sub Trasplante Froms\Pantalla3.Designer.cs">
       <DependentUpon>Pantalla3.cs</DependentUpon>
     </Compile>
-
-    <Compile Include="Sub_TrasplanteFroms\Pantalla2.cs">
+    <Compile Include="Sub Trasplante Froms\Pantalla2.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Sub_TrasplanteFroms\Pantalla2.Designer.cs">
+    <Compile Include="Sub Trasplante Froms\Pantalla2.Designer.cs">
       <DependentUpon>Pantalla2.cs</DependentUpon>
     </Compile>
-
-    <Compile Include="Sub_TrasplanteFroms\Pantalla1.cs">
+    <Compile Include="Sub Trasplante Froms\Pantalla1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Sub_TrasplanteFroms\Pantalla1.Designer.cs">
+    <Compile Include="Sub Trasplante Froms\Pantalla1.Designer.cs">
       <DependentUpon>Pantalla1.cs</DependentUpon>
     </Compile>
-
     <!-- FORMULARIOS DE SEGUIMIENTO -->
     <Compile Include="Sub SeguimientoForms\SeguiDesviaciones.cs">
       <SubType>Form</SubType>
@@ -101,127 +87,99 @@
     <Compile Include="Sub SeguimientoForms\SeguiDesviaciones.Designer.cs">
       <DependentUpon>SeguiDesviaciones.cs</DependentUpon>
     </Compile>
-
     <Compile Include="Sub SeguimientoForms\SeguiEvaluacion.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Sub SeguimientoForms\SeguiEvaluacion.Designer.cs">
       <DependentUpon>SeguiEvaluacion.cs</DependentUpon>
     </Compile>
-
     <Compile Include="Sub SeguimientoForms\SeguiModuloMantenedor.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Sub SeguimientoForms\SeguiModuloMantenedor.Designer.cs">
       <DependentUpon>SeguiModuloMantenedor.cs</DependentUpon>
     </Compile>
-
     <Compile Include="Sub SeguimientoForms\SeguiPlantaMantenedor.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Sub SeguimientoForms\SeguiPlantaMantenedor.Designer.cs">
       <DependentUpon>SeguiPlantaMantenedor.cs</DependentUpon>
     </Compile>
-
     <Compile Include="Sub SeguimientoForms\SeguiProgramacion.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Sub SeguimientoForms\SeguiProgramacion.Designer.cs">
       <DependentUpon>SeguiProgramacion.cs</DependentUpon>
     </Compile>
-
     <!-- CONFIGURACION Y RECURSOS -->
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-
   </ItemGroup>
-
   <!-- ARCHIVOS DE RECURSOS RESX -->
   <ItemGroup>
-
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
-
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-
     <!-- RECURSOS DE TRASPLANTES -->
-    <EmbeddedResource Include="Sub_TrasplanteFroms\Pantalla1.resx">
+    <EmbeddedResource Include="Sub Trasplante Froms\Pantalla1.resx">
       <DependentUpon>Pantalla1.cs</DependentUpon>
     </EmbeddedResource>
-
-    <EmbeddedResource Include="Sub_TrasplanteFroms\Pantalla2.resx">
+    <EmbeddedResource Include="Sub Trasplante Froms\Pantalla2.resx">
       <DependentUpon>Pantalla2.cs</DependentUpon>
     </EmbeddedResource>
-
-    <EmbeddedResource Include="Sub_TrasplanteFroms\Pantalla3.resx">
+    <EmbeddedResource Include="Sub Trasplante Froms\Pantalla3.resx">
       <DependentUpon>Pantalla3.cs</DependentUpon>
     </EmbeddedResource>
-
-    <EmbeddedResource Include="Sub_TrasplanteFroms\Pantalla4.resx">
+    <EmbeddedResource Include="Sub Trasplante Froms\Pantalla4.resx">
       <DependentUpon>Pantalla4.cs</DependentUpon>
     </EmbeddedResource>
-
     <!-- RECURSOS DE SEGUIMIENTO -->
     <EmbeddedResource Include="Sub SeguimientoForms\SeguiDesviaciones.resx">
       <DependentUpon>SeguiDesviaciones.cs</DependentUpon>
     </EmbeddedResource>
-
     <EmbeddedResource Include="Sub SeguimientoForms\SeguiEvaluacion.resx">
       <DependentUpon>SeguiEvaluacion.cs</DependentUpon>
     </EmbeddedResource>
-
     <EmbeddedResource Include="Sub SeguimientoForms\SeguiModuloMantenedor.resx">
       <DependentUpon>SeguiModuloMantenedor.cs</DependentUpon>
     </EmbeddedResource>
-
     <EmbeddedResource Include="Sub SeguimientoForms\SeguiPlantaMantenedor.resx">
       <DependentUpon>SeguiPlantaMantenedor.cs</DependentUpon>
     </EmbeddedResource>
-
     <EmbeddedResource Include="Sub SeguimientoForms\SeguiProgramacion.resx">
       <DependentUpon>SeguiProgramacion.cs</DependentUpon>
     </EmbeddedResource>
-
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-
   </ItemGroup>
-
   <!-- ARCHIVOS DE CONFIGURACION -->
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-
   <!-- REFERENCIAS A OTROS PROYECTOS -->
   <ItemGroup>
-
     <ProjectReference Include="..\CapaEntidad\CapaEntidad.csproj">
       <Project>{6E576E07-34CB-475A-B767-90D99F3FC0FD}</Project>
       <Name>CapaEntidad</Name>
     </ProjectReference>
-
     <ProjectReference Include="..\CapaLogica\CapaLogica.csproj">
       <Project>{C248FDB3-785B-475B-B6CB-A02BABEBE1C4}</Project>
       <Name>CapaLogica</Name>
     </ProjectReference>
-
   </ItemGroup>
-
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-
 </Project>

@@ -10,9 +10,6 @@ namespace CapaEntidad.Sub_Seguimiento
     {
         public int IdCaracteristica {  get; set; }
 
-        public string NombreCaracteristica { get; set; }
-
-        public string Valor { get; set; }
-        public string UnidadMedida { get; set; }
+        public string Descripcion { get; set; }
     }
 }

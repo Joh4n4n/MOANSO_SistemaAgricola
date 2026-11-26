@@ -54,6 +54,7 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+<<<<<<< HEAD
     <Compile Include="Sub_TrasplanteFroms\Pantalla4.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -77,6 +78,37 @@
     </Compile>
     <Compile Include="Sub_TrasplanteFroms\Pantalla1.Designer.cs">
       <DependentUpon>Pantalla1.cs</DependentUpon>
+=======
+    <Compile Include="Sub SeguimientoForms\SeguiDesviaciones.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Sub SeguimientoForms\SeguiDesviaciones.Designer.cs">
+      <DependentUpon>SeguiDesviaciones.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Sub SeguimientoForms\SeguiEvaluacion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Sub SeguimientoForms\SeguiEvaluacion.Designer.cs">
+      <DependentUpon>SeguiEvaluacion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Sub SeguimientoForms\SeguiModuloMantenedor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Sub SeguimientoForms\SeguiModuloMantenedor.Designer.cs">
+      <DependentUpon>SeguiModuloMantenedor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Sub SeguimientoForms\SeguiPlantaMantenedor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Sub SeguimientoForms\SeguiPlantaMantenedor.Designer.cs">
+      <DependentUpon>SeguiPlantaMantenedor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Sub SeguimientoForms\SeguiProgramacion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Sub SeguimientoForms\SeguiProgramacion.Designer.cs">
+      <DependentUpon>SeguiProgramacion.cs</DependentUpon>
+>>>>>>> 4af3633e15fc2f9049a38894ebcd6a1161676f13
     </Compile>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
@@ -90,6 +122,7 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+<<<<<<< HEAD
     <EmbeddedResource Include="Sub_TrasplanteFroms\Pantalla1.resx">
       <DependentUpon>Pantalla1.cs</DependentUpon>
     </EmbeddedResource>
@@ -101,6 +134,22 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Sub_TrasplanteFroms\Pantalla4.resx">
       <DependentUpon>Pantalla4.cs</DependentUpon>
+=======
+    <EmbeddedResource Include="Sub SeguimientoForms\SeguiDesviaciones.resx">
+      <DependentUpon>SeguiDesviaciones.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sub SeguimientoForms\SeguiEvaluacion.resx">
+      <DependentUpon>SeguiEvaluacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sub SeguimientoForms\SeguiModuloMantenedor.resx">
+      <DependentUpon>SeguiModuloMantenedor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sub SeguimientoForms\SeguiPlantaMantenedor.resx">
+      <DependentUpon>SeguiPlantaMantenedor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sub SeguimientoForms\SeguiProgramacion.resx">
+      <DependentUpon>SeguiProgramacion.cs</DependentUpon>
+>>>>>>> 4af3633e15fc2f9049a38894ebcd6a1161676f13
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -114,6 +163,16 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CapaEntidad\CapaEntidad.csproj">
+      <Project>{6E576E07-34CB-475A-B767-90D99F3FC0FD}</Project>
+      <Name>CapaEntidad</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CapaLogica\CapaLogica.csproj">
+      <Project>{C248FDB3-785B-475B-B6CB-A02BABEBE1C4}</Project>
+      <Name>CapaLogica</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

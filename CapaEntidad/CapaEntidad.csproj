@@ -43,10 +43,10 @@
   <ItemGroup>
     <Compile Include="Sub Seguimiento\CaracteristicasEvaluacion.cs" />
     <Compile Include="Sub Seguimiento\Desviacion.cs" />
-    <Compile Include="Sub Seguimiento\EvaluacionModulo.cs" />
+    <Compile Include="Sub Seguimiento\EntEvaluacionModulo.cs" />
     <Compile Include="Sub Seguimiento\Modulo.cs" />
     <Compile Include="Sub Seguimiento\Planta.cs" />
-    <Compile Include="Sub Seguimiento\ProgramacionSemanal.cs" />
+    <Compile Include="Sub Seguimiento\EntProgramacionSemanal.cs" />
     <Compile Include="Sub Seguimiento\TipoIncidencia.cs" />
     <Compile Include="Trasplante.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

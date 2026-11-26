@@ -42,13 +42,13 @@
             this.lbNombreModu = new System.Windows.Forms.Label();
             this.lbCodigoMo = new System.Windows.Forms.Label();
             this.dbListadoModulo = new System.Windows.Forms.GroupBox();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgvMantModulo = new System.Windows.Forms.DataGridView();
             this.btnBuscarModulo = new System.Windows.Forms.Button();
-            this.txBuscarporCodigo = new System.Windows.Forms.TextBox();
+            this.txBuscarporCodigoo = new System.Windows.Forms.TextBox();
             this.lbBuscarporCodigo = new System.Windows.Forms.Label();
             this.gbDetalleModulo.SuspendLayout();
             this.dbListadoModulo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvMantModulo)).BeginInit();
             this.SuspendLayout();
             // 
             // gbDetalleModulo
@@ -180,9 +180,9 @@
             // 
             // dbListadoModulo
             // 
-            this.dbListadoModulo.Controls.Add(this.dataGridView1);
+            this.dbListadoModulo.Controls.Add(this.dgvMantModulo);
             this.dbListadoModulo.Controls.Add(this.btnBuscarModulo);
-            this.dbListadoModulo.Controls.Add(this.txBuscarporCodigo);
+            this.dbListadoModulo.Controls.Add(this.txBuscarporCodigoo);
             this.dbListadoModulo.Controls.Add(this.lbBuscarporCodigo);
             this.dbListadoModulo.Location = new System.Drawing.Point(336, 12);
             this.dbListadoModulo.Name = "dbListadoModulo";
@@ -191,15 +191,16 @@
             this.dbListadoModulo.TabStop = false;
             this.dbListadoModulo.Text = "Listado de Modulos";
             // 
-            // dataGridView1
+            // dgvMantModulo
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(6, 65);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(449, 362);
-            this.dataGridView1.TabIndex = 3;
+            this.dgvMantModulo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvMantModulo.Location = new System.Drawing.Point(6, 65);
+            this.dgvMantModulo.Name = "dgvMantModulo";
+            this.dgvMantModulo.RowHeadersWidth = 51;
+            this.dgvMantModulo.RowTemplate.Height = 24;
+            this.dgvMantModulo.Size = new System.Drawing.Size(449, 362);
+            this.dgvMantModulo.TabIndex = 3;
+            this.dgvMantModulo.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvMantModulo_CellClick);
             // 
             // btnBuscarModulo
             // 
@@ -211,12 +212,12 @@
             this.btnBuscarModulo.UseVisualStyleBackColor = true;
             this.btnBuscarModulo.Click += new System.EventHandler(this.btnBuscarModulo_Click);
             // 
-            // txBuscarporCodigo
+            // txBuscarporCodigoo
             // 
-            this.txBuscarporCodigo.Location = new System.Drawing.Point(152, 38);
-            this.txBuscarporCodigo.Name = "txBuscarporCodigo";
-            this.txBuscarporCodigo.Size = new System.Drawing.Size(202, 22);
-            this.txBuscarporCodigo.TabIndex = 1;
+            this.txBuscarporCodigoo.Location = new System.Drawing.Point(152, 38);
+            this.txBuscarporCodigoo.Name = "txBuscarporCodigoo";
+            this.txBuscarporCodigoo.Size = new System.Drawing.Size(202, 22);
+            this.txBuscarporCodigoo.TabIndex = 1;
             // 
             // lbBuscarporCodigo
             // 
@@ -240,7 +241,7 @@
             this.gbDetalleModulo.PerformLayout();
             this.dbListadoModulo.ResumeLayout(false);
             this.dbListadoModulo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvMantModulo)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -262,8 +263,8 @@
         private System.Windows.Forms.Button btnElimiMo;
         private System.Windows.Forms.Button btnNuevoModu;
         private System.Windows.Forms.Button btnBuscarModulo;
-        private System.Windows.Forms.TextBox txBuscarporCodigo;
+        private System.Windows.Forms.TextBox txBuscarporCodigoo;
         private System.Windows.Forms.Label lbBuscarporCodigo;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvMantModulo;
     }
 }

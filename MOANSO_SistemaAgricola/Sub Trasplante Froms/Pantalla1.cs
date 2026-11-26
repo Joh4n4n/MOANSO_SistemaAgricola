@@ -21,5 +21,10 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
         {
 
         }
+
+        private void Pantalla1_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

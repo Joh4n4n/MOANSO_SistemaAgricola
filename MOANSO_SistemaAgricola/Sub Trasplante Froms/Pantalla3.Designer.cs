@@ -28,277 +28,301 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.textBox4 = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
-            this.label9 = new System.Windows.Forms.Label();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.textBox5 = new System.Windows.Forms.TextBox();
-            this.textBox6 = new System.Windows.Forms.TextBox();
-            this.panel2.SuspendLayout();
-            this.panel1.SuspendLayout();
+            this.buttonOrdeTras = new System.Windows.Forms.Button();
+            this.buttonTrabajador = new System.Windows.Forms.Button();
+            this.buttonRegistrTras = new System.Windows.Forms.Button();
+            this.buttonRegistrIncide = new System.Windows.Forms.Button();
+            this.panelAsignaCorrespon = new System.Windows.Forms.Panel();
+            this.textBoxMaqui = new System.Windows.Forms.TextBox();
+            this.textBoxOperad = new System.Windows.Forms.TextBox();
+            this.textBoxZona1 = new System.Windows.Forms.TextBox();
+            this.textBoxOrden = new System.Windows.Forms.TextBox();
+            this.labelOperador = new System.Windows.Forms.Label();
+            this.labelMaquina = new System.Windows.Forms.Label();
+            this.labelZona1 = new System.Windows.Forms.Label();
+            this.labelOrden2 = new System.Windows.Forms.Label();
+            this.labelAsignaCorrespo = new System.Windows.Forms.Label();
+            this.panelEjeciTrasnp = new System.Windows.Forms.Panel();
+            this.textBoxObservacion = new System.Windows.Forms.TextBox();
+            this.labelObservacion = new System.Windows.Forms.Label();
+            this.textBoxCantaplanTrans = new System.Windows.Forms.TextBox();
+            this.labelCantidaPlanTranspl = new System.Windows.Forms.Label();
+            this.Calendario = new System.Windows.Forms.DateTimePicker();
+            this.labelFechaEjeci = new System.Windows.Forms.Label();
+            this.labelEjecucioTranspl = new System.Windows.Forms.Label();
+            this.panelAsignaCorrespon.SuspendLayout();
+            this.panelEjeciTrasnp.SuspendLayout();
             this.SuspendLayout();
             // 
-            // button1
+            // buttonOrdeTras
             // 
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(36, 54);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(134, 31);
-            this.button1.TabIndex = 1;
-            this.button1.Text = "Orden De Trasnplante";
-            this.button1.UseVisualStyleBackColor = true;
+            this.buttonOrdeTras.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonOrdeTras.Location = new System.Drawing.Point(48, 66);
+            this.buttonOrdeTras.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonOrdeTras.Name = "buttonOrdeTras";
+            this.buttonOrdeTras.Size = new System.Drawing.Size(179, 38);
+            this.buttonOrdeTras.TabIndex = 1;
+            this.buttonOrdeTras.Text = "Orden De Trasplante";
+            this.buttonOrdeTras.UseVisualStyleBackColor = true;
             // 
-            // button2
+            // buttonTrabajador
             // 
-            this.button2.Location = new System.Drawing.Point(204, 54);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(107, 31);
-            this.button2.TabIndex = 2;
-            this.button2.Text = "Trabajador";
-            this.button2.UseVisualStyleBackColor = true;
+            this.buttonTrabajador.Location = new System.Drawing.Point(272, 66);
+            this.buttonTrabajador.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonTrabajador.Name = "buttonTrabajador";
+            this.buttonTrabajador.Size = new System.Drawing.Size(143, 38);
+            this.buttonTrabajador.TabIndex = 2;
+            this.buttonTrabajador.Text = "Trabajador";
+            this.buttonTrabajador.UseVisualStyleBackColor = true;
             // 
-            // button3
+            // buttonRegistrTras
             // 
-            this.button3.Location = new System.Drawing.Point(359, 54);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(116, 31);
-            this.button3.TabIndex = 3;
-            this.button3.Text = "Registrar Trasplante";
-            this.button3.UseVisualStyleBackColor = true;
+            this.buttonRegistrTras.Location = new System.Drawing.Point(479, 66);
+            this.buttonRegistrTras.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonRegistrTras.Name = "buttonRegistrTras";
+            this.buttonRegistrTras.Size = new System.Drawing.Size(155, 38);
+            this.buttonRegistrTras.TabIndex = 3;
+            this.buttonRegistrTras.Text = "Registrar Trasplante";
+            this.buttonRegistrTras.UseVisualStyleBackColor = true;
             // 
-            // button4
+            // buttonRegistrIncide
             // 
-            this.button4.Location = new System.Drawing.Point(523, 54);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(114, 31);
-            this.button4.TabIndex = 4;
-            this.button4.Text = "Registar Incidencias";
-            this.button4.UseVisualStyleBackColor = true;
+            this.buttonRegistrIncide.Location = new System.Drawing.Point(697, 66);
+            this.buttonRegistrIncide.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonRegistrIncide.Name = "buttonRegistrIncide";
+            this.buttonRegistrIncide.Size = new System.Drawing.Size(152, 38);
+            this.buttonRegistrIncide.TabIndex = 4;
+            this.buttonRegistrIncide.Text = "Registar Incidencias";
+            this.buttonRegistrIncide.UseVisualStyleBackColor = true;
             // 
-            // panel2
+            // panelAsignaCorrespon
             // 
-            this.panel2.Controls.Add(this.textBox6);
-            this.panel2.Controls.Add(this.textBox4);
-            this.panel2.Controls.Add(this.textBox2);
-            this.panel2.Controls.Add(this.textBox1);
-            this.panel2.Controls.Add(this.label5);
-            this.panel2.Controls.Add(this.label4);
-            this.panel2.Controls.Add(this.label3);
-            this.panel2.Controls.Add(this.label2);
-            this.panel2.Controls.Add(this.label1);
-            this.panel2.Location = new System.Drawing.Point(12, 131);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(247, 422);
-            this.panel2.TabIndex = 9;
+            this.panelAsignaCorrespon.Controls.Add(this.textBoxMaqui);
+            this.panelAsignaCorrespon.Controls.Add(this.textBoxOperad);
+            this.panelAsignaCorrespon.Controls.Add(this.textBoxZona1);
+            this.panelAsignaCorrespon.Controls.Add(this.textBoxOrden);
+            this.panelAsignaCorrespon.Controls.Add(this.labelOperador);
+            this.panelAsignaCorrespon.Controls.Add(this.labelMaquina);
+            this.panelAsignaCorrespon.Controls.Add(this.labelZona1);
+            this.panelAsignaCorrespon.Controls.Add(this.labelOrden2);
+            this.panelAsignaCorrespon.Controls.Add(this.labelAsignaCorrespo);
+            this.panelAsignaCorrespon.Location = new System.Drawing.Point(16, 161);
+            this.panelAsignaCorrespon.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelAsignaCorrespon.Name = "panelAsignaCorrespon";
+            this.panelAsignaCorrespon.Size = new System.Drawing.Size(329, 519);
+            this.panelAsignaCorrespon.TabIndex = 9;
             // 
-            // panel1
+            // textBoxMaqui
             // 
-            this.panel1.Controls.Add(this.textBox5);
-            this.panel1.Controls.Add(this.label10);
-            this.panel1.Controls.Add(this.textBox3);
-            this.panel1.Controls.Add(this.label9);
-            this.panel1.Controls.Add(this.dateTimePicker1);
-            this.panel1.Controls.Add(this.label8);
-            this.panel1.Controls.Add(this.label7);
-            this.panel1.Location = new System.Drawing.Point(284, 131);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(589, 422);
-            this.panel1.TabIndex = 10;
+            this.textBoxMaqui.Location = new System.Drawing.Point(123, 255);
+            this.textBoxMaqui.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxMaqui.Name = "textBoxMaqui";
+            this.textBoxMaqui.Size = new System.Drawing.Size(180, 22);
+            this.textBoxMaqui.TabIndex = 9;
             // 
-            // label1
+            // textBoxOperad
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(21, 16);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(190, 17);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Asignacion Correspondiente ";
+            this.textBoxOperad.Location = new System.Drawing.Point(123, 331);
+            this.textBoxOperad.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxOperad.Name = "textBoxOperad";
+            this.textBoxOperad.Size = new System.Drawing.Size(180, 22);
+            this.textBoxOperad.TabIndex = 8;
             // 
-            // label2
+            // textBoxZona1
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(21, 94);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(36, 13);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Orden";
+            this.textBoxZona1.Location = new System.Drawing.Point(123, 187);
+            this.textBoxZona1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxZona1.Name = "textBoxZona1";
+            this.textBoxZona1.Size = new System.Drawing.Size(180, 22);
+            this.textBoxZona1.TabIndex = 6;
             // 
-            // label3
+            // textBoxOrden
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(21, 152);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(32, 13);
-            this.label3.TabIndex = 2;
-            this.label3.Text = "Zona";
+            this.textBoxOrden.Location = new System.Drawing.Point(123, 112);
+            this.textBoxOrden.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxOrden.Name = "textBoxOrden";
+            this.textBoxOrden.Size = new System.Drawing.Size(180, 22);
+            this.textBoxOrden.TabIndex = 5;
             // 
-            // label4
+            // labelOperador
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(21, 207);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(48, 13);
-            this.label4.TabIndex = 3;
-            this.label4.Text = "Maquina";
+            this.labelOperador.AutoSize = true;
+            this.labelOperador.Location = new System.Drawing.Point(28, 331);
+            this.labelOperador.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelOperador.Name = "labelOperador";
+            this.labelOperador.Size = new System.Drawing.Size(65, 16);
+            this.labelOperador.TabIndex = 4;
+            this.labelOperador.Text = "Operador";
             // 
-            // label5
+            // labelMaquina
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(21, 269);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(51, 13);
-            this.label5.TabIndex = 4;
-            this.label5.Text = "Operador";
+            this.labelMaquina.AutoSize = true;
+            this.labelMaquina.Location = new System.Drawing.Point(28, 261);
+            this.labelMaquina.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelMaquina.Name = "labelMaquina";
+            this.labelMaquina.Size = new System.Drawing.Size(59, 16);
+            this.labelMaquina.TabIndex = 3;
+            this.labelMaquina.Text = "Maquina";
             // 
-            // textBox1
+            // labelZona1
             // 
-            this.textBox1.Location = new System.Drawing.Point(92, 91);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(136, 20);
-            this.textBox1.TabIndex = 5;
+            this.labelZona1.AutoSize = true;
+            this.labelZona1.Location = new System.Drawing.Point(28, 187);
+            this.labelZona1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelZona1.Name = "labelZona1";
+            this.labelZona1.Size = new System.Drawing.Size(38, 16);
+            this.labelZona1.TabIndex = 2;
+            this.labelZona1.Text = "Zona";
             // 
-            // textBox2
+            // labelOrden2
             // 
-            this.textBox2.Location = new System.Drawing.Point(92, 152);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(136, 20);
-            this.textBox2.TabIndex = 6;
+            this.labelOrden2.AutoSize = true;
+            this.labelOrden2.Location = new System.Drawing.Point(28, 116);
+            this.labelOrden2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelOrden2.Name = "labelOrden2";
+            this.labelOrden2.Size = new System.Drawing.Size(44, 16);
+            this.labelOrden2.TabIndex = 1;
+            this.labelOrden2.Text = "Orden";
             // 
-            // textBox4
+            // labelAsignaCorrespo
             // 
-            this.textBox4.Location = new System.Drawing.Point(92, 269);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(136, 20);
-            this.textBox4.TabIndex = 8;
+            this.labelAsignaCorrespo.AutoSize = true;
+            this.labelAsignaCorrespo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelAsignaCorrespo.Location = new System.Drawing.Point(48, 31);
+            this.labelAsignaCorrespo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelAsignaCorrespo.Name = "labelAsignaCorrespo";
+            this.labelAsignaCorrespo.Size = new System.Drawing.Size(224, 20);
+            this.labelAsignaCorrespo.TabIndex = 0;
+            this.labelAsignaCorrespo.Text = "Asignacion Correspondiente ";
             // 
-            // label7
+            // panelEjeciTrasnp
             // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(17, 16);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(161, 17);
-            this.label7.TabIndex = 10;
-            this.label7.Text = "Ejecucion de Trasplante";
+            this.panelEjeciTrasnp.Controls.Add(this.textBoxObservacion);
+            this.panelEjeciTrasnp.Controls.Add(this.labelObservacion);
+            this.panelEjeciTrasnp.Controls.Add(this.textBoxCantaplanTrans);
+            this.panelEjeciTrasnp.Controls.Add(this.labelCantidaPlanTranspl);
+            this.panelEjeciTrasnp.Controls.Add(this.Calendario);
+            this.panelEjeciTrasnp.Controls.Add(this.labelFechaEjeci);
+            this.panelEjeciTrasnp.Controls.Add(this.labelEjecucioTranspl);
+            this.panelEjeciTrasnp.Location = new System.Drawing.Point(379, 161);
+            this.panelEjeciTrasnp.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelEjeciTrasnp.Name = "panelEjeciTrasnp";
+            this.panelEjeciTrasnp.Size = new System.Drawing.Size(785, 519);
+            this.panelEjeciTrasnp.TabIndex = 10;
             // 
-            // label8
+            // textBoxObservacion
             // 
-            this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(17, 91);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(98, 13);
-            this.label8.TabIndex = 10;
-            this.label8.Text = "Fecha de ejcucion ";
+            this.textBoxObservacion.Location = new System.Drawing.Point(27, 327);
+            this.textBoxObservacion.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxObservacion.Multiline = true;
+            this.textBoxObservacion.Name = "textBoxObservacion";
+            this.textBoxObservacion.Size = new System.Drawing.Size(729, 74);
+            this.textBoxObservacion.TabIndex = 14;
             // 
-            // dateTimePicker1
+            // labelObservacion
             // 
-            this.dateTimePicker1.Location = new System.Drawing.Point(20, 123);
-            this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.Size = new System.Drawing.Size(548, 20);
-            this.dateTimePicker1.TabIndex = 11;
+            this.labelObservacion.AutoSize = true;
+            this.labelObservacion.Location = new System.Drawing.Point(23, 288);
+            this.labelObservacion.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelObservacion.Name = "labelObservacion";
+            this.labelObservacion.Size = new System.Drawing.Size(99, 16);
+            this.labelObservacion.TabIndex = 13;
+            this.labelObservacion.Text = "Observaciones";
             // 
-            // label9
+            // textBoxCantaplanTrans
             // 
-            this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(17, 159);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(167, 13);
-            this.label9.TabIndex = 12;
-            this.label9.Text = "Cantidad de plantas trasplantadas";
+            this.textBoxCantaplanTrans.Location = new System.Drawing.Point(27, 233);
+            this.textBoxCantaplanTrans.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxCantaplanTrans.Multiline = true;
+            this.textBoxCantaplanTrans.Name = "textBoxCantaplanTrans";
+            this.textBoxCantaplanTrans.Size = new System.Drawing.Size(729, 24);
+            this.textBoxCantaplanTrans.TabIndex = 10;
             // 
-            // textBox3
+            // labelCantidaPlanTranspl
             // 
-            this.textBox3.Location = new System.Drawing.Point(20, 189);
-            this.textBox3.Multiline = true;
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(548, 20);
-            this.textBox3.TabIndex = 10;
+            this.labelCantidaPlanTranspl.AutoSize = true;
+            this.labelCantidaPlanTranspl.Location = new System.Drawing.Point(23, 196);
+            this.labelCantidaPlanTranspl.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelCantidaPlanTranspl.Name = "labelCantidaPlanTranspl";
+            this.labelCantidaPlanTranspl.Size = new System.Drawing.Size(212, 16);
+            this.labelCantidaPlanTranspl.TabIndex = 12;
+            this.labelCantidaPlanTranspl.Text = "Cantidad de plantas trasplantadas";
             // 
-            // label10
+            // Calendario
             // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(17, 234);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(78, 13);
-            this.label10.TabIndex = 13;
-            this.label10.Text = "Observaciones";
+            this.Calendario.Location = new System.Drawing.Point(27, 151);
+            this.Calendario.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Calendario.Name = "Calendario";
+            this.Calendario.Size = new System.Drawing.Size(729, 22);
+            this.Calendario.TabIndex = 11;
             // 
-            // textBox5
+            // labelFechaEjeci
             // 
-            this.textBox5.Location = new System.Drawing.Point(20, 266);
-            this.textBox5.Multiline = true;
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(548, 61);
-            this.textBox5.TabIndex = 14;
+            this.labelFechaEjeci.AutoSize = true;
+            this.labelFechaEjeci.Location = new System.Drawing.Point(23, 112);
+            this.labelFechaEjeci.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelFechaEjeci.Name = "labelFechaEjeci";
+            this.labelFechaEjeci.Size = new System.Drawing.Size(120, 16);
+            this.labelFechaEjeci.TabIndex = 10;
+            this.labelFechaEjeci.Text = "Fecha de ejcucion ";
             // 
-            // textBox6
+            // labelEjecucioTranspl
             // 
-            this.textBox6.Location = new System.Drawing.Point(92, 207);
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(136, 20);
-            this.textBox6.TabIndex = 9;
+            this.labelEjecucioTranspl.AutoSize = true;
+            this.labelEjecucioTranspl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelEjecucioTranspl.Location = new System.Drawing.Point(33, 31);
+            this.labelEjecucioTranspl.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelEjecucioTranspl.Name = "labelEjecucioTranspl";
+            this.labelEjecucioTranspl.Size = new System.Drawing.Size(189, 20);
+            this.labelEjecucioTranspl.TabIndex = 10;
+            this.labelEjecucioTranspl.Text = "Ejecucion de Trasplante";
+            this.labelEjecucioTranspl.Click += new System.EventHandler(this.labelEjecucioTranspl_Click);
             // 
             // Pantalla3
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(914, 632);
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.button3);
-            this.Controls.Add(this.button2);
-            this.Controls.Add(this.button1);
+            this.ClientSize = new System.Drawing.Size(1219, 778);
+            this.Controls.Add(this.panelEjeciTrasnp);
+            this.Controls.Add(this.panelAsignaCorrespon);
+            this.Controls.Add(this.buttonRegistrIncide);
+            this.Controls.Add(this.buttonRegistrTras);
+            this.Controls.Add(this.buttonTrabajador);
+            this.Controls.Add(this.buttonOrdeTras);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Pantalla3";
             this.Text = "Form1";
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.panelAsignaCorrespon.ResumeLayout(false);
+            this.panelAsignaCorrespon.PerformLayout();
+            this.panelEjeciTrasnp.ResumeLayout(false);
+            this.panelEjeciTrasnp.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox textBox4;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox textBox6;
-        private System.Windows.Forms.TextBox textBox5;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.DateTimePicker dateTimePicker1;
+        private System.Windows.Forms.Button buttonOrdeTras;
+        private System.Windows.Forms.Button buttonTrabajador;
+        private System.Windows.Forms.Button buttonRegistrTras;
+        private System.Windows.Forms.Button buttonRegistrIncide;
+        private System.Windows.Forms.Panel panelAsignaCorrespon;
+        private System.Windows.Forms.Panel panelEjeciTrasnp;
+        private System.Windows.Forms.Label labelAsignaCorrespo;
+        private System.Windows.Forms.TextBox textBoxOperad;
+        private System.Windows.Forms.TextBox textBoxZona1;
+        private System.Windows.Forms.TextBox textBoxOrden;
+        private System.Windows.Forms.Label labelOperador;
+        private System.Windows.Forms.Label labelMaquina;
+        private System.Windows.Forms.Label labelZona1;
+        private System.Windows.Forms.Label labelOrden2;
+        private System.Windows.Forms.Label labelFechaEjeci;
+        private System.Windows.Forms.Label labelEjecucioTranspl;
+        private System.Windows.Forms.TextBox textBoxMaqui;
+        private System.Windows.Forms.TextBox textBoxObservacion;
+        private System.Windows.Forms.Label labelObservacion;
+        private System.Windows.Forms.TextBox textBoxCantaplanTrans;
+        private System.Windows.Forms.Label labelCantidaPlanTranspl;
+        private System.Windows.Forms.DateTimePicker Calendario;
     }
 }

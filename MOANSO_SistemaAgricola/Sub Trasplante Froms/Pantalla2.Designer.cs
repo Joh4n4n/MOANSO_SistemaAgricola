@@ -28,348 +28,378 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.NombreT = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.DNI = new System.Windows.Forms.Label();
-            this.RolT = new System.Windows.Forms.Label();
-            this.EstadoT = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
-            this.NuevoT = new System.Windows.Forms.Button();
-            this.ActualizarT = new System.Windows.Forms.Button();
+            this.buttonOrdeTras = new System.Windows.Forms.Button();
+            this.buttonTrabajador = new System.Windows.Forms.Button();
+            this.buttonRegistrTras = new System.Windows.Forms.Button();
+            this.buttonRegistrIncide = new System.Windows.Forms.Button();
+            this.panelDatoTrabajar = new System.Windows.Forms.Panel();
             this.InhabilitarT = new System.Windows.Forms.Button();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.textBox4 = new System.Windows.Forms.TextBox();
-            this.textBox5 = new System.Windows.Forms.TextBox();
-            this.textBox6 = new System.Windows.Forms.TextBox();
-            this.textBox7 = new System.Windows.Forms.TextBox();
-            this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
+            this.ActualizarT = new System.Windows.Forms.Button();
+            this.NuevoT = new System.Windows.Forms.Button();
+            this.comboBoxEstado = new System.Windows.Forms.ComboBox();
+            this.comboBoxROL = new System.Windows.Forms.ComboBox();
+            this.EstadoT = new System.Windows.Forms.Label();
+            this.RolT = new System.Windows.Forms.Label();
+            this.DNI = new System.Windows.Forms.Label();
+            this.textBoxDNI = new System.Windows.Forms.TextBox();
+            this.textBoxNombre = new System.Windows.Forms.TextBox();
+            this.NombreT = new System.Windows.Forms.Label();
+            this.DatosTrabaja = new System.Windows.Forms.Label();
+            this.panelTrabaRegistra = new System.Windows.Forms.Panel();
+            this.textBoxTraRegis5 = new System.Windows.Forms.TextBox();
+            this.textBoxTraRegis4 = new System.Windows.Forms.TextBox();
+            this.textBoxTraRegis3 = new System.Windows.Forms.TextBox();
+            this.textBoxTraRegis2 = new System.Windows.Forms.TextBox();
+            this.textBoxTraRegis1 = new System.Windows.Forms.TextBox();
+            this.labelEstaRegis = new System.Windows.Forms.Label();
+            this.labelRolRegis = new System.Windows.Forms.Label();
+            this.labelDNIRegi = new System.Windows.Forms.Label();
+            this.labelNomRegis = new System.Windows.Forms.Label();
+            this.TrabaRegistra = new System.Windows.Forms.Label();
+            this.panelDatoTrabajar.SuspendLayout();
+            this.panelTrabaRegistra.SuspendLayout();
             this.SuspendLayout();
             // 
-            // button1
+            // buttonOrdeTras
             // 
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(25, 53);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(134, 31);
-            this.button1.TabIndex = 1;
-            this.button1.Text = "Orden De Trasnplante";
-            this.button1.UseVisualStyleBackColor = true;
+            this.buttonOrdeTras.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonOrdeTras.Location = new System.Drawing.Point(33, 65);
+            this.buttonOrdeTras.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonOrdeTras.Name = "buttonOrdeTras";
+            this.buttonOrdeTras.Size = new System.Drawing.Size(179, 38);
+            this.buttonOrdeTras.TabIndex = 1;
+            this.buttonOrdeTras.Text = "Orden De Trasplante";
+            this.buttonOrdeTras.UseVisualStyleBackColor = true;
             // 
-            // button2
+            // buttonTrabajador
             // 
-            this.button2.Location = new System.Drawing.Point(193, 53);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(107, 31);
-            this.button2.TabIndex = 2;
-            this.button2.Text = "Trabajador";
-            this.button2.UseVisualStyleBackColor = true;
+            this.buttonTrabajador.Location = new System.Drawing.Point(257, 65);
+            this.buttonTrabajador.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonTrabajador.Name = "buttonTrabajador";
+            this.buttonTrabajador.Size = new System.Drawing.Size(143, 38);
+            this.buttonTrabajador.TabIndex = 2;
+            this.buttonTrabajador.Text = "Trabajador";
+            this.buttonTrabajador.UseVisualStyleBackColor = true;
+            this.buttonTrabajador.Click += new System.EventHandler(this.button2_Click);
             // 
-            // button3
+            // buttonRegistrTras
             // 
-            this.button3.Location = new System.Drawing.Point(331, 53);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(116, 31);
-            this.button3.TabIndex = 3;
-            this.button3.Text = "Registrar Trasplante";
-            this.button3.UseVisualStyleBackColor = true;
+            this.buttonRegistrTras.Location = new System.Drawing.Point(452, 65);
+            this.buttonRegistrTras.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonRegistrTras.Name = "buttonRegistrTras";
+            this.buttonRegistrTras.Size = new System.Drawing.Size(155, 38);
+            this.buttonRegistrTras.TabIndex = 3;
+            this.buttonRegistrTras.Text = "Registrar Trasplante";
+            this.buttonRegistrTras.UseVisualStyleBackColor = true;
             // 
-            // button4
+            // buttonRegistrIncide
             // 
-            this.button4.Location = new System.Drawing.Point(489, 53);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(114, 31);
-            this.button4.TabIndex = 4;
-            this.button4.Text = "Registar Incidencias";
-            this.button4.UseVisualStyleBackColor = true;
+            this.buttonRegistrIncide.Location = new System.Drawing.Point(652, 65);
+            this.buttonRegistrIncide.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonRegistrIncide.Name = "buttonRegistrIncide";
+            this.buttonRegistrIncide.Size = new System.Drawing.Size(152, 38);
+            this.buttonRegistrIncide.TabIndex = 4;
+            this.buttonRegistrIncide.Text = "Registar Incidencias";
+            this.buttonRegistrIncide.UseVisualStyleBackColor = true;
             // 
-            // panel1
+            // panelDatoTrabajar
             // 
-            this.panel1.Controls.Add(this.InhabilitarT);
-            this.panel1.Controls.Add(this.ActualizarT);
-            this.panel1.Controls.Add(this.NuevoT);
-            this.panel1.Controls.Add(this.comboBox2);
-            this.panel1.Controls.Add(this.comboBox1);
-            this.panel1.Controls.Add(this.EstadoT);
-            this.panel1.Controls.Add(this.RolT);
-            this.panel1.Controls.Add(this.DNI);
-            this.panel1.Controls.Add(this.textBox2);
-            this.panel1.Controls.Add(this.textBox1);
-            this.panel1.Controls.Add(this.NombreT);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(25, 134);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(247, 422);
-            this.panel1.TabIndex = 7;
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.textBox7);
-            this.panel2.Controls.Add(this.textBox6);
-            this.panel2.Controls.Add(this.textBox5);
-            this.panel2.Controls.Add(this.textBox4);
-            this.panel2.Controls.Add(this.textBox3);
-            this.panel2.Controls.Add(this.label6);
-            this.panel2.Controls.Add(this.label5);
-            this.panel2.Controls.Add(this.label4);
-            this.panel2.Controls.Add(this.label3);
-            this.panel2.Controls.Add(this.label2);
-            this.panel2.Location = new System.Drawing.Point(295, 134);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(588, 422);
-            this.panel2.TabIndex = 8;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(14, 24);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(142, 17);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Datos del Trabajador";
-            // 
-            // NombreT
-            // 
-            this.NombreT.AutoSize = true;
-            this.NombreT.Location = new System.Drawing.Point(14, 74);
-            this.NombreT.Name = "NombreT";
-            this.NombreT.Size = new System.Drawing.Size(44, 13);
-            this.NombreT.TabIndex = 1;
-            this.NombreT.Text = "Nombre";
-            // 
-            // textBox1
-            // 
-            this.textBox1.Location = new System.Drawing.Point(17, 90);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(210, 20);
-            this.textBox1.TabIndex = 2;
-            // 
-            // textBox2
-            // 
-            this.textBox2.Location = new System.Drawing.Point(17, 158);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(210, 20);
-            this.textBox2.TabIndex = 3;
-            // 
-            // DNI
-            // 
-            this.DNI.AutoSize = true;
-            this.DNI.Location = new System.Drawing.Point(14, 142);
-            this.DNI.Name = "DNI";
-            this.DNI.Size = new System.Drawing.Size(26, 13);
-            this.DNI.TabIndex = 4;
-            this.DNI.Text = "DNI";
-            this.DNI.Click += new System.EventHandler(this.DNI_Click);
-            // 
-            // RolT
-            // 
-            this.RolT.AutoSize = true;
-            this.RolT.Location = new System.Drawing.Point(17, 218);
-            this.RolT.Name = "RolT";
-            this.RolT.Size = new System.Drawing.Size(23, 13);
-            this.RolT.TabIndex = 5;
-            this.RolT.Text = "Rol";
-            // 
-            // EstadoT
-            // 
-            this.EstadoT.AutoSize = true;
-            this.EstadoT.Location = new System.Drawing.Point(17, 288);
-            this.EstadoT.Name = "EstadoT";
-            this.EstadoT.Size = new System.Drawing.Size(40, 13);
-            this.EstadoT.TabIndex = 7;
-            this.EstadoT.Text = "Estado";
-            // 
-            // comboBox1
-            // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(17, 234);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(210, 21);
-            this.comboBox1.TabIndex = 8;
-            // 
-            // comboBox2
-            // 
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(17, 304);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(210, 21);
-            this.comboBox2.TabIndex = 9;
-            this.comboBox2.Tag = "";
-            this.comboBox2.SelectedIndexChanged += new System.EventHandler(this.comboBox2_SelectedIndexChanged);
-            // 
-            // NuevoT
-            // 
-            this.NuevoT.Location = new System.Drawing.Point(17, 340);
-            this.NuevoT.Name = "NuevoT";
-            this.NuevoT.Size = new System.Drawing.Size(65, 31);
-            this.NuevoT.TabIndex = 9;
-            this.NuevoT.Text = "Nuevo";
-            this.NuevoT.UseVisualStyleBackColor = true;
-            // 
-            // ActualizarT
-            // 
-            this.ActualizarT.Location = new System.Drawing.Point(88, 340);
-            this.ActualizarT.Name = "ActualizarT";
-            this.ActualizarT.Size = new System.Drawing.Size(65, 31);
-            this.ActualizarT.TabIndex = 10;
-            this.ActualizarT.Text = "Actualizar";
-            this.ActualizarT.UseVisualStyleBackColor = true;
+            this.panelDatoTrabajar.Controls.Add(this.InhabilitarT);
+            this.panelDatoTrabajar.Controls.Add(this.ActualizarT);
+            this.panelDatoTrabajar.Controls.Add(this.NuevoT);
+            this.panelDatoTrabajar.Controls.Add(this.comboBoxEstado);
+            this.panelDatoTrabajar.Controls.Add(this.comboBoxROL);
+            this.panelDatoTrabajar.Controls.Add(this.EstadoT);
+            this.panelDatoTrabajar.Controls.Add(this.RolT);
+            this.panelDatoTrabajar.Controls.Add(this.DNI);
+            this.panelDatoTrabajar.Controls.Add(this.textBoxDNI);
+            this.panelDatoTrabajar.Controls.Add(this.textBoxNombre);
+            this.panelDatoTrabajar.Controls.Add(this.NombreT);
+            this.panelDatoTrabajar.Controls.Add(this.DatosTrabaja);
+            this.panelDatoTrabajar.Location = new System.Drawing.Point(33, 165);
+            this.panelDatoTrabajar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelDatoTrabajar.Name = "panelDatoTrabajar";
+            this.panelDatoTrabajar.Size = new System.Drawing.Size(329, 519);
+            this.panelDatoTrabajar.TabIndex = 7;
             // 
             // InhabilitarT
             // 
-            this.InhabilitarT.Location = new System.Drawing.Point(162, 340);
+            this.InhabilitarT.Location = new System.Drawing.Point(216, 418);
+            this.InhabilitarT.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.InhabilitarT.Name = "InhabilitarT";
-            this.InhabilitarT.Size = new System.Drawing.Size(65, 31);
+            this.InhabilitarT.Size = new System.Drawing.Size(87, 38);
             this.InhabilitarT.TabIndex = 11;
             this.InhabilitarT.Text = "Inhabilitar";
             this.InhabilitarT.UseVisualStyleBackColor = true;
             // 
-            // label2
+            // ActualizarT
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(23, 24);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(173, 17);
-            this.label2.TabIndex = 12;
-            this.label2.Text = "Trabajadores Registrados";
+            this.ActualizarT.Location = new System.Drawing.Point(117, 418);
+            this.ActualizarT.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.ActualizarT.Name = "ActualizarT";
+            this.ActualizarT.Size = new System.Drawing.Size(87, 38);
+            this.ActualizarT.TabIndex = 10;
+            this.ActualizarT.Text = "Actualizar";
+            this.ActualizarT.UseVisualStyleBackColor = true;
             // 
-            // label3
+            // NuevoT
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(23, 74);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(44, 13);
-            this.label3.TabIndex = 12;
-            this.label3.Text = "Nombre";
+            this.NuevoT.Location = new System.Drawing.Point(23, 418);
+            this.NuevoT.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.NuevoT.Name = "NuevoT";
+            this.NuevoT.Size = new System.Drawing.Size(87, 38);
+            this.NuevoT.TabIndex = 9;
+            this.NuevoT.Text = "Nuevo";
+            this.NuevoT.UseVisualStyleBackColor = true;
             // 
-            // label4
+            // comboBoxEstado
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(191, 74);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(26, 13);
-            this.label4.TabIndex = 12;
-            this.label4.Text = "DNI";
+            this.comboBoxEstado.FormattingEnabled = true;
+            this.comboBoxEstado.Location = new System.Drawing.Point(23, 374);
+            this.comboBoxEstado.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.comboBoxEstado.Name = "comboBoxEstado";
+            this.comboBoxEstado.Size = new System.Drawing.Size(279, 24);
+            this.comboBoxEstado.TabIndex = 9;
+            this.comboBoxEstado.Tag = "";
+            this.comboBoxEstado.SelectedIndexChanged += new System.EventHandler(this.comboBox2_SelectedIndexChanged);
             // 
-            // label5
+            // comboBoxROL
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(315, 74);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(23, 13);
-            this.label5.TabIndex = 12;
-            this.label5.Text = "Rol";
+            this.comboBoxROL.FormattingEnabled = true;
+            this.comboBoxROL.Location = new System.Drawing.Point(23, 288);
+            this.comboBoxROL.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.comboBoxROL.Name = "comboBoxROL";
+            this.comboBoxROL.Size = new System.Drawing.Size(279, 24);
+            this.comboBoxROL.TabIndex = 8;
             // 
-            // label6
+            // EstadoT
             // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(509, 74);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(40, 13);
-            this.label6.TabIndex = 12;
-            this.label6.Text = "Estado";
+            this.EstadoT.AutoSize = true;
+            this.EstadoT.Location = new System.Drawing.Point(23, 354);
+            this.EstadoT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.EstadoT.Name = "EstadoT";
+            this.EstadoT.Size = new System.Drawing.Size(50, 16);
+            this.EstadoT.TabIndex = 7;
+            this.EstadoT.Text = "Estado";
             // 
-            // textBox3
+            // RolT
             // 
-            this.textBox3.Location = new System.Drawing.Point(26, 104);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(541, 20);
-            this.textBox3.TabIndex = 12;
+            this.RolT.AutoSize = true;
+            this.RolT.Location = new System.Drawing.Point(23, 268);
+            this.RolT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.RolT.Name = "RolT";
+            this.RolT.Size = new System.Drawing.Size(28, 16);
+            this.RolT.TabIndex = 5;
+            this.RolT.Text = "Rol";
             // 
-            // textBox4
+            // DNI
             // 
-            this.textBox4.Location = new System.Drawing.Point(26, 158);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(541, 20);
-            this.textBox4.TabIndex = 13;
+            this.DNI.AutoSize = true;
+            this.DNI.Location = new System.Drawing.Point(19, 175);
+            this.DNI.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.DNI.Name = "DNI";
+            this.DNI.Size = new System.Drawing.Size(30, 16);
+            this.DNI.TabIndex = 4;
+            this.DNI.Text = "DNI";
+            this.DNI.Click += new System.EventHandler(this.DNI_Click);
             // 
-            // textBox5
+            // textBoxDNI
             // 
-            this.textBox5.Location = new System.Drawing.Point(26, 218);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(541, 20);
-            this.textBox5.TabIndex = 14;
+            this.textBoxDNI.Location = new System.Drawing.Point(23, 194);
+            this.textBoxDNI.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxDNI.Name = "textBoxDNI";
+            this.textBoxDNI.Size = new System.Drawing.Size(279, 22);
+            this.textBoxDNI.TabIndex = 3;
             // 
-            // textBox6
+            // textBoxNombre
             // 
-            this.textBox6.Location = new System.Drawing.Point(26, 281);
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(541, 20);
-            this.textBox6.TabIndex = 15;
+            this.textBoxNombre.Location = new System.Drawing.Point(23, 111);
+            this.textBoxNombre.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxNombre.Name = "textBoxNombre";
+            this.textBoxNombre.Size = new System.Drawing.Size(279, 22);
+            this.textBoxNombre.TabIndex = 2;
             // 
-            // textBox7
+            // NombreT
             // 
-            this.textBox7.Location = new System.Drawing.Point(26, 340);
-            this.textBox7.Name = "textBox7";
-            this.textBox7.Size = new System.Drawing.Size(541, 20);
-            this.textBox7.TabIndex = 16;
+            this.NombreT.AutoSize = true;
+            this.NombreT.Location = new System.Drawing.Point(19, 91);
+            this.NombreT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.NombreT.Name = "NombreT";
+            this.NombreT.Size = new System.Drawing.Size(56, 16);
+            this.NombreT.TabIndex = 1;
+            this.NombreT.Text = "Nombre";
+            // 
+            // DatosTrabaja
+            // 
+            this.DatosTrabaja.AutoSize = true;
+            this.DatosTrabaja.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.DatosTrabaja.Location = new System.Drawing.Point(19, 30);
+            this.DatosTrabaja.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.DatosTrabaja.Name = "DatosTrabaja";
+            this.DatosTrabaja.Size = new System.Drawing.Size(166, 20);
+            this.DatosTrabaja.TabIndex = 0;
+            this.DatosTrabaja.Text = "Datos del Trabajador";
+            // 
+            // panelTrabaRegistra
+            // 
+            this.panelTrabaRegistra.Controls.Add(this.textBoxTraRegis5);
+            this.panelTrabaRegistra.Controls.Add(this.textBoxTraRegis4);
+            this.panelTrabaRegistra.Controls.Add(this.textBoxTraRegis3);
+            this.panelTrabaRegistra.Controls.Add(this.textBoxTraRegis2);
+            this.panelTrabaRegistra.Controls.Add(this.textBoxTraRegis1);
+            this.panelTrabaRegistra.Controls.Add(this.labelEstaRegis);
+            this.panelTrabaRegistra.Controls.Add(this.labelRolRegis);
+            this.panelTrabaRegistra.Controls.Add(this.labelDNIRegi);
+            this.panelTrabaRegistra.Controls.Add(this.labelNomRegis);
+            this.panelTrabaRegistra.Controls.Add(this.TrabaRegistra);
+            this.panelTrabaRegistra.Location = new System.Drawing.Point(393, 165);
+            this.panelTrabaRegistra.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelTrabaRegistra.Name = "panelTrabaRegistra";
+            this.panelTrabaRegistra.Size = new System.Drawing.Size(784, 519);
+            this.panelTrabaRegistra.TabIndex = 8;
+            // 
+            // textBoxTraRegis5
+            // 
+            this.textBoxTraRegis5.Location = new System.Drawing.Point(35, 418);
+            this.textBoxTraRegis5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxTraRegis5.Name = "textBoxTraRegis5";
+            this.textBoxTraRegis5.Size = new System.Drawing.Size(720, 22);
+            this.textBoxTraRegis5.TabIndex = 16;
+            // 
+            // textBoxTraRegis4
+            // 
+            this.textBoxTraRegis4.Location = new System.Drawing.Point(35, 346);
+            this.textBoxTraRegis4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxTraRegis4.Name = "textBoxTraRegis4";
+            this.textBoxTraRegis4.Size = new System.Drawing.Size(720, 22);
+            this.textBoxTraRegis4.TabIndex = 15;
+            // 
+            // textBoxTraRegis3
+            // 
+            this.textBoxTraRegis3.Location = new System.Drawing.Point(35, 268);
+            this.textBoxTraRegis3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxTraRegis3.Name = "textBoxTraRegis3";
+            this.textBoxTraRegis3.Size = new System.Drawing.Size(720, 22);
+            this.textBoxTraRegis3.TabIndex = 14;
+            // 
+            // textBoxTraRegis2
+            // 
+            this.textBoxTraRegis2.Location = new System.Drawing.Point(35, 194);
+            this.textBoxTraRegis2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxTraRegis2.Name = "textBoxTraRegis2";
+            this.textBoxTraRegis2.Size = new System.Drawing.Size(720, 22);
+            this.textBoxTraRegis2.TabIndex = 13;
+            // 
+            // textBoxTraRegis1
+            // 
+            this.textBoxTraRegis1.Location = new System.Drawing.Point(35, 128);
+            this.textBoxTraRegis1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxTraRegis1.Name = "textBoxTraRegis1";
+            this.textBoxTraRegis1.Size = new System.Drawing.Size(720, 22);
+            this.textBoxTraRegis1.TabIndex = 12;
+            // 
+            // labelEstaRegis
+            // 
+            this.labelEstaRegis.AutoSize = true;
+            this.labelEstaRegis.Location = new System.Drawing.Point(679, 91);
+            this.labelEstaRegis.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelEstaRegis.Name = "labelEstaRegis";
+            this.labelEstaRegis.Size = new System.Drawing.Size(50, 16);
+            this.labelEstaRegis.TabIndex = 12;
+            this.labelEstaRegis.Text = "Estado";
+            // 
+            // labelRolRegis
+            // 
+            this.labelRolRegis.AutoSize = true;
+            this.labelRolRegis.Location = new System.Drawing.Point(420, 91);
+            this.labelRolRegis.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelRolRegis.Name = "labelRolRegis";
+            this.labelRolRegis.Size = new System.Drawing.Size(28, 16);
+            this.labelRolRegis.TabIndex = 12;
+            this.labelRolRegis.Text = "Rol";
+            // 
+            // labelDNIRegi
+            // 
+            this.labelDNIRegi.AutoSize = true;
+            this.labelDNIRegi.Location = new System.Drawing.Point(255, 91);
+            this.labelDNIRegi.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelDNIRegi.Name = "labelDNIRegi";
+            this.labelDNIRegi.Size = new System.Drawing.Size(30, 16);
+            this.labelDNIRegi.TabIndex = 12;
+            this.labelDNIRegi.Text = "DNI";
+            // 
+            // labelNomRegis
+            // 
+            this.labelNomRegis.AutoSize = true;
+            this.labelNomRegis.Location = new System.Drawing.Point(31, 91);
+            this.labelNomRegis.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelNomRegis.Name = "labelNomRegis";
+            this.labelNomRegis.Size = new System.Drawing.Size(56, 16);
+            this.labelNomRegis.TabIndex = 12;
+            this.labelNomRegis.Text = "Nombre";
+            // 
+            // TrabaRegistra
+            // 
+            this.TrabaRegistra.AutoSize = true;
+            this.TrabaRegistra.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.TrabaRegistra.Location = new System.Drawing.Point(31, 30);
+            this.TrabaRegistra.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.TrabaRegistra.Name = "TrabaRegistra";
+            this.TrabaRegistra.Size = new System.Drawing.Size(202, 20);
+            this.TrabaRegistra.TabIndex = 12;
+            this.TrabaRegistra.Text = "Trabajadores Registrados";
             // 
             // Pantalla2
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(918, 637);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.button3);
-            this.Controls.Add(this.button2);
-            this.Controls.Add(this.button1);
+            this.ClientSize = new System.Drawing.Size(1224, 784);
+            this.Controls.Add(this.panelTrabaRegistra);
+            this.Controls.Add(this.panelDatoTrabajar);
+            this.Controls.Add(this.buttonRegistrIncide);
+            this.Controls.Add(this.buttonRegistrTras);
+            this.Controls.Add(this.buttonTrabajador);
+            this.Controls.Add(this.buttonOrdeTras);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Pantalla2";
             this.Text = "Form1";
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            this.panelDatoTrabajar.ResumeLayout(false);
+            this.panelDatoTrabajar.PerformLayout();
+            this.panelTrabaRegistra.ResumeLayout(false);
+            this.panelTrabaRegistra.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button buttonOrdeTras;
+        private System.Windows.Forms.Button buttonTrabajador;
+        private System.Windows.Forms.Button buttonRegistrTras;
+        private System.Windows.Forms.Button buttonRegistrIncide;
+        private System.Windows.Forms.Panel panelDatoTrabajar;
+        private System.Windows.Forms.Panel panelTrabaRegistra;
+        private System.Windows.Forms.Label DatosTrabaja;
         private System.Windows.Forms.Label DNI;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox textBoxDNI;
+        private System.Windows.Forms.TextBox textBoxNombre;
         private System.Windows.Forms.Label NombreT;
         private System.Windows.Forms.Label EstadoT;
         private System.Windows.Forms.Label RolT;
         private System.Windows.Forms.Button ActualizarT;
         private System.Windows.Forms.Button NuevoT;
-        private System.Windows.Forms.ComboBox comboBox2;
-        private System.Windows.Forms.ComboBox comboBox1;
+        private System.Windows.Forms.ComboBox comboBoxEstado;
+        private System.Windows.Forms.ComboBox comboBoxROL;
         private System.Windows.Forms.Button InhabilitarT;
-        private System.Windows.Forms.TextBox textBox7;
-        private System.Windows.Forms.TextBox textBox6;
-        private System.Windows.Forms.TextBox textBox5;
-        private System.Windows.Forms.TextBox textBox4;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.TextBox textBoxTraRegis5;
+        private System.Windows.Forms.TextBox textBoxTraRegis4;
+        private System.Windows.Forms.TextBox textBoxTraRegis3;
+        private System.Windows.Forms.TextBox textBoxTraRegis2;
+        private System.Windows.Forms.TextBox textBoxTraRegis1;
+        private System.Windows.Forms.Label labelEstaRegis;
+        private System.Windows.Forms.Label labelRolRegis;
+        private System.Windows.Forms.Label labelDNIRegi;
+        private System.Windows.Forms.Label labelNomRegis;
+        private System.Windows.Forms.Label TrabaRegistra;
     }
 }

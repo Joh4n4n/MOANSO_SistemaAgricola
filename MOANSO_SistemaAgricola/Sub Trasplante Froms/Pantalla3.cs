@@ -16,5 +16,10 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
         {
             InitializeComponent();
         }
+
+        private void labelEjecucioTranspl_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

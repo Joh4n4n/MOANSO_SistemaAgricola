@@ -22,7 +22,7 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             List<EntProgramacionSemanal> lista = new List<EntProgramacionSemanal>();
             const string sql = @"
-            SELECT idprogramacion, fechainicio, fechafin, idmodulo, estado
+            SELECT idprogramacion, fechaevaluacion, idmodulo, estado
             FROM programacion
             ORDER BY idprogramacion;";
 
@@ -37,8 +37,7 @@ namespace CapaDatos.dat_Sub_Seguimiento
                         EntProgramacionSemanal prog = new EntProgramacionSemanal
                         {
                             IdProgramacion = Convert.ToInt32(dr["idprogramacion"]),
-                            fechaInicio = Convert.ToDateTime(dr["fechainicio"]),
-                            fechafin = Convert.ToDateTime(dr["fechafin"]),
+                            fechaevaluacion = Convert.ToDateTime(dr["fechaevaluacion"]),
                             IdModulo = Convert.ToInt32(dr["idmodulo"]),
                             estado = dr["estado"]?.ToString() ?? string.Empty
                         };
@@ -53,14 +52,13 @@ namespace CapaDatos.dat_Sub_Seguimiento
         public bool InsertarProgramacion(EntProgramacionSemanal prog)
         {
             const string sql = @"
-            INSERT INTO programacion (fechainicio, fechafin, idmodulo, estado)
-            VALUES (@fechaInicio, @fechaFin, @idModulo, @estado);";
+            INSERT INTO programacion (fechaevaluacion, idmodulo, estado)
+            VALUES (@fechaevaluacion, @idModulo, @estado);";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@fechaInicio", prog.fechaInicio);
-                cmd.Parameters.AddWithValue("@fechaFin", prog.fechafin);
+                cmd.Parameters.AddWithValue("@fechaevaluacion", prog.fechaevaluacion);;
                 cmd.Parameters.AddWithValue("@idModulo", prog.IdModulo);
                 cmd.Parameters.AddWithValue("@estado", (object)prog.estado ?? DBNull.Value);
 

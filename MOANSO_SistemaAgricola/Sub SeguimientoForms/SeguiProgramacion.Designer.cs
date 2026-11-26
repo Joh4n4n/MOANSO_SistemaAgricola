@@ -71,6 +71,7 @@
             this.btnMantenedorModulo.TabIndex = 8;
             this.btnMantenedorModulo.Text = "Mantenedor Modulo";
             this.btnMantenedorModulo.UseVisualStyleBackColor = true;
+            this.btnMantenedorModulo.Click += new System.EventHandler(this.btnMantenedorModulo_Click);
             // 
             // btnGuardarPro
             // 
@@ -80,6 +81,7 @@
             this.btnGuardarPro.TabIndex = 7;
             this.btnGuardarPro.Text = "Guardar";
             this.btnGuardarPro.UseVisualStyleBackColor = true;
+            this.btnGuardarPro.Click += new System.EventHandler(this.btnGuardarPro_Click);
             // 
             // btnLimpiarPro
             // 

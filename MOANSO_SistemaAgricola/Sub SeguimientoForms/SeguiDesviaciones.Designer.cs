@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             this.gpNewDesvia = new System.Windows.Forms.GroupBox();
+            this.cbEvaluacionDesvia = new System.Windows.Forms.ComboBox();
+            this.lbEvaluacionDesviaciones = new System.Windows.Forms.Label();
             this.btnLimpiar = new System.Windows.Forms.Button();
             this.btnGuardar = new System.Windows.Forms.Button();
             this.txDescrip = new System.Windows.Forms.TextBox();
@@ -42,8 +44,6 @@
             this.cbFiltrarTipo = new System.Windows.Forms.ComboBox();
             this.btnRefrescarr = new System.Windows.Forms.Button();
             this.lbFiltrartipo = new System.Windows.Forms.Label();
-            this.lbEvaluacionDesviaciones = new System.Windows.Forms.Label();
-            this.cbEvaluacionDesvia = new System.Windows.Forms.ComboBox();
             this.gpNewDesvia.SuspendLayout();
             this.gbDesviaRegis.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgvSeguiDesviaciones)).BeginInit();
@@ -68,6 +68,23 @@
             this.gpNewDesvia.TabStop = false;
             this.gpNewDesvia.Text = "Nueva Desviación";
             // 
+            // cbEvaluacionDesvia
+            // 
+            this.cbEvaluacionDesvia.FormattingEnabled = true;
+            this.cbEvaluacionDesvia.Location = new System.Drawing.Point(150, 107);
+            this.cbEvaluacionDesvia.Name = "cbEvaluacionDesvia";
+            this.cbEvaluacionDesvia.Size = new System.Drawing.Size(154, 24);
+            this.cbEvaluacionDesvia.TabIndex = 9;
+            // 
+            // lbEvaluacionDesviaciones
+            // 
+            this.lbEvaluacionDesviaciones.AutoSize = true;
+            this.lbEvaluacionDesviaciones.Location = new System.Drawing.Point(22, 112);
+            this.lbEvaluacionDesviaciones.Name = "lbEvaluacionDesviaciones";
+            this.lbEvaluacionDesviaciones.Size = new System.Drawing.Size(74, 16);
+            this.lbEvaluacionDesviaciones.TabIndex = 8;
+            this.lbEvaluacionDesviaciones.Text = "Evaluacion";
+            // 
             // btnLimpiar
             // 
             this.btnLimpiar.Location = new System.Drawing.Point(193, 374);
@@ -76,6 +93,7 @@
             this.btnLimpiar.TabIndex = 7;
             this.btnLimpiar.Text = "Limpiar";
             this.btnLimpiar.UseVisualStyleBackColor = true;
+            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
             // 
             // btnGuardar
             // 
@@ -85,6 +103,7 @@
             this.btnGuardar.TabIndex = 6;
             this.btnGuardar.Text = "Guardar";
             this.btnGuardar.UseVisualStyleBackColor = true;
+            this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
             // 
             // txDescrip
             // 
@@ -140,7 +159,6 @@
             this.lbTipoIncidencia.Size = new System.Drawing.Size(118, 16);
             this.lbTipoIncidencia.TabIndex = 0;
             this.lbTipoIncidencia.Text = "Tipo de Incidencia";
-            this.lbTipoIncidencia.Click += new System.EventHandler(this.lbTipoIncidencia_Click);
             // 
             // gbDesviaRegis
             // 
@@ -186,6 +204,7 @@
             this.btnRefrescarr.TabIndex = 1;
             this.btnRefrescarr.Text = "Refrescar";
             this.btnRefrescarr.UseVisualStyleBackColor = true;
+            this.btnRefrescarr.Click += new System.EventHandler(this.btnRefrescarr_Click);
             // 
             // lbFiltrartipo
             // 
@@ -195,23 +214,6 @@
             this.lbFiltrartipo.Size = new System.Drawing.Size(91, 16);
             this.lbFiltrartipo.TabIndex = 0;
             this.lbFiltrartipo.Text = "Filtrar por tipo:";
-            // 
-            // lbEvaluacionDesviaciones
-            // 
-            this.lbEvaluacionDesviaciones.AutoSize = true;
-            this.lbEvaluacionDesviaciones.Location = new System.Drawing.Point(22, 112);
-            this.lbEvaluacionDesviaciones.Name = "lbEvaluacionDesviaciones";
-            this.lbEvaluacionDesviaciones.Size = new System.Drawing.Size(74, 16);
-            this.lbEvaluacionDesviaciones.TabIndex = 8;
-            this.lbEvaluacionDesviaciones.Text = "Evaluacion";
-            // 
-            // cbEvaluacionDesvia
-            // 
-            this.cbEvaluacionDesvia.FormattingEnabled = true;
-            this.cbEvaluacionDesvia.Location = new System.Drawing.Point(150, 107);
-            this.cbEvaluacionDesvia.Name = "cbEvaluacionDesvia";
-            this.cbEvaluacionDesvia.Size = new System.Drawing.Size(154, 24);
-            this.cbEvaluacionDesvia.TabIndex = 9;
             // 
             // SeguiDesviaciones
             // 

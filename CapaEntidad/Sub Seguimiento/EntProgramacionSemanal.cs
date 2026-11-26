@@ -13,9 +13,7 @@ namespace CapaEntidad
 
         public int IdModulo { get; set; }
 
-        public DateTime fechaInicio { get; set; }
-
-        public DateTime fechafin {  get; set; }
+        public DateTime fechaevaluacion { get; set; }
 
         public string estado { get; set; }
     }

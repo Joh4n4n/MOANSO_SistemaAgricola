@@ -10,9 +10,11 @@ namespace CapaEntidad.Sub_Trasplante_Entidad
     {
         public int IdConsultaIncidencia { get; set; }
 
+        public int IdResponsableCampo { get; set; }
+
         public DateTime FechaConsulta { get; set; }
 
-        public string CriterioConsulta { get; set; } 
+        public string CriterioConsulta { get; set; } = string.Empty;
 
         public int CantidadResultados { get; set; }
     }

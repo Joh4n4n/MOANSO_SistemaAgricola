@@ -14,13 +14,17 @@ namespace CapaEntidad.Sub_Trasplante_Entidad
 
         public int IdOperadorMaquinaria { get; set; }
 
-        public string ZonaTrasplante { get; set; } 
+        public int IdTipoIncidencia { get; set; }
 
-        public string Descripcion { get; set; } 
+        public string NombreTipoIncidencia { get; set; } = string.Empty;
+
+        public string ZonaTrasplante { get; set; } = string.Empty;
+
+        public string Descripcion { get; set; } = string.Empty;
 
         public DateTime FechaRegistro { get; set; }
 
-        public string EstadoIncidencia { get; set; }
+        public string EstadoIncidencia { get; set; } = string.Empty;
 
         public DateTime? FechaEnvioMantenimiento { get; set; }
     }

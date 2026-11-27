@@ -10,17 +10,17 @@ namespace CapaEntidad.Sub_Trasplante_Entidad
     {
         public int IdTrabajador { get; set; }
 
-        public string CodigoTrabajador { get; set; }
+        public string CodigoTrabajador { get; set; } = string.Empty;
 
-        public string Nombres { get; set; } 
+        public string Nombres { get; set; } = string.Empty;
 
-        public string Apellidos { get; set; } 
+        public string Apellidos { get; set; } = string.Empty;
 
-        public string DocumentoIdentidad { get; set; } 
+        public string DocumentoIdentidad { get; set; } = string.Empty;
 
-        public string Cargo { get; set; } 
+        public string Rol { get; set; } = string.Empty;
 
-        public bool Estado { get; set; } 
+        public bool Estado { get; set; }
 
         public DateTime FechaRegistro { get; set; }
 

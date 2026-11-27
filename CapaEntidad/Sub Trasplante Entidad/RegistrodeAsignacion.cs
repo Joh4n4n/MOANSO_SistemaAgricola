@@ -16,6 +16,12 @@ namespace CapaEntidad.Sub_Trasplante_Entidad
 
         public DateTime FechaAsignacion { get; set; }
 
-        public string EstadoAsignacion { get; set; }
+        public string EstadoAsignacion { get; set; } = string.Empty;
+
+        public List<int> IdTrabajadores { get; set; }
+            = new List<int>();
+
+        public List<int> IdMaquinas { get; set; }
+            = new List<int>();
     }
 }

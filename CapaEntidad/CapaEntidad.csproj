@@ -54,9 +54,13 @@
     <Compile Include="Sub Trasplante Entidad\MantenerTrabajadores.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Sub Trasplante Entidad\RegistTrasplante.cs" />
+    <Compile Include="SubinspeccionyTratamiento\Tratamiento.cs" />
+    <Compile Include="SubinspeccionyTratamiento\AplicacionTratamiento.cs" />
+    <Compile Include="SubinspeccionyTratamiento\PlagaEnfermedadDano.cs" />
+    <Compile Include="SubinspeccionyTratamiento\ProductoAplicar.cs" />
+    <Compile Include="SubinspeccionyTratamiento\MuestraAreaDano.cs" />
+    <Compile Include="SubinspeccionyTratamiento\AjusteTratamiento.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="SubinspeccionyTratamiento\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

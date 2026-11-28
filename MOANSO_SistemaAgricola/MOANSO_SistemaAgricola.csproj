@@ -52,146 +52,10 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmConsultaModulos.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmConsultaModulos.Designer.cs">
-      <DependentUpon>FrmConsultaModulos.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmConsultaModulos.resx">
-      <DependentUpon>FrmConsultaModulos.cs</DependentUpon>
-    </EmbeddedResource>
     <Compile Include="Form1.Fitosanidad.cs">
       <DependentUpon>Form1.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FitosanidadUi.cs" />
-    <Compile Include="InspeccionyTratamientoForms\FrmFichaModulo.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmFichaModulo.Designer.cs">
-      <DependentUpon>FrmFichaModulo.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmFichaModulo.resx">
-      <DependentUpon>FrmFichaModulo.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmRegistroEstadoMuestras.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmRegistroEstadoMuestras.Designer.cs">
-      <DependentUpon>FrmRegistroEstadoMuestras.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmRegistroEstadoMuestras.resx">
-      <DependentUpon>FrmRegistroEstadoMuestras.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmConsultaInformeDesviacion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmConsultaInformeDesviacion.Designer.cs">
-      <DependentUpon>FrmConsultaInformeDesviacion.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmConsultaInformeDesviacion.resx">
-      <DependentUpon>FrmConsultaInformeDesviacion.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmRegistroInspeccionIncidencia.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmRegistroInspeccionIncidencia.Designer.cs">
-      <DependentUpon>FrmRegistroInspeccionIncidencia.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmRegistroInspeccionIncidencia.resx">
-      <DependentUpon>FrmRegistroInspeccionIncidencia.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmMantenedorTratamiento.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmMantenedorTratamiento.Designer.cs">
-      <DependentUpon>FrmMantenedorTratamiento.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmMantenedorTratamiento.resx">
-      <DependentUpon>FrmMantenedorTratamiento.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmCorreccionesTratamiento.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmCorreccionesTratamiento.Designer.cs">
-      <DependentUpon>FrmCorreccionesTratamiento.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmCorreccionesTratamiento.resx">
-      <DependentUpon>FrmCorreccionesTratamiento.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmTratamientosPendientes.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmTratamientosPendientes.Designer.cs">
-      <DependentUpon>FrmTratamientosPendientes.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmTratamientosPendientes.resx">
-      <DependentUpon>FrmTratamientosPendientes.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmRevisionTratamiento.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmRevisionTratamiento.Designer.cs">
-      <DependentUpon>FrmRevisionTratamiento.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmRevisionTratamiento.resx">
-      <DependentUpon>FrmRevisionTratamiento.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmSolicitudCorreccion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmSolicitudCorreccion.Designer.cs">
-      <DependentUpon>FrmSolicitudCorreccion.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmSolicitudCorreccion.resx">
-      <DependentUpon>FrmSolicitudCorreccion.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmTratamientosAprobados.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmTratamientosAprobados.Designer.cs">
-      <DependentUpon>FrmTratamientosAprobados.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmTratamientosAprobados.resx">
-      <DependentUpon>FrmTratamientosAprobados.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmPreparacionAplicacion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmPreparacionAplicacion.Designer.cs">
-      <DependentUpon>FrmPreparacionAplicacion.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmPreparacionAplicacion.resx">
-      <DependentUpon>FrmPreparacionAplicacion.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmRegistroAplicacion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmRegistroAplicacion.Designer.cs">
-      <DependentUpon>FrmRegistroAplicacion.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmRegistroAplicacion.resx">
-      <DependentUpon>FrmRegistroAplicacion.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmDocumentoAplicacion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmDocumentoAplicacion.Designer.cs">
-      <DependentUpon>FrmDocumentoAplicacion.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmDocumentoAplicacion.resx">
-      <DependentUpon>FrmDocumentoAplicacion.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Include="InspeccionyTratamientoForms\FrmSeguimientoEvolucion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="InspeccionyTratamientoForms\FrmSeguimientoEvolucion.Designer.cs">
-      <DependentUpon>FrmSeguimientoEvolucion.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="InspeccionyTratamientoForms\FrmSeguimientoEvolucion.resx">
-      <DependentUpon>FrmSeguimientoEvolucion.cs</DependentUpon>
-    </EmbeddedResource>
     <Compile Include="Sub SeguimientoForms\SeguiDesviaciones.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -248,6 +112,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="InspeccionyTratamientoForms\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

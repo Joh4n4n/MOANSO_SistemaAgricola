@@ -28,10 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.buttonOrdeTras = new System.Windows.Forms.Button();
-            this.buttonTrabajador = new System.Windows.Forms.Button();
-            this.buttonRegistrTras = new System.Windows.Forms.Button();
-            this.buttonRegistrIncide = new System.Windows.Forms.Button();
+            this.btnOrden = new System.Windows.Forms.Button();
+            this.btnTrabajador = new System.Windows.Forms.Button();
+            this.btnTrasplante = new System.Windows.Forms.Button();
+            this.btnIncidencias = new System.Windows.Forms.Button();
             this.panelNuevIncidencia = new System.Windows.Forms.Panel();
             this.labelDescripci = new System.Windows.Forms.Label();
             this.textBoxDescripcion = new System.Windows.Forms.TextBox();
@@ -43,61 +43,58 @@
             this.labelOrdeTraspl = new System.Windows.Forms.Label();
             this.labelNuevaIncide = new System.Windows.Forms.Label();
             this.panelIncidenRegistra = new System.Windows.Forms.Panel();
-            this.textBoxIncideRegistra6 = new System.Windows.Forms.TextBox();
-            this.textBoxIncideRegistra5 = new System.Windows.Forms.TextBox();
-            this.textBoxIncideRegistra4 = new System.Windows.Forms.TextBox();
-            this.textBoxIncideRegistra3 = new System.Windows.Forms.TextBox();
-            this.textBoxIncideRegistra2 = new System.Windows.Forms.TextBox();
-            this.textBoxIncideRegistra1 = new System.Windows.Forms.TextBox();
             this.labelEstad = new System.Windows.Forms.Label();
             this.labelZona2 = new System.Windows.Forms.Label();
             this.labelTipo = new System.Windows.Forms.Label();
             this.labelFecha = new System.Windows.Forms.Label();
             this.labelIncideRegistr = new System.Windows.Forms.Label();
+            this.btnEnviarMantenimiento = new System.Windows.Forms.Button();
+            this.btnRegistrar = new System.Windows.Forms.Button();
+            this.RegistraIncidenc = new System.Windows.Forms.ListView();
             this.panelNuevIncidencia.SuspendLayout();
             this.panelIncidenRegistra.SuspendLayout();
             this.SuspendLayout();
             // 
-            // buttonOrdeTras
+            // btnOrden
             // 
-            this.buttonOrdeTras.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonOrdeTras.Location = new System.Drawing.Point(35, 70);
-            this.buttonOrdeTras.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.buttonOrdeTras.Name = "buttonOrdeTras";
-            this.buttonOrdeTras.Size = new System.Drawing.Size(179, 38);
-            this.buttonOrdeTras.TabIndex = 2;
-            this.buttonOrdeTras.Text = "Orden De Trasplante";
-            this.buttonOrdeTras.UseVisualStyleBackColor = true;
+            this.btnOrden.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOrden.Location = new System.Drawing.Point(35, 70);
+            this.btnOrden.Margin = new System.Windows.Forms.Padding(4);
+            this.btnOrden.Name = "btnOrden";
+            this.btnOrden.Size = new System.Drawing.Size(179, 38);
+            this.btnOrden.TabIndex = 2;
+            this.btnOrden.Text = "Orden De Trasplante";
+            this.btnOrden.UseVisualStyleBackColor = true;
             // 
-            // buttonTrabajador
+            // btnTrabajador
             // 
-            this.buttonTrabajador.Location = new System.Drawing.Point(281, 70);
-            this.buttonTrabajador.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.buttonTrabajador.Name = "buttonTrabajador";
-            this.buttonTrabajador.Size = new System.Drawing.Size(143, 38);
-            this.buttonTrabajador.TabIndex = 3;
-            this.buttonTrabajador.Text = "Trabajador";
-            this.buttonTrabajador.UseVisualStyleBackColor = true;
+            this.btnTrabajador.Location = new System.Drawing.Point(281, 70);
+            this.btnTrabajador.Margin = new System.Windows.Forms.Padding(4);
+            this.btnTrabajador.Name = "btnTrabajador";
+            this.btnTrabajador.Size = new System.Drawing.Size(143, 38);
+            this.btnTrabajador.TabIndex = 3;
+            this.btnTrabajador.Text = "Trabajador";
+            this.btnTrabajador.UseVisualStyleBackColor = true;
             // 
-            // buttonRegistrTras
+            // btnTrasplante
             // 
-            this.buttonRegistrTras.Location = new System.Drawing.Point(492, 70);
-            this.buttonRegistrTras.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.buttonRegistrTras.Name = "buttonRegistrTras";
-            this.buttonRegistrTras.Size = new System.Drawing.Size(155, 38);
-            this.buttonRegistrTras.TabIndex = 4;
-            this.buttonRegistrTras.Text = "Registrar Trasplante";
-            this.buttonRegistrTras.UseVisualStyleBackColor = true;
+            this.btnTrasplante.Location = new System.Drawing.Point(492, 70);
+            this.btnTrasplante.Margin = new System.Windows.Forms.Padding(4);
+            this.btnTrasplante.Name = "btnTrasplante";
+            this.btnTrasplante.Size = new System.Drawing.Size(155, 38);
+            this.btnTrasplante.TabIndex = 4;
+            this.btnTrasplante.Text = "Registrar Trasplante";
+            this.btnTrasplante.UseVisualStyleBackColor = true;
             // 
-            // buttonRegistrIncide
+            // btnIncidencias
             // 
-            this.buttonRegistrIncide.Location = new System.Drawing.Point(707, 70);
-            this.buttonRegistrIncide.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.buttonRegistrIncide.Name = "buttonRegistrIncide";
-            this.buttonRegistrIncide.Size = new System.Drawing.Size(152, 38);
-            this.buttonRegistrIncide.TabIndex = 5;
-            this.buttonRegistrIncide.Text = "Registar Incidencias";
-            this.buttonRegistrIncide.UseVisualStyleBackColor = true;
+            this.btnIncidencias.Location = new System.Drawing.Point(707, 70);
+            this.btnIncidencias.Margin = new System.Windows.Forms.Padding(4);
+            this.btnIncidencias.Name = "btnIncidencias";
+            this.btnIncidencias.Size = new System.Drawing.Size(152, 38);
+            this.btnIncidencias.TabIndex = 5;
+            this.btnIncidencias.Text = "Registar Incidencias";
+            this.btnIncidencias.UseVisualStyleBackColor = true;
             // 
             // panelNuevIncidencia
             // 
@@ -111,7 +108,7 @@
             this.panelNuevIncidencia.Controls.Add(this.labelOrdeTraspl);
             this.panelNuevIncidencia.Controls.Add(this.labelNuevaIncide);
             this.panelNuevIncidencia.Location = new System.Drawing.Point(16, 167);
-            this.panelNuevIncidencia.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelNuevIncidencia.Margin = new System.Windows.Forms.Padding(4);
             this.panelNuevIncidencia.Name = "panelNuevIncidencia";
             this.panelNuevIncidencia.Size = new System.Drawing.Size(408, 519);
             this.panelNuevIncidencia.TabIndex = 9;
@@ -125,12 +122,11 @@
             this.labelDescripci.Size = new System.Drawing.Size(79, 16);
             this.labelDescripci.TabIndex = 21;
             this.labelDescripci.Text = "Descripcion";
-            this.labelDescripci.Click += new System.EventHandler(this.label6_Click);
             // 
             // textBoxDescripcion
             // 
             this.textBoxDescripcion.Location = new System.Drawing.Point(36, 411);
-            this.textBoxDescripcion.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxDescripcion.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxDescripcion.Multiline = true;
             this.textBoxDescripcion.Name = "textBoxDescripcion";
             this.textBoxDescripcion.Size = new System.Drawing.Size(341, 89);
@@ -140,11 +136,10 @@
             // 
             this.comboBoxTipoInciden.FormattingEnabled = true;
             this.comboBoxTipoInciden.Location = new System.Drawing.Point(36, 326);
-            this.comboBoxTipoInciden.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.comboBoxTipoInciden.Margin = new System.Windows.Forms.Padding(4);
             this.comboBoxTipoInciden.Name = "comboBoxTipoInciden";
             this.comboBoxTipoInciden.Size = new System.Drawing.Size(341, 24);
             this.comboBoxTipoInciden.TabIndex = 19;
-            this.comboBoxTipoInciden.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
             // 
             // labelTipoIncide
             // 
@@ -159,7 +154,7 @@
             // textBoxZonaTraspla
             // 
             this.textBoxZonaTraspla.Location = new System.Drawing.Point(36, 230);
-            this.textBoxZonaTraspla.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxZonaTraspla.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxZonaTraspla.Multiline = true;
             this.textBoxZonaTraspla.Name = "textBoxZonaTraspla";
             this.textBoxZonaTraspla.Size = new System.Drawing.Size(341, 32);
@@ -178,7 +173,7 @@
             // textBoxOrdenTraspla
             // 
             this.textBoxOrdenTraspla.Location = new System.Drawing.Point(36, 129);
-            this.textBoxOrdenTraspla.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxOrdenTraspla.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxOrdenTraspla.Multiline = true;
             this.textBoxOrdenTraspla.Name = "textBoxOrdenTraspla";
             this.textBoxOrdenTraspla.Size = new System.Drawing.Size(341, 32);
@@ -207,76 +202,17 @@
             // 
             // panelIncidenRegistra
             // 
-            this.panelIncidenRegistra.Controls.Add(this.textBoxIncideRegistra6);
-            this.panelIncidenRegistra.Controls.Add(this.textBoxIncideRegistra5);
-            this.panelIncidenRegistra.Controls.Add(this.textBoxIncideRegistra4);
-            this.panelIncidenRegistra.Controls.Add(this.textBoxIncideRegistra3);
-            this.panelIncidenRegistra.Controls.Add(this.textBoxIncideRegistra2);
-            this.panelIncidenRegistra.Controls.Add(this.textBoxIncideRegistra1);
+            this.panelIncidenRegistra.Controls.Add(this.RegistraIncidenc);
             this.panelIncidenRegistra.Controls.Add(this.labelEstad);
             this.panelIncidenRegistra.Controls.Add(this.labelZona2);
             this.panelIncidenRegistra.Controls.Add(this.labelTipo);
             this.panelIncidenRegistra.Controls.Add(this.labelFecha);
             this.panelIncidenRegistra.Controls.Add(this.labelIncideRegistr);
             this.panelIncidenRegistra.Location = new System.Drawing.Point(453, 167);
-            this.panelIncidenRegistra.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelIncidenRegistra.Margin = new System.Windows.Forms.Padding(4);
             this.panelIncidenRegistra.Name = "panelIncidenRegistra";
             this.panelIncidenRegistra.Size = new System.Drawing.Size(709, 519);
             this.panelIncidenRegistra.TabIndex = 10;
-            // 
-            // textBoxIncideRegistra6
-            // 
-            this.textBoxIncideRegistra6.Location = new System.Drawing.Point(39, 448);
-            this.textBoxIncideRegistra6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.textBoxIncideRegistra6.Multiline = true;
-            this.textBoxIncideRegistra6.Name = "textBoxIncideRegistra6";
-            this.textBoxIncideRegistra6.Size = new System.Drawing.Size(616, 32);
-            this.textBoxIncideRegistra6.TabIndex = 30;
-            // 
-            // textBoxIncideRegistra5
-            // 
-            this.textBoxIncideRegistra5.Location = new System.Drawing.Point(39, 390);
-            this.textBoxIncideRegistra5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.textBoxIncideRegistra5.Multiline = true;
-            this.textBoxIncideRegistra5.Name = "textBoxIncideRegistra5";
-            this.textBoxIncideRegistra5.Size = new System.Drawing.Size(616, 32);
-            this.textBoxIncideRegistra5.TabIndex = 29;
-            // 
-            // textBoxIncideRegistra4
-            // 
-            this.textBoxIncideRegistra4.Location = new System.Drawing.Point(39, 326);
-            this.textBoxIncideRegistra4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.textBoxIncideRegistra4.Multiline = true;
-            this.textBoxIncideRegistra4.Name = "textBoxIncideRegistra4";
-            this.textBoxIncideRegistra4.Size = new System.Drawing.Size(616, 32);
-            this.textBoxIncideRegistra4.TabIndex = 28;
-            // 
-            // textBoxIncideRegistra3
-            // 
-            this.textBoxIncideRegistra3.Location = new System.Drawing.Point(39, 262);
-            this.textBoxIncideRegistra3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.textBoxIncideRegistra3.Multiline = true;
-            this.textBoxIncideRegistra3.Name = "textBoxIncideRegistra3";
-            this.textBoxIncideRegistra3.Size = new System.Drawing.Size(616, 32);
-            this.textBoxIncideRegistra3.TabIndex = 27;
-            // 
-            // textBoxIncideRegistra2
-            // 
-            this.textBoxIncideRegistra2.Location = new System.Drawing.Point(39, 197);
-            this.textBoxIncideRegistra2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.textBoxIncideRegistra2.Multiline = true;
-            this.textBoxIncideRegistra2.Name = "textBoxIncideRegistra2";
-            this.textBoxIncideRegistra2.Size = new System.Drawing.Size(616, 32);
-            this.textBoxIncideRegistra2.TabIndex = 26;
-            // 
-            // textBoxIncideRegistra1
-            // 
-            this.textBoxIncideRegistra1.Location = new System.Drawing.Point(39, 144);
-            this.textBoxIncideRegistra1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.textBoxIncideRegistra1.Multiline = true;
-            this.textBoxIncideRegistra1.Name = "textBoxIncideRegistra1";
-            this.textBoxIncideRegistra1.Size = new System.Drawing.Size(616, 32);
-            this.textBoxIncideRegistra1.TabIndex = 22;
             // 
             // labelEstad
             // 
@@ -329,20 +265,52 @@
             this.labelIncideRegistr.TabIndex = 1;
             this.labelIncideRegistr.Text = "Incidencias Registradas";
             // 
+            // btnEnviarMantenimiento
+            // 
+            this.btnEnviarMantenimiento.Location = new System.Drawing.Point(926, 717);
+            this.btnEnviarMantenimiento.Name = "btnEnviarMantenimiento";
+            this.btnEnviarMantenimiento.Size = new System.Drawing.Size(236, 39);
+            this.btnEnviarMantenimiento.TabIndex = 11;
+            this.btnEnviarMantenimiento.Text = "Enviar incidencia a Mantenimiento";
+            this.btnEnviarMantenimiento.UseVisualStyleBackColor = true;
+            // 
+            // btnRegistrar
+            // 
+            this.btnRegistrar.Location = new System.Drawing.Point(150, 717);
+            this.btnRegistrar.Name = "btnRegistrar";
+            this.btnRegistrar.Size = new System.Drawing.Size(128, 39);
+            this.btnRegistrar.TabIndex = 12;
+            this.btnRegistrar.Text = "Registrar";
+            this.btnRegistrar.UseVisualStyleBackColor = true;
+            // 
+            // RegistraIncidenc
+            // 
+            this.RegistraIncidenc.FullRowSelect = true;
+            this.RegistraIncidenc.HideSelection = false;
+            this.RegistraIncidenc.Location = new System.Drawing.Point(39, 140);
+            this.RegistraIncidenc.Name = "RegistraIncidenc";
+            this.RegistraIncidenc.Size = new System.Drawing.Size(582, 343);
+            this.RegistraIncidenc.TabIndex = 26;
+            this.RegistraIncidenc.UseCompatibleStateImageBehavior = false;
+            this.RegistraIncidenc.View = System.Windows.Forms.View.Details;
+            // 
             // Pantalla4
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1220, 782);
+            this.Controls.Add(this.btnRegistrar);
+            this.Controls.Add(this.btnEnviarMantenimiento);
             this.Controls.Add(this.panelIncidenRegistra);
             this.Controls.Add(this.panelNuevIncidencia);
-            this.Controls.Add(this.buttonRegistrIncide);
-            this.Controls.Add(this.buttonRegistrTras);
-            this.Controls.Add(this.buttonTrabajador);
-            this.Controls.Add(this.buttonOrdeTras);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Controls.Add(this.btnIncidencias);
+            this.Controls.Add(this.btnTrasplante);
+            this.Controls.Add(this.btnTrabajador);
+            this.Controls.Add(this.btnOrden);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Pantalla4";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.Pantalla4_Load);
             this.panelNuevIncidencia.ResumeLayout(false);
             this.panelNuevIncidencia.PerformLayout();
             this.panelIncidenRegistra.ResumeLayout(false);
@@ -353,10 +321,10 @@
 
         #endregion
 
-        private System.Windows.Forms.Button buttonOrdeTras;
-        private System.Windows.Forms.Button buttonTrabajador;
-        private System.Windows.Forms.Button buttonRegistrTras;
-        private System.Windows.Forms.Button buttonRegistrIncide;
+        private System.Windows.Forms.Button btnOrden;
+        private System.Windows.Forms.Button btnTrabajador;
+        private System.Windows.Forms.Button btnTrasplante;
+        private System.Windows.Forms.Button btnIncidencias;
         private System.Windows.Forms.Panel panelNuevIncidencia;
         private System.Windows.Forms.Panel panelIncidenRegistra;
         private System.Windows.Forms.Label labelNuevaIncide;
@@ -369,15 +337,12 @@
         private System.Windows.Forms.ComboBox comboBoxTipoInciden;
         private System.Windows.Forms.Label labelDescripci;
         private System.Windows.Forms.TextBox textBoxDescripcion;
-        private System.Windows.Forms.TextBox textBoxIncideRegistra2;
-        private System.Windows.Forms.TextBox textBoxIncideRegistra1;
         private System.Windows.Forms.Label labelEstad;
         private System.Windows.Forms.Label labelZona2;
         private System.Windows.Forms.Label labelTipo;
         private System.Windows.Forms.Label labelFecha;
-        private System.Windows.Forms.TextBox textBoxIncideRegistra3;
-        private System.Windows.Forms.TextBox textBoxIncideRegistra6;
-        private System.Windows.Forms.TextBox textBoxIncideRegistra5;
-        private System.Windows.Forms.TextBox textBoxIncideRegistra4;
+        private System.Windows.Forms.Button btnEnviarMantenimiento;
+        private System.Windows.Forms.Button btnRegistrar;
+        private System.Windows.Forms.ListView RegistraIncidenc;
     }
 }

@@ -98,6 +98,11 @@
     <Compile Include="dat Sub Seguimiento\datModuloSeguimiento.cs" />
     <Compile Include="dat Sub Seguimiento\datProgramacionSeguimiento.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sub Trasplante Datos\MantenerTrabajadoresDato.cs" />
+    <Compile Include="Sub Trasplante Datos\RegistIncidenciaDato.cs" />
+    <Compile Include="Sub Trasplante Datos\RegistrarconsuldeIncidenciaDato.cs" />
+    <Compile Include="Sub Trasplante Datos\RegistrodeAsignacionDato.cs" />
+    <Compile Include="Sub Trasplante Datos\RegistTrasplanteDato.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />

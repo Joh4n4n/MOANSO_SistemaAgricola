@@ -48,8 +48,13 @@
     <Compile Include="Sub Seguimiento\Planta.cs" />
     <Compile Include="Sub Seguimiento\EntProgramacionSemanal.cs" />
     <Compile Include="Sub Seguimiento\TipoIncidencia.cs" />
-    <Compile Include="Trasplante.cs" />
+    <Compile Include="Sub Trasplante Entidad\RegistIncidencia.cs" />
+    <Compile Include="Sub Trasplante Entidad\RegistrodeAsignacion.cs" />
+    <Compile Include="Sub Trasplante Entidad\RegistrarconsuldeIncidencia.cs" />
+    <Compile Include="Sub Trasplante Entidad\MantenerTrabajadores.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sub Trasplante Entidad\RegistTrasplante.cs" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

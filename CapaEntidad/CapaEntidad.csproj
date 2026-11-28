@@ -55,5 +55,8 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Sub Trasplante Entidad\RegistTrasplante.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="SubinspeccionyTratamiento\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

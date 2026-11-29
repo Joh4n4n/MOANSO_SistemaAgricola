@@ -157,6 +157,7 @@
             this.btnNuevomodulotrunoprep.TabIndex = 12;
             this.btnNuevomodulotrunoprep.Text = "Nuevo";
             this.btnNuevomodulotrunoprep.UseVisualStyleBackColor = true;
+            this.btnNuevomodulotrunoprep.Click += new System.EventHandler(this.btnNuevomodulotrunoprep_Click);
             // 
             // btnEditarModulotiempoprep
             // 
@@ -166,6 +167,7 @@
             this.btnEditarModulotiempoprep.TabIndex = 13;
             this.btnEditarModulotiempoprep.Text = "Editar";
             this.btnEditarModulotiempoprep.UseVisualStyleBackColor = true;
+            this.btnEditarModulotiempoprep.Click += new System.EventHandler(this.btnEditarModulotiempoprep_Click);
             // 
             // btn_inhabilitarmoduloturnoprep
             // 
@@ -175,6 +177,7 @@
             this.btn_inhabilitarmoduloturnoprep.TabIndex = 14;
             this.btn_inhabilitarmoduloturnoprep.Text = "Inhabilitar";
             this.btn_inhabilitarmoduloturnoprep.UseVisualStyleBackColor = true;
+            this.btn_inhabilitarmoduloturnoprep.Click += new System.EventHandler(this.btn_inhabilitarmoduloturnoprep_Click);
             // 
             // btnLimpiarModuloprep
             // 
@@ -184,6 +187,7 @@
             this.btnLimpiarModuloprep.TabIndex = 15;
             this.btnLimpiarModuloprep.Text = "Limpiar";
             this.btnLimpiarModuloprep.UseVisualStyleBackColor = true;
+            this.btnLimpiarModuloprep.Click += new System.EventHandler(this.btnLimpiarModuloprep_Click);
             // 
             // btnBuscarporModuloprep
             // 
@@ -193,6 +197,7 @@
             this.btnBuscarporModuloprep.TabIndex = 16;
             this.btnBuscarporModuloprep.Text = "Buscar";
             this.btnBuscarporModuloprep.UseVisualStyleBackColor = true;
+            this.btnBuscarporModuloprep.Click += new System.EventHandler(this.btnBuscarporModuloprep_Click);
             // 
             // dgvModuloTurnoprep
             // 
@@ -203,6 +208,7 @@
             this.dgvModuloTurnoprep.RowTemplate.Height = 24;
             this.dgvModuloTurnoprep.Size = new System.Drawing.Size(773, 132);
             this.dgvModuloTurnoprep.TabIndex = 17;
+            this.dgvModuloTurnoprep.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvModuloTurnoprep_CellClick);
             // 
             // frmMantenedorModuloTurno
             // 

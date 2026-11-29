@@ -88,11 +88,11 @@
             // lbestadoregismaquiprep
             // 
             this.lbestadoregismaquiprep.AutoSize = true;
-            this.lbestadoregismaquiprep.Location = new System.Drawing.Point(13, 161);
+            this.lbestadoregismaquiprep.Location = new System.Drawing.Point(30, 160);
             this.lbestadoregismaquiprep.Name = "lbestadoregismaquiprep";
-            this.lbestadoregismaquiprep.Size = new System.Drawing.Size(101, 16);
+            this.lbestadoregismaquiprep.Size = new System.Drawing.Size(56, 16);
             this.lbestadoregismaquiprep.TabIndex = 4;
-            this.lbestadoregismaquiprep.Text = "Estado registro:";
+            this.lbestadoregismaquiprep.Text = "Estado :";
             // 
             // txtCodigomaquinariaprep
             // 
@@ -156,6 +156,7 @@
             this.dgvmaquinariaprep.RowTemplate.Height = 24;
             this.dgvmaquinariaprep.Size = new System.Drawing.Size(778, 168);
             this.dgvmaquinariaprep.TabIndex = 12;
+            this.dgvmaquinariaprep.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvmaquinariaprep_CellClick);
             // 
             // btnBuscarMaquinariaprep
             // 
@@ -165,6 +166,7 @@
             this.btnBuscarMaquinariaprep.TabIndex = 13;
             this.btnBuscarMaquinariaprep.Text = "Buscar";
             this.btnBuscarMaquinariaprep.UseVisualStyleBackColor = true;
+            this.btnBuscarMaquinariaprep.Click += new System.EventHandler(this.btnBuscarMaquinariaprep_Click);
             // 
             // btnNuevaMaquinariaprep
             // 
@@ -174,6 +176,7 @@
             this.btnNuevaMaquinariaprep.TabIndex = 14;
             this.btnNuevaMaquinariaprep.Text = "Nueva";
             this.btnNuevaMaquinariaprep.UseVisualStyleBackColor = true;
+            this.btnNuevaMaquinariaprep.Click += new System.EventHandler(this.btnNuevaMaquinariaprep_Click);
             // 
             // btnEditarmaquinariaprep
             // 
@@ -183,6 +186,7 @@
             this.btnEditarmaquinariaprep.TabIndex = 15;
             this.btnEditarmaquinariaprep.Text = "Editar";
             this.btnEditarmaquinariaprep.UseVisualStyleBackColor = true;
+            this.btnEditarmaquinariaprep.Click += new System.EventHandler(this.btnEditarmaquinariaprep_Click);
             // 
             // btnInhabilitarmaquinariaprep
             // 
@@ -192,6 +196,7 @@
             this.btnInhabilitarmaquinariaprep.TabIndex = 16;
             this.btnInhabilitarmaquinariaprep.Text = "Inhabilitar";
             this.btnInhabilitarmaquinariaprep.UseVisualStyleBackColor = true;
+            this.btnInhabilitarmaquinariaprep.Click += new System.EventHandler(this.btnInhabilitarmaquinariaprep_Click);
             // 
             // btnLimpiarMaquinariaprep
             // 
@@ -201,6 +206,7 @@
             this.btnLimpiarMaquinariaprep.TabIndex = 17;
             this.btnLimpiarMaquinariaprep.Text = "Limpiar";
             this.btnLimpiarMaquinariaprep.UseVisualStyleBackColor = true;
+            this.btnLimpiarMaquinariaprep.Click += new System.EventHandler(this.btnLimpiarMaquinariaprep_Click);
             // 
             // frmMantenedorMaquinaria
             // 

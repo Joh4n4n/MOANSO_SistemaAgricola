@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.lbcodigoordenprep = new System.Windows.Forms.Label();
-            this.lbsolicitudreferprep = new System.Windows.Forms.Label();
             this.lbfechaemisionprep = new System.Windows.Forms.Label();
             this.lbsolicireferenprep = new System.Windows.Forms.Label();
             this.informeestadorefprep = new System.Windows.Forms.Label();
@@ -39,7 +38,6 @@
             this.btnemitirordenprep = new System.Windows.Forms.Button();
             this.btnlimpiarordenprep = new System.Windows.Forms.Button();
             this.txCodigoordenprep = new System.Windows.Forms.TextBox();
-            this.cbsolicitudrefrenciaprep = new System.Windows.Forms.ComboBox();
             this.dtpfechaemisionprep = new System.Windows.Forms.DateTimePicker();
             this.cbsolicitudreferenciaprep = new System.Windows.Forms.ComboBox();
             this.cbinformeestadoreferenciaprep = new System.Windows.Forms.ComboBox();
@@ -57,15 +55,6 @@
             this.lbcodigoordenprep.Size = new System.Drawing.Size(89, 16);
             this.lbcodigoordenprep.TabIndex = 0;
             this.lbcodigoordenprep.Text = "Código orden";
-            // 
-            // lbsolicitudreferprep
-            // 
-            this.lbsolicitudreferprep.AutoSize = true;
-            this.lbsolicitudreferprep.Location = new System.Drawing.Point(29, 71);
-            this.lbsolicitudreferprep.Name = "lbsolicitudreferprep";
-            this.lbsolicitudreferprep.Size = new System.Drawing.Size(121, 16);
-            this.lbsolicitudreferprep.TabIndex = 1;
-            this.lbsolicitudreferprep.Text = "Solicitud referencia";
             // 
             // lbfechaemisionprep
             // 
@@ -129,6 +118,7 @@
             this.btnemitirordenprep.TabIndex = 8;
             this.btnemitirordenprep.Text = "Emitir orden";
             this.btnemitirordenprep.UseVisualStyleBackColor = true;
+            this.btnemitirordenprep.Click += new System.EventHandler(this.btnemitirordenprep_Click);
             // 
             // btnlimpiarordenprep
             // 
@@ -138,6 +128,7 @@
             this.btnlimpiarordenprep.TabIndex = 9;
             this.btnlimpiarordenprep.Text = "Limpiar orden";
             this.btnlimpiarordenprep.UseVisualStyleBackColor = true;
+            this.btnlimpiarordenprep.Click += new System.EventHandler(this.btnlimpiarordenprep_Click);
             // 
             // txCodigoordenprep
             // 
@@ -145,14 +136,6 @@
             this.txCodigoordenprep.Name = "txCodigoordenprep";
             this.txCodigoordenprep.Size = new System.Drawing.Size(170, 22);
             this.txCodigoordenprep.TabIndex = 10;
-            // 
-            // cbsolicitudrefrenciaprep
-            // 
-            this.cbsolicitudrefrenciaprep.FormattingEnabled = true;
-            this.cbsolicitudrefrenciaprep.Location = new System.Drawing.Point(182, 71);
-            this.cbsolicitudrefrenciaprep.Name = "cbsolicitudrefrenciaprep";
-            this.cbsolicitudrefrenciaprep.Size = new System.Drawing.Size(175, 24);
-            this.cbsolicitudrefrenciaprep.TabIndex = 11;
             // 
             // dtpfechaemisionprep
             // 
@@ -214,7 +197,6 @@
             this.Controls.Add(this.cbinformeestadoreferenciaprep);
             this.Controls.Add(this.cbsolicitudreferenciaprep);
             this.Controls.Add(this.dtpfechaemisionprep);
-            this.Controls.Add(this.cbsolicitudrefrenciaprep);
             this.Controls.Add(this.txCodigoordenprep);
             this.Controls.Add(this.btnlimpiarordenprep);
             this.Controls.Add(this.btnemitirordenprep);
@@ -224,7 +206,6 @@
             this.Controls.Add(this.informeestadorefprep);
             this.Controls.Add(this.lbsolicireferenprep);
             this.Controls.Add(this.lbfechaemisionprep);
-            this.Controls.Add(this.lbsolicitudreferprep);
             this.Controls.Add(this.lbcodigoordenprep);
             this.Name = "frmOrdenTrasplante";
             this.Text = "OrdenTrasplante";
@@ -237,7 +218,6 @@
         #endregion
 
         private System.Windows.Forms.Label lbcodigoordenprep;
-        private System.Windows.Forms.Label lbsolicitudreferprep;
         private System.Windows.Forms.Label lbfechaemisionprep;
         private System.Windows.Forms.Label lbsolicireferenprep;
         private System.Windows.Forms.Label informeestadorefprep;
@@ -247,7 +227,6 @@
         private System.Windows.Forms.Button btnemitirordenprep;
         private System.Windows.Forms.Button btnlimpiarordenprep;
         private System.Windows.Forms.TextBox txCodigoordenprep;
-        private System.Windows.Forms.ComboBox cbsolicitudrefrenciaprep;
         private System.Windows.Forms.DateTimePicker dtpfechaemisionprep;
         private System.Windows.Forms.ComboBox cbsolicitudreferenciaprep;
         private System.Windows.Forms.ComboBox cbinformeestadoreferenciaprep;

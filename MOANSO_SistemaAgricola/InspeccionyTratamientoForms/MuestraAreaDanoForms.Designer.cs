@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.grbDetalleMuestraInspc = new System.Windows.Forms.GroupBox();
+            this.dtpFechaMuestraDetaInspec = new System.Windows.Forms.DateTimePicker();
             this.txDescripcionMuestraDetaInspc = new System.Windows.Forms.TextBox();
             this.txAreaDetaMuestraInspc = new System.Windows.Forms.TextBox();
             this.txTratamientoMuestraDetaInspc = new System.Windows.Forms.TextBox();
@@ -48,7 +49,6 @@
             this.btnEditarMuestraInspec = new System.Windows.Forms.Button();
             this.btnInhabilitarMuestraInspec = new System.Windows.Forms.Button();
             this.btnLimpiarMuestraInspc = new System.Windows.Forms.Button();
-            this.dtpFechaMuestraDetaInspec = new System.Windows.Forms.DateTimePicker();
             this.grbDetalleMuestraInspc.SuspendLayout();
             this.grbListadoMuestrasInspc.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgvMuestrasRegistInspc)).BeginInit();
@@ -72,6 +72,13 @@
             this.grbDetalleMuestraInspc.TabIndex = 0;
             this.grbDetalleMuestraInspc.TabStop = false;
             this.grbDetalleMuestraInspc.Text = "Detalle:";
+            // 
+            // dtpFechaMuestraDetaInspec
+            // 
+            this.dtpFechaMuestraDetaInspec.Location = new System.Drawing.Point(12, 161);
+            this.dtpFechaMuestraDetaInspec.Name = "dtpFechaMuestraDetaInspec";
+            this.dtpFechaMuestraDetaInspec.Size = new System.Drawing.Size(319, 22);
+            this.dtpFechaMuestraDetaInspec.TabIndex = 10;
             // 
             // txDescripcionMuestraDetaInspc
             // 
@@ -169,6 +176,7 @@
             this.btnBuscarCodigoMuestraInspc.TabIndex = 4;
             this.btnBuscarCodigoMuestraInspc.Text = "Buscar";
             this.btnBuscarCodigoMuestraInspc.UseVisualStyleBackColor = true;
+            this.btnBuscarCodigoMuestraInspc.Click += new System.EventHandler(this.btnBuscarCodigoMuestraInspc_Click);
             // 
             // txBuscarCodigoMuestraInspc
             // 
@@ -186,6 +194,7 @@
             this.dtgvMuestrasRegistInspc.RowTemplate.Height = 24;
             this.dtgvMuestrasRegistInspc.Size = new System.Drawing.Size(397, 212);
             this.dtgvMuestrasRegistInspc.TabIndex = 2;
+            this.dtgvMuestrasRegistInspc.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dtgvMuestrasRegistInspc_CellClick);
             // 
             // lbMuestrasRegisInspc
             // 
@@ -213,6 +222,7 @@
             this.btnNuevoMuestraInspec.TabIndex = 2;
             this.btnNuevoMuestraInspec.Text = "Nuevo";
             this.btnNuevoMuestraInspec.UseVisualStyleBackColor = true;
+            this.btnNuevoMuestraInspec.Click += new System.EventHandler(this.btnNuevoMuestraInspec_Click);
             // 
             // btnEditarMuestraInspec
             // 
@@ -222,6 +232,7 @@
             this.btnEditarMuestraInspec.TabIndex = 3;
             this.btnEditarMuestraInspec.Text = "Editar";
             this.btnEditarMuestraInspec.UseVisualStyleBackColor = true;
+            this.btnEditarMuestraInspec.Click += new System.EventHandler(this.btnEditarMuestraInspec_Click);
             // 
             // btnInhabilitarMuestraInspec
             // 
@@ -231,6 +242,7 @@
             this.btnInhabilitarMuestraInspec.TabIndex = 4;
             this.btnInhabilitarMuestraInspec.Text = "Inhabilitar";
             this.btnInhabilitarMuestraInspec.UseVisualStyleBackColor = true;
+            this.btnInhabilitarMuestraInspec.Click += new System.EventHandler(this.btnInhabilitarMuestraInspec_Click);
             // 
             // btnLimpiarMuestraInspc
             // 
@@ -240,13 +252,7 @@
             this.btnLimpiarMuestraInspc.TabIndex = 5;
             this.btnLimpiarMuestraInspc.Text = "Limpiar";
             this.btnLimpiarMuestraInspc.UseVisualStyleBackColor = true;
-            // 
-            // dtpFechaMuestraDetaInspec
-            // 
-            this.dtpFechaMuestraDetaInspec.Location = new System.Drawing.Point(12, 161);
-            this.dtpFechaMuestraDetaInspec.Name = "dtpFechaMuestraDetaInspec";
-            this.dtpFechaMuestraDetaInspec.Size = new System.Drawing.Size(319, 22);
-            this.dtpFechaMuestraDetaInspec.TabIndex = 10;
+            this.btnLimpiarMuestraInspc.Click += new System.EventHandler(this.btnLimpiarMuestraInspc_Click);
             // 
             // MuestraAreaDanoForms
             // 

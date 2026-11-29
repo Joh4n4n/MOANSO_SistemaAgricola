@@ -30,13 +30,12 @@
         {
             this.grbBuscarTrataInspc = new System.Windows.Forms.GroupBox();
             this.btnBuscarTrataInspc = new System.Windows.Forms.Button();
-            this.txHastaInspc = new System.Windows.Forms.TextBox();
-            this.cbDesdeInspc = new System.Windows.Forms.ComboBox();
             this.lbHastaInspc = new System.Windows.Forms.Label();
             this.lbDesdeInspc = new System.Windows.Forms.Label();
             this.grblistostrataInspc = new System.Windows.Forms.GroupBox();
             this.dtgvTratamiListoInspc = new System.Windows.Forms.DataGridView();
             this.grbdetalleapliInspc = new System.Windows.Forms.GroupBox();
+            this.dtpFechaAplicacionTrataInspc = new System.Windows.Forms.DateTimePicker();
             this.txDosisaplicadoInspc = new System.Windows.Forms.TextBox();
             this.cbEstadoApliiInspc = new System.Windows.Forms.ComboBox();
             this.cbProductoApliInspc = new System.Windows.Forms.ComboBox();
@@ -53,7 +52,8 @@
             this.btnRegistrarApliTraInspc = new System.Windows.Forms.Button();
             this.btnLimpiarTrataApliInspc = new System.Windows.Forms.Button();
             this.btnProductosApliTrataInspc = new System.Windows.Forms.Button();
-            this.dtpFechaAplicacionTrataInspc = new System.Windows.Forms.DateTimePicker();
+            this.dtpDesdeApliInspec = new System.Windows.Forms.DateTimePicker();
+            this.dtpHastaApliInspec = new System.Windows.Forms.DateTimePicker();
             this.grbBuscarTrataInspc.SuspendLayout();
             this.grblistostrataInspc.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgvTratamiListoInspc)).BeginInit();
@@ -62,9 +62,9 @@
             // 
             // grbBuscarTrataInspc
             // 
+            this.grbBuscarTrataInspc.Controls.Add(this.dtpHastaApliInspec);
+            this.grbBuscarTrataInspc.Controls.Add(this.dtpDesdeApliInspec);
             this.grbBuscarTrataInspc.Controls.Add(this.btnBuscarTrataInspc);
-            this.grbBuscarTrataInspc.Controls.Add(this.txHastaInspc);
-            this.grbBuscarTrataInspc.Controls.Add(this.cbDesdeInspc);
             this.grbBuscarTrataInspc.Controls.Add(this.lbHastaInspc);
             this.grbBuscarTrataInspc.Controls.Add(this.lbDesdeInspc);
             this.grbBuscarTrataInspc.Location = new System.Drawing.Point(14, 7);
@@ -82,21 +82,7 @@
             this.btnBuscarTrataInspc.TabIndex = 4;
             this.btnBuscarTrataInspc.Text = "Buscar";
             this.btnBuscarTrataInspc.UseVisualStyleBackColor = true;
-            // 
-            // txHastaInspc
-            // 
-            this.txHastaInspc.Location = new System.Drawing.Point(346, 39);
-            this.txHastaInspc.Name = "txHastaInspc";
-            this.txHastaInspc.Size = new System.Drawing.Size(182, 22);
-            this.txHastaInspc.TabIndex = 3;
-            // 
-            // cbDesdeInspc
-            // 
-            this.cbDesdeInspc.FormattingEnabled = true;
-            this.cbDesdeInspc.Location = new System.Drawing.Point(82, 38);
-            this.cbDesdeInspc.Name = "cbDesdeInspc";
-            this.cbDesdeInspc.Size = new System.Drawing.Size(165, 24);
-            this.cbDesdeInspc.TabIndex = 2;
+            this.btnBuscarTrataInspc.Click += new System.EventHandler(this.btnBuscarTrataInspc_Click);
             // 
             // lbHastaInspc
             // 
@@ -135,6 +121,7 @@
             this.dtgvTratamiListoInspc.RowTemplate.Height = 24;
             this.dtgvTratamiListoInspc.Size = new System.Drawing.Size(772, 130);
             this.dtgvTratamiListoInspc.TabIndex = 0;
+            this.dtgvTratamiListoInspc.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dtgvTratamiListoInspc_CellClick);
             // 
             // grbdetalleapliInspc
             // 
@@ -158,6 +145,13 @@
             this.grbdetalleapliInspc.TabIndex = 2;
             this.grbdetalleapliInspc.TabStop = false;
             this.grbdetalleapliInspc.Text = "Detalles";
+            // 
+            // dtpFechaAplicacionTrataInspc
+            // 
+            this.dtpFechaAplicacionTrataInspc.Location = new System.Drawing.Point(682, 58);
+            this.dtpFechaAplicacionTrataInspc.Name = "dtpFechaAplicacionTrataInspc";
+            this.dtpFechaAplicacionTrataInspc.Size = new System.Drawing.Size(98, 22);
+            this.dtpFechaAplicacionTrataInspc.TabIndex = 13;
             // 
             // txDosisaplicadoInspc
             // 
@@ -274,6 +268,7 @@
             this.btnRegistrarApliTraInspc.TabIndex = 3;
             this.btnRegistrarApliTraInspc.Text = "Registrar";
             this.btnRegistrarApliTraInspc.UseVisualStyleBackColor = true;
+            this.btnRegistrarApliTraInspc.Click += new System.EventHandler(this.btnRegistrarApliTraInspc_Click);
             // 
             // btnLimpiarTrataApliInspc
             // 
@@ -283,6 +278,7 @@
             this.btnLimpiarTrataApliInspc.TabIndex = 4;
             this.btnLimpiarTrataApliInspc.Text = "Limpiar";
             this.btnLimpiarTrataApliInspc.UseVisualStyleBackColor = true;
+            this.btnLimpiarTrataApliInspc.Click += new System.EventHandler(this.btnLimpiarTrataApliInspc_Click);
             // 
             // btnProductosApliTrataInspc
             // 
@@ -292,13 +288,21 @@
             this.btnProductosApliTrataInspc.TabIndex = 5;
             this.btnProductosApliTrataInspc.Text = "Productos";
             this.btnProductosApliTrataInspc.UseVisualStyleBackColor = true;
+            this.btnProductosApliTrataInspc.Click += new System.EventHandler(this.btnProductosApliTrataInspc_Click);
             // 
-            // dtpFechaAplicacionTrataInspc
+            // dtpDesdeApliInspec
             // 
-            this.dtpFechaAplicacionTrataInspc.Location = new System.Drawing.Point(682, 58);
-            this.dtpFechaAplicacionTrataInspc.Name = "dtpFechaAplicacionTrataInspc";
-            this.dtpFechaAplicacionTrataInspc.Size = new System.Drawing.Size(98, 22);
-            this.dtpFechaAplicacionTrataInspc.TabIndex = 13;
+            this.dtpDesdeApliInspec.Location = new System.Drawing.Point(79, 41);
+            this.dtpDesdeApliInspec.Name = "dtpDesdeApliInspec";
+            this.dtpDesdeApliInspec.Size = new System.Drawing.Size(178, 22);
+            this.dtpDesdeApliInspec.TabIndex = 5;
+            // 
+            // dtpHastaApliInspec
+            // 
+            this.dtpHastaApliInspec.Location = new System.Drawing.Point(334, 41);
+            this.dtpHastaApliInspec.Name = "dtpHastaApliInspec";
+            this.dtpHastaApliInspec.Size = new System.Drawing.Size(174, 22);
+            this.dtpHastaApliInspec.TabIndex = 6;
             // 
             // AplicacionTratamientoForms
             // 
@@ -337,8 +341,6 @@
         private System.Windows.Forms.Label lbDiagnosDetaInspc;
         private System.Windows.Forms.Label lbModuloDetaInspc;
         private System.Windows.Forms.Label lbTrataSelecInspc;
-        private System.Windows.Forms.TextBox txHastaInspc;
-        private System.Windows.Forms.ComboBox cbDesdeInspc;
         private System.Windows.Forms.Button btnBuscarTrataInspc;
         private System.Windows.Forms.DataGridView dtgvTratamiListoInspc;
         private System.Windows.Forms.TextBox txDosisaplicadoInspc;
@@ -351,5 +353,7 @@
         private System.Windows.Forms.Button btnLimpiarTrataApliInspc;
         private System.Windows.Forms.Button btnProductosApliTrataInspc;
         private System.Windows.Forms.DateTimePicker dtpFechaAplicacionTrataInspc;
+        private System.Windows.Forms.DateTimePicker dtpDesdeApliInspec;
+        private System.Windows.Forms.DateTimePicker dtpHastaApliInspec;
     }
 }

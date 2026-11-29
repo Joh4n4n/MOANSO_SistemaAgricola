@@ -29,22 +29,22 @@
         private void InitializeComponent()
         {
             this.grbDetallePlagaDetaInspc = new System.Windows.Forms.GroupBox();
-            this.grbListadoPlagaInspc = new System.Windows.Forms.GroupBox();
-            this.ñbCodigoDetaPlagaInspc = new System.Windows.Forms.Label();
-            this.lbNombrePlagaDetaInspc = new System.Windows.Forms.Label();
-            this.lbCategoriaDetaPlagaInspc = new System.Windows.Forms.Label();
-            this.lbSeveridadDetaPlagaInspc = new System.Windows.Forms.Label();
-            this.lbDescripDetaPlagaInspc = new System.Windows.Forms.Label();
-            this.lbBuscarporCodigoPlagaInspc = new System.Windows.Forms.Label();
-            this.lbcatalogoPlagaInspc = new System.Windows.Forms.Label();
-            this.dtgvCatalogoPlagaInspc = new System.Windows.Forms.DataGridView();
-            this.txCodigoPlagaInspc = new System.Windows.Forms.TextBox();
-            this.txNombrePlagaDetaInspc = new System.Windows.Forms.TextBox();
-            this.txDescripcionPlagaDetaInspc = new System.Windows.Forms.TextBox();
-            this.cbPlagaplagaDetaInspc = new System.Windows.Forms.ComboBox();
             this.cbSeveridadPlagaDetaInspc = new System.Windows.Forms.ComboBox();
-            this.txBuscarCodigoPlagaInspc = new System.Windows.Forms.TextBox();
+            this.cbCategoriaplagaDetaInspc = new System.Windows.Forms.ComboBox();
+            this.txDescripcionPlagaDetaInspc = new System.Windows.Forms.TextBox();
+            this.txNombrePlagaDetaInspc = new System.Windows.Forms.TextBox();
+            this.txCodigoPlagaInspc = new System.Windows.Forms.TextBox();
+            this.lbDescripDetaPlagaInspc = new System.Windows.Forms.Label();
+            this.lbSeveridadDetaPlagaInspc = new System.Windows.Forms.Label();
+            this.lbCategoriaDetaPlagaInspc = new System.Windows.Forms.Label();
+            this.lbNombrePlagaDetaInspc = new System.Windows.Forms.Label();
+            this.ñbCodigoDetaPlagaInspc = new System.Windows.Forms.Label();
+            this.grbListadoPlagaInspc = new System.Windows.Forms.GroupBox();
             this.btnBuscarPlagaInspc = new System.Windows.Forms.Button();
+            this.txBuscarCodigoPlagaInspc = new System.Windows.Forms.TextBox();
+            this.dtgvCatalogoPlagaInspc = new System.Windows.Forms.DataGridView();
+            this.lbcatalogoPlagaInspc = new System.Windows.Forms.Label();
+            this.lbBuscarporCodigoPlagaInspc = new System.Windows.Forms.Label();
             this.btnNuevoPlagaInspc = new System.Windows.Forms.Button();
             this.btnEditarPlagaInspc = new System.Windows.Forms.Button();
             this.btnInhabilitarPlagaInspc = new System.Windows.Forms.Button();
@@ -57,7 +57,7 @@
             // grbDetallePlagaDetaInspc
             // 
             this.grbDetallePlagaDetaInspc.Controls.Add(this.cbSeveridadPlagaDetaInspc);
-            this.grbDetallePlagaDetaInspc.Controls.Add(this.cbPlagaplagaDetaInspc);
+            this.grbDetallePlagaDetaInspc.Controls.Add(this.cbCategoriaplagaDetaInspc);
             this.grbDetallePlagaDetaInspc.Controls.Add(this.txDescripcionPlagaDetaInspc);
             this.grbDetallePlagaDetaInspc.Controls.Add(this.txNombrePlagaDetaInspc);
             this.grbDetallePlagaDetaInspc.Controls.Add(this.txCodigoPlagaInspc);
@@ -73,6 +73,89 @@
             this.grbDetallePlagaDetaInspc.TabStop = false;
             this.grbDetallePlagaDetaInspc.Text = "Detalles:";
             // 
+            // cbSeveridadPlagaDetaInspc
+            // 
+            this.cbSeveridadPlagaDetaInspc.FormattingEnabled = true;
+            this.cbSeveridadPlagaDetaInspc.Location = new System.Drawing.Point(13, 232);
+            this.cbSeveridadPlagaDetaInspc.Name = "cbSeveridadPlagaDetaInspc";
+            this.cbSeveridadPlagaDetaInspc.Size = new System.Drawing.Size(298, 24);
+            this.cbSeveridadPlagaDetaInspc.TabIndex = 9;
+            // 
+            // cbCategoriaplagaDetaInspc
+            // 
+            this.cbCategoriaplagaDetaInspc.FormattingEnabled = true;
+            this.cbCategoriaplagaDetaInspc.Location = new System.Drawing.Point(17, 173);
+            this.cbCategoriaplagaDetaInspc.Name = "cbCategoriaplagaDetaInspc";
+            this.cbCategoriaplagaDetaInspc.Size = new System.Drawing.Size(293, 24);
+            this.cbCategoriaplagaDetaInspc.TabIndex = 8;
+            // 
+            // txDescripcionPlagaDetaInspc
+            // 
+            this.txDescripcionPlagaDetaInspc.Location = new System.Drawing.Point(10, 284);
+            this.txDescripcionPlagaDetaInspc.Multiline = true;
+            this.txDescripcionPlagaDetaInspc.Name = "txDescripcionPlagaDetaInspc";
+            this.txDescripcionPlagaDetaInspc.Size = new System.Drawing.Size(315, 140);
+            this.txDescripcionPlagaDetaInspc.TabIndex = 7;
+            // 
+            // txNombrePlagaDetaInspc
+            // 
+            this.txNombrePlagaDetaInspc.Location = new System.Drawing.Point(11, 117);
+            this.txNombrePlagaDetaInspc.Name = "txNombrePlagaDetaInspc";
+            this.txNombrePlagaDetaInspc.Size = new System.Drawing.Size(300, 22);
+            this.txNombrePlagaDetaInspc.TabIndex = 6;
+            // 
+            // txCodigoPlagaInspc
+            // 
+            this.txCodigoPlagaInspc.Location = new System.Drawing.Point(11, 56);
+            this.txCodigoPlagaInspc.Name = "txCodigoPlagaInspc";
+            this.txCodigoPlagaInspc.Size = new System.Drawing.Size(301, 22);
+            this.txCodigoPlagaInspc.TabIndex = 5;
+            // 
+            // lbDescripDetaPlagaInspc
+            // 
+            this.lbDescripDetaPlagaInspc.AutoSize = true;
+            this.lbDescripDetaPlagaInspc.Location = new System.Drawing.Point(6, 263);
+            this.lbDescripDetaPlagaInspc.Name = "lbDescripDetaPlagaInspc";
+            this.lbDescripDetaPlagaInspc.Size = new System.Drawing.Size(79, 16);
+            this.lbDescripDetaPlagaInspc.TabIndex = 4;
+            this.lbDescripDetaPlagaInspc.Text = "Descripcion";
+            // 
+            // lbSeveridadDetaPlagaInspc
+            // 
+            this.lbSeveridadDetaPlagaInspc.AutoSize = true;
+            this.lbSeveridadDetaPlagaInspc.Location = new System.Drawing.Point(6, 208);
+            this.lbSeveridadDetaPlagaInspc.Name = "lbSeveridadDetaPlagaInspc";
+            this.lbSeveridadDetaPlagaInspc.Size = new System.Drawing.Size(70, 16);
+            this.lbSeveridadDetaPlagaInspc.TabIndex = 3;
+            this.lbSeveridadDetaPlagaInspc.Text = "Severidad";
+            // 
+            // lbCategoriaDetaPlagaInspc
+            // 
+            this.lbCategoriaDetaPlagaInspc.AutoSize = true;
+            this.lbCategoriaDetaPlagaInspc.Location = new System.Drawing.Point(6, 148);
+            this.lbCategoriaDetaPlagaInspc.Name = "lbCategoriaDetaPlagaInspc";
+            this.lbCategoriaDetaPlagaInspc.Size = new System.Drawing.Size(69, 16);
+            this.lbCategoriaDetaPlagaInspc.TabIndex = 2;
+            this.lbCategoriaDetaPlagaInspc.Text = "Categoria:";
+            // 
+            // lbNombrePlagaDetaInspc
+            // 
+            this.lbNombrePlagaDetaInspc.AutoSize = true;
+            this.lbNombrePlagaDetaInspc.Location = new System.Drawing.Point(6, 90);
+            this.lbNombrePlagaDetaInspc.Name = "lbNombrePlagaDetaInspc";
+            this.lbNombrePlagaDetaInspc.Size = new System.Drawing.Size(59, 16);
+            this.lbNombrePlagaDetaInspc.TabIndex = 1;
+            this.lbNombrePlagaDetaInspc.Text = "Nombre:";
+            // 
+            // ñbCodigoDetaPlagaInspc
+            // 
+            this.ñbCodigoDetaPlagaInspc.AutoSize = true;
+            this.ñbCodigoDetaPlagaInspc.Location = new System.Drawing.Point(6, 33);
+            this.ñbCodigoDetaPlagaInspc.Name = "ñbCodigoDetaPlagaInspc";
+            this.ñbCodigoDetaPlagaInspc.Size = new System.Drawing.Size(54, 16);
+            this.ñbCodigoDetaPlagaInspc.TabIndex = 0;
+            this.ñbCodigoDetaPlagaInspc.Text = "Codigo:";
+            // 
             // grbListadoPlagaInspc
             // 
             this.grbListadoPlagaInspc.Controls.Add(this.btnBuscarPlagaInspc);
@@ -87,68 +170,22 @@
             this.grbListadoPlagaInspc.TabStop = false;
             this.grbListadoPlagaInspc.Text = "Listado de plagas:";
             // 
-            // ñbCodigoDetaPlagaInspc
+            // btnBuscarPlagaInspc
             // 
-            this.ñbCodigoDetaPlagaInspc.AutoSize = true;
-            this.ñbCodigoDetaPlagaInspc.Location = new System.Drawing.Point(6, 33);
-            this.ñbCodigoDetaPlagaInspc.Name = "ñbCodigoDetaPlagaInspc";
-            this.ñbCodigoDetaPlagaInspc.Size = new System.Drawing.Size(54, 16);
-            this.ñbCodigoDetaPlagaInspc.TabIndex = 0;
-            this.ñbCodigoDetaPlagaInspc.Text = "Codigo:";
+            this.btnBuscarPlagaInspc.Location = new System.Drawing.Point(225, 73);
+            this.btnBuscarPlagaInspc.Name = "btnBuscarPlagaInspc";
+            this.btnBuscarPlagaInspc.Size = new System.Drawing.Size(75, 23);
+            this.btnBuscarPlagaInspc.TabIndex = 4;
+            this.btnBuscarPlagaInspc.Text = "Buscar:";
+            this.btnBuscarPlagaInspc.UseVisualStyleBackColor = true;
+            this.btnBuscarPlagaInspc.Click += new System.EventHandler(this.btnBuscarPlagaInspc_Click);
             // 
-            // lbNombrePlagaDetaInspc
+            // txBuscarCodigoPlagaInspc
             // 
-            this.lbNombrePlagaDetaInspc.AutoSize = true;
-            this.lbNombrePlagaDetaInspc.Location = new System.Drawing.Point(6, 90);
-            this.lbNombrePlagaDetaInspc.Name = "lbNombrePlagaDetaInspc";
-            this.lbNombrePlagaDetaInspc.Size = new System.Drawing.Size(59, 16);
-            this.lbNombrePlagaDetaInspc.TabIndex = 1;
-            this.lbNombrePlagaDetaInspc.Text = "Nombre:";
-            // 
-            // lbCategoriaDetaPlagaInspc
-            // 
-            this.lbCategoriaDetaPlagaInspc.AutoSize = true;
-            this.lbCategoriaDetaPlagaInspc.Location = new System.Drawing.Point(6, 148);
-            this.lbCategoriaDetaPlagaInspc.Name = "lbCategoriaDetaPlagaInspc";
-            this.lbCategoriaDetaPlagaInspc.Size = new System.Drawing.Size(46, 16);
-            this.lbCategoriaDetaPlagaInspc.TabIndex = 2;
-            this.lbCategoriaDetaPlagaInspc.Text = "Plaga:";
-            // 
-            // lbSeveridadDetaPlagaInspc
-            // 
-            this.lbSeveridadDetaPlagaInspc.AutoSize = true;
-            this.lbSeveridadDetaPlagaInspc.Location = new System.Drawing.Point(6, 208);
-            this.lbSeveridadDetaPlagaInspc.Name = "lbSeveridadDetaPlagaInspc";
-            this.lbSeveridadDetaPlagaInspc.Size = new System.Drawing.Size(70, 16);
-            this.lbSeveridadDetaPlagaInspc.TabIndex = 3;
-            this.lbSeveridadDetaPlagaInspc.Text = "Severidad";
-            // 
-            // lbDescripDetaPlagaInspc
-            // 
-            this.lbDescripDetaPlagaInspc.AutoSize = true;
-            this.lbDescripDetaPlagaInspc.Location = new System.Drawing.Point(6, 263);
-            this.lbDescripDetaPlagaInspc.Name = "lbDescripDetaPlagaInspc";
-            this.lbDescripDetaPlagaInspc.Size = new System.Drawing.Size(79, 16);
-            this.lbDescripDetaPlagaInspc.TabIndex = 4;
-            this.lbDescripDetaPlagaInspc.Text = "Descripcion";
-            // 
-            // lbBuscarporCodigoPlagaInspc
-            // 
-            this.lbBuscarporCodigoPlagaInspc.AutoSize = true;
-            this.lbBuscarporCodigoPlagaInspc.Location = new System.Drawing.Point(15, 26);
-            this.lbBuscarporCodigoPlagaInspc.Name = "lbBuscarporCodigoPlagaInspc";
-            this.lbBuscarporCodigoPlagaInspc.Size = new System.Drawing.Size(117, 16);
-            this.lbBuscarporCodigoPlagaInspc.TabIndex = 0;
-            this.lbBuscarporCodigoPlagaInspc.Text = "Buscar por codigo";
-            // 
-            // lbcatalogoPlagaInspc
-            // 
-            this.lbcatalogoPlagaInspc.AutoSize = true;
-            this.lbcatalogoPlagaInspc.Location = new System.Drawing.Point(15, 115);
-            this.lbcatalogoPlagaInspc.Name = "lbcatalogoPlagaInspc";
-            this.lbcatalogoPlagaInspc.Size = new System.Drawing.Size(126, 16);
-            this.lbcatalogoPlagaInspc.TabIndex = 1;
-            this.lbcatalogoPlagaInspc.Text = "Catalogo de plagas";
+            this.txBuscarCodigoPlagaInspc.Location = new System.Drawing.Point(147, 26);
+            this.txBuscarCodigoPlagaInspc.Name = "txBuscarCodigoPlagaInspc";
+            this.txBuscarCodigoPlagaInspc.Size = new System.Drawing.Size(251, 22);
+            this.txBuscarCodigoPlagaInspc.TabIndex = 3;
             // 
             // dtgvCatalogoPlagaInspc
             // 
@@ -159,60 +196,25 @@
             this.dtgvCatalogoPlagaInspc.RowTemplate.Height = 24;
             this.dtgvCatalogoPlagaInspc.Size = new System.Drawing.Size(417, 225);
             this.dtgvCatalogoPlagaInspc.TabIndex = 2;
+            this.dtgvCatalogoPlagaInspc.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dtgvCatalogoPlagaInspc_CellClick);
             // 
-            // txCodigoPlagaInspc
+            // lbcatalogoPlagaInspc
             // 
-            this.txCodigoPlagaInspc.Location = new System.Drawing.Point(11, 56);
-            this.txCodigoPlagaInspc.Name = "txCodigoPlagaInspc";
-            this.txCodigoPlagaInspc.Size = new System.Drawing.Size(301, 22);
-            this.txCodigoPlagaInspc.TabIndex = 5;
+            this.lbcatalogoPlagaInspc.AutoSize = true;
+            this.lbcatalogoPlagaInspc.Location = new System.Drawing.Point(15, 115);
+            this.lbcatalogoPlagaInspc.Name = "lbcatalogoPlagaInspc";
+            this.lbcatalogoPlagaInspc.Size = new System.Drawing.Size(126, 16);
+            this.lbcatalogoPlagaInspc.TabIndex = 1;
+            this.lbcatalogoPlagaInspc.Text = "Catalogo de plagas";
             // 
-            // txNombrePlagaDetaInspc
+            // lbBuscarporCodigoPlagaInspc
             // 
-            this.txNombrePlagaDetaInspc.Location = new System.Drawing.Point(11, 117);
-            this.txNombrePlagaDetaInspc.Name = "txNombrePlagaDetaInspc";
-            this.txNombrePlagaDetaInspc.Size = new System.Drawing.Size(300, 22);
-            this.txNombrePlagaDetaInspc.TabIndex = 6;
-            // 
-            // txDescripcionPlagaDetaInspc
-            // 
-            this.txDescripcionPlagaDetaInspc.Location = new System.Drawing.Point(10, 284);
-            this.txDescripcionPlagaDetaInspc.Multiline = true;
-            this.txDescripcionPlagaDetaInspc.Name = "txDescripcionPlagaDetaInspc";
-            this.txDescripcionPlagaDetaInspc.Size = new System.Drawing.Size(315, 140);
-            this.txDescripcionPlagaDetaInspc.TabIndex = 7;
-            // 
-            // cbPlagaplagaDetaInspc
-            // 
-            this.cbPlagaplagaDetaInspc.FormattingEnabled = true;
-            this.cbPlagaplagaDetaInspc.Location = new System.Drawing.Point(17, 173);
-            this.cbPlagaplagaDetaInspc.Name = "cbPlagaplagaDetaInspc";
-            this.cbPlagaplagaDetaInspc.Size = new System.Drawing.Size(293, 24);
-            this.cbPlagaplagaDetaInspc.TabIndex = 8;
-            // 
-            // cbSeveridadPlagaDetaInspc
-            // 
-            this.cbSeveridadPlagaDetaInspc.FormattingEnabled = true;
-            this.cbSeveridadPlagaDetaInspc.Location = new System.Drawing.Point(13, 232);
-            this.cbSeveridadPlagaDetaInspc.Name = "cbSeveridadPlagaDetaInspc";
-            this.cbSeveridadPlagaDetaInspc.Size = new System.Drawing.Size(298, 24);
-            this.cbSeveridadPlagaDetaInspc.TabIndex = 9;
-            // 
-            // txBuscarCodigoPlagaInspc
-            // 
-            this.txBuscarCodigoPlagaInspc.Location = new System.Drawing.Point(147, 26);
-            this.txBuscarCodigoPlagaInspc.Name = "txBuscarCodigoPlagaInspc";
-            this.txBuscarCodigoPlagaInspc.Size = new System.Drawing.Size(251, 22);
-            this.txBuscarCodigoPlagaInspc.TabIndex = 3;
-            // 
-            // btnBuscarPlagaInspc
-            // 
-            this.btnBuscarPlagaInspc.Location = new System.Drawing.Point(225, 73);
-            this.btnBuscarPlagaInspc.Name = "btnBuscarPlagaInspc";
-            this.btnBuscarPlagaInspc.Size = new System.Drawing.Size(75, 23);
-            this.btnBuscarPlagaInspc.TabIndex = 4;
-            this.btnBuscarPlagaInspc.Text = "Buscar:";
-            this.btnBuscarPlagaInspc.UseVisualStyleBackColor = true;
+            this.lbBuscarporCodigoPlagaInspc.AutoSize = true;
+            this.lbBuscarporCodigoPlagaInspc.Location = new System.Drawing.Point(15, 26);
+            this.lbBuscarporCodigoPlagaInspc.Name = "lbBuscarporCodigoPlagaInspc";
+            this.lbBuscarporCodigoPlagaInspc.Size = new System.Drawing.Size(117, 16);
+            this.lbBuscarporCodigoPlagaInspc.TabIndex = 0;
+            this.lbBuscarporCodigoPlagaInspc.Text = "Buscar por codigo";
             // 
             // btnNuevoPlagaInspc
             // 
@@ -222,6 +224,7 @@
             this.btnNuevoPlagaInspc.TabIndex = 2;
             this.btnNuevoPlagaInspc.Text = "Nuevo";
             this.btnNuevoPlagaInspc.UseVisualStyleBackColor = true;
+            this.btnNuevoPlagaInspc.Click += new System.EventHandler(this.btnNuevoPlagaInspc_Click);
             // 
             // btnEditarPlagaInspc
             // 
@@ -231,6 +234,7 @@
             this.btnEditarPlagaInspc.TabIndex = 3;
             this.btnEditarPlagaInspc.Text = "Editar";
             this.btnEditarPlagaInspc.UseVisualStyleBackColor = true;
+            this.btnEditarPlagaInspc.Click += new System.EventHandler(this.btnEditarPlagaInspc_Click);
             // 
             // btnInhabilitarPlagaInspc
             // 
@@ -240,6 +244,7 @@
             this.btnInhabilitarPlagaInspc.TabIndex = 4;
             this.btnInhabilitarPlagaInspc.Text = "Inhabilitar";
             this.btnInhabilitarPlagaInspc.UseVisualStyleBackColor = true;
+            this.btnInhabilitarPlagaInspc.Click += new System.EventHandler(this.btnInhabilitarPlagaInspc_Click);
             // 
             // btnLimpiarpLagaInspc
             // 
@@ -249,6 +254,7 @@
             this.btnLimpiarpLagaInspc.TabIndex = 5;
             this.btnLimpiarpLagaInspc.Text = "Limpiar";
             this.btnLimpiarpLagaInspc.UseVisualStyleBackColor = true;
+            this.btnLimpiarpLagaInspc.Click += new System.EventHandler(this.btnLimpiarpLagaInspc_Click);
             // 
             // PlagaEnfermedadDanoForms
             // 
@@ -284,7 +290,7 @@
         private System.Windows.Forms.Label lbcatalogoPlagaInspc;
         private System.Windows.Forms.Label lbBuscarporCodigoPlagaInspc;
         private System.Windows.Forms.ComboBox cbSeveridadPlagaDetaInspc;
-        private System.Windows.Forms.ComboBox cbPlagaplagaDetaInspc;
+        private System.Windows.Forms.ComboBox cbCategoriaplagaDetaInspc;
         private System.Windows.Forms.TextBox txDescripcionPlagaDetaInspc;
         private System.Windows.Forms.TextBox txNombrePlagaDetaInspc;
         private System.Windows.Forms.TextBox txCodigoPlagaInspc;

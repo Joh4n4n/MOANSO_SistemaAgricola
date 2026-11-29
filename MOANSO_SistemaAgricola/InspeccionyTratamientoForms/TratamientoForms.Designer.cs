@@ -161,6 +161,7 @@
             this.btnGuardarInspc.TabIndex = 12;
             this.btnGuardarInspc.Text = "Guardar";
             this.btnGuardarInspc.UseVisualStyleBackColor = true;
+            this.btnGuardarInspc.Click += new System.EventHandler(this.btnGuardarInspc_Click);
             // 
             // btnLimpiarInspc
             // 
@@ -170,6 +171,7 @@
             this.btnLimpiarInspc.TabIndex = 13;
             this.btnLimpiarInspc.Text = "Limpiar";
             this.btnLimpiarInspc.UseVisualStyleBackColor = true;
+            this.btnLimpiarInspc.Click += new System.EventHandler(this.btnLimpiarInspc_Click);
             // 
             // btnPlagaInspc
             // 
@@ -179,6 +181,7 @@
             this.btnPlagaInspc.TabIndex = 14;
             this.btnPlagaInspc.Text = "Plagas";
             this.btnPlagaInspc.UseVisualStyleBackColor = true;
+            this.btnPlagaInspc.Click += new System.EventHandler(this.btnPlagaInspc_Click);
             // 
             // btnProductosInspc
             // 
@@ -188,6 +191,7 @@
             this.btnProductosInspc.TabIndex = 15;
             this.btnProductosInspc.Text = "Productos";
             this.btnProductosInspc.UseVisualStyleBackColor = true;
+            this.btnProductosInspc.Click += new System.EventHandler(this.btnProductosInspc_Click);
             // 
             // TratamientoForms
             // 

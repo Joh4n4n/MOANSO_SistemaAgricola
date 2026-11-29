@@ -35,20 +35,20 @@
             this.Observacionessoliprep = new System.Windows.Forms.Label();
             this.lbrecusoliprep = new System.Windows.Forms.Label();
             this.gbrecursossoliprep = new System.Windows.Forms.GroupBox();
+            this.btnquitarrecursosoliprep = new System.Windows.Forms.Button();
+            this.btnagregasoliprep = new System.Windows.Forms.Button();
+            this.cbrecursosolicitudprep = new System.Windows.Forms.ComboBox();
+            this.cbtiporecursosolicitudprep = new System.Windows.Forms.ComboBox();
+            this.txtsolicitudcantidadprep = new System.Windows.Forms.TextBox();
+            this.lbcantidadsolicitudprep = new System.Windows.Forms.Label();
+            this.lbrecursoprep = new System.Windows.Forms.Label();
+            this.lbtiporecursoprep = new System.Windows.Forms.Label();
             this.txCodigoSolicitudprep = new System.Windows.Forms.TextBox();
             this.dtpfechasolicitudprep = new System.Windows.Forms.DateTimePicker();
             this.cbprioridadsolicitudprep = new System.Windows.Forms.ComboBox();
             this.cbsolicitudestadoprep = new System.Windows.Forms.ComboBox();
             this.txobservacionessolicitudprep = new System.Windows.Forms.TextBox();
-            this.lbtiporecursoprep = new System.Windows.Forms.Label();
-            this.lbrecursoprep = new System.Windows.Forms.Label();
-            this.lbcantidadsolicitudprep = new System.Windows.Forms.Label();
-            this.txtsolicitudcantidadprep = new System.Windows.Forms.TextBox();
-            this.cbtiporecursosolicitudprep = new System.Windows.Forms.ComboBox();
-            this.cbrecursosolicitudprep = new System.Windows.Forms.ComboBox();
             this.dgvrecursossolicitudprep = new System.Windows.Forms.DataGridView();
-            this.btnagregasoliprep = new System.Windows.Forms.Button();
-            this.btnquitarrecursosoliprep = new System.Windows.Forms.Button();
             this.btnguardarsoliprep = new System.Windows.Forms.Button();
             this.btnlimpiarsoliprep = new System.Windows.Forms.Button();
             this.btnmaquinariasoliprep = new System.Windows.Forms.Button();
@@ -128,6 +128,76 @@
             this.gbrecursossoliprep.TabStop = false;
             this.gbrecursossoliprep.Text = "Recursos requeridos";
             // 
+            // btnquitarrecursosoliprep
+            // 
+            this.btnquitarrecursosoliprep.Location = new System.Drawing.Point(594, 70);
+            this.btnquitarrecursosoliprep.Name = "btnquitarrecursosoliprep";
+            this.btnquitarrecursosoliprep.Size = new System.Drawing.Size(127, 23);
+            this.btnquitarrecursosoliprep.TabIndex = 7;
+            this.btnquitarrecursosoliprep.Text = "Quitar recurso";
+            this.btnquitarrecursosoliprep.UseVisualStyleBackColor = true;
+            this.btnquitarrecursosoliprep.Click += new System.EventHandler(this.btnquitarrecursosoliprep_Click);
+            // 
+            // btnagregasoliprep
+            // 
+            this.btnagregasoliprep.Location = new System.Drawing.Point(594, 34);
+            this.btnagregasoliprep.Name = "btnagregasoliprep";
+            this.btnagregasoliprep.Size = new System.Drawing.Size(127, 23);
+            this.btnagregasoliprep.TabIndex = 6;
+            this.btnagregasoliprep.Text = "Agrega recursos";
+            this.btnagregasoliprep.UseVisualStyleBackColor = true;
+            this.btnagregasoliprep.Click += new System.EventHandler(this.btnagregasoliprep_Click);
+            // 
+            // cbrecursosolicitudprep
+            // 
+            this.cbrecursosolicitudprep.FormattingEnabled = true;
+            this.cbrecursosolicitudprep.Location = new System.Drawing.Point(261, 54);
+            this.cbrecursosolicitudprep.Name = "cbrecursosolicitudprep";
+            this.cbrecursosolicitudprep.Size = new System.Drawing.Size(106, 24);
+            this.cbrecursosolicitudprep.TabIndex = 5;
+            // 
+            // cbtiporecursosolicitudprep
+            // 
+            this.cbtiporecursosolicitudprep.FormattingEnabled = true;
+            this.cbtiporecursosolicitudprep.Location = new System.Drawing.Point(84, 54);
+            this.cbtiporecursosolicitudprep.Name = "cbtiporecursosolicitudprep";
+            this.cbtiporecursosolicitudprep.Size = new System.Drawing.Size(118, 24);
+            this.cbtiporecursosolicitudprep.TabIndex = 4;
+            // 
+            // txtsolicitudcantidadprep
+            // 
+            this.txtsolicitudcantidadprep.Location = new System.Drawing.Point(419, 51);
+            this.txtsolicitudcantidadprep.Name = "txtsolicitudcantidadprep";
+            this.txtsolicitudcantidadprep.Size = new System.Drawing.Size(112, 22);
+            this.txtsolicitudcantidadprep.TabIndex = 3;
+            // 
+            // lbcantidadsolicitudprep
+            // 
+            this.lbcantidadsolicitudprep.AutoSize = true;
+            this.lbcantidadsolicitudprep.Location = new System.Drawing.Point(439, 27);
+            this.lbcantidadsolicitudprep.Name = "lbcantidadsolicitudprep";
+            this.lbcantidadsolicitudprep.Size = new System.Drawing.Size(61, 16);
+            this.lbcantidadsolicitudprep.TabIndex = 2;
+            this.lbcantidadsolicitudprep.Text = "Cantidad";
+            // 
+            // lbrecursoprep
+            // 
+            this.lbrecursoprep.AutoSize = true;
+            this.lbrecursoprep.Location = new System.Drawing.Point(285, 27);
+            this.lbrecursoprep.Name = "lbrecursoprep";
+            this.lbrecursoprep.Size = new System.Drawing.Size(58, 16);
+            this.lbrecursoprep.TabIndex = 1;
+            this.lbrecursoprep.Text = "Recurso";
+            // 
+            // lbtiporecursoprep
+            // 
+            this.lbtiporecursoprep.AutoSize = true;
+            this.lbtiporecursoprep.Location = new System.Drawing.Point(102, 27);
+            this.lbtiporecursoprep.Name = "lbtiporecursoprep";
+            this.lbtiporecursoprep.Size = new System.Drawing.Size(83, 16);
+            this.lbtiporecursoprep.TabIndex = 0;
+            this.lbtiporecursoprep.Text = "Tipo recurso";
+            // 
             // txCodigoSolicitudprep
             // 
             this.txCodigoSolicitudprep.Location = new System.Drawing.Point(140, 42);
@@ -166,56 +236,6 @@
             this.txobservacionessolicitudprep.Size = new System.Drawing.Size(605, 67);
             this.txobservacionessolicitudprep.TabIndex = 11;
             // 
-            // lbtiporecursoprep
-            // 
-            this.lbtiporecursoprep.AutoSize = true;
-            this.lbtiporecursoprep.Location = new System.Drawing.Point(102, 27);
-            this.lbtiporecursoprep.Name = "lbtiporecursoprep";
-            this.lbtiporecursoprep.Size = new System.Drawing.Size(83, 16);
-            this.lbtiporecursoprep.TabIndex = 0;
-            this.lbtiporecursoprep.Text = "Tipo recurso";
-            // 
-            // lbrecursoprep
-            // 
-            this.lbrecursoprep.AutoSize = true;
-            this.lbrecursoprep.Location = new System.Drawing.Point(285, 27);
-            this.lbrecursoprep.Name = "lbrecursoprep";
-            this.lbrecursoprep.Size = new System.Drawing.Size(58, 16);
-            this.lbrecursoprep.TabIndex = 1;
-            this.lbrecursoprep.Text = "Recurso";
-            // 
-            // lbcantidadsolicitudprep
-            // 
-            this.lbcantidadsolicitudprep.AutoSize = true;
-            this.lbcantidadsolicitudprep.Location = new System.Drawing.Point(439, 27);
-            this.lbcantidadsolicitudprep.Name = "lbcantidadsolicitudprep";
-            this.lbcantidadsolicitudprep.Size = new System.Drawing.Size(61, 16);
-            this.lbcantidadsolicitudprep.TabIndex = 2;
-            this.lbcantidadsolicitudprep.Text = "Cantidad";
-            // 
-            // txtsolicitudcantidadprep
-            // 
-            this.txtsolicitudcantidadprep.Location = new System.Drawing.Point(419, 51);
-            this.txtsolicitudcantidadprep.Name = "txtsolicitudcantidadprep";
-            this.txtsolicitudcantidadprep.Size = new System.Drawing.Size(112, 22);
-            this.txtsolicitudcantidadprep.TabIndex = 3;
-            // 
-            // cbtiporecursosolicitudprep
-            // 
-            this.cbtiporecursosolicitudprep.FormattingEnabled = true;
-            this.cbtiporecursosolicitudprep.Location = new System.Drawing.Point(84, 54);
-            this.cbtiporecursosolicitudprep.Name = "cbtiporecursosolicitudprep";
-            this.cbtiporecursosolicitudprep.Size = new System.Drawing.Size(118, 24);
-            this.cbtiporecursosolicitudprep.TabIndex = 4;
-            // 
-            // cbrecursosolicitudprep
-            // 
-            this.cbrecursosolicitudprep.FormattingEnabled = true;
-            this.cbrecursosolicitudprep.Location = new System.Drawing.Point(261, 54);
-            this.cbrecursosolicitudprep.Name = "cbrecursosolicitudprep";
-            this.cbrecursosolicitudprep.Size = new System.Drawing.Size(106, 24);
-            this.cbrecursosolicitudprep.TabIndex = 5;
-            // 
             // dgvrecursossolicitudprep
             // 
             this.dgvrecursossolicitudprep.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -226,24 +246,6 @@
             this.dgvrecursossolicitudprep.Size = new System.Drawing.Size(769, 94);
             this.dgvrecursossolicitudprep.TabIndex = 12;
             // 
-            // btnagregasoliprep
-            // 
-            this.btnagregasoliprep.Location = new System.Drawing.Point(594, 34);
-            this.btnagregasoliprep.Name = "btnagregasoliprep";
-            this.btnagregasoliprep.Size = new System.Drawing.Size(127, 23);
-            this.btnagregasoliprep.TabIndex = 6;
-            this.btnagregasoliprep.Text = "Agrega recursos";
-            this.btnagregasoliprep.UseVisualStyleBackColor = true;
-            // 
-            // btnquitarrecursosoliprep
-            // 
-            this.btnquitarrecursosoliprep.Location = new System.Drawing.Point(594, 70);
-            this.btnquitarrecursosoliprep.Name = "btnquitarrecursosoliprep";
-            this.btnquitarrecursosoliprep.Size = new System.Drawing.Size(127, 23);
-            this.btnquitarrecursosoliprep.TabIndex = 7;
-            this.btnquitarrecursosoliprep.Text = "Quitar recurso";
-            this.btnquitarrecursosoliprep.UseVisualStyleBackColor = true;
-            // 
             // btnguardarsoliprep
             // 
             this.btnguardarsoliprep.Location = new System.Drawing.Point(43, 403);
@@ -252,6 +254,7 @@
             this.btnguardarsoliprep.TabIndex = 13;
             this.btnguardarsoliprep.Text = "Guardar solicitud";
             this.btnguardarsoliprep.UseVisualStyleBackColor = true;
+            this.btnguardarsoliprep.Click += new System.EventHandler(this.btnguardarsoliprep_Click);
             // 
             // btnlimpiarsoliprep
             // 
@@ -261,6 +264,7 @@
             this.btnlimpiarsoliprep.TabIndex = 14;
             this.btnlimpiarsoliprep.Text = "Limpiar solicitud";
             this.btnlimpiarsoliprep.UseVisualStyleBackColor = true;
+            this.btnlimpiarsoliprep.Click += new System.EventHandler(this.btnlimpiarsoliprep_Click);
             // 
             // btnmaquinariasoliprep
             // 
@@ -270,6 +274,7 @@
             this.btnmaquinariasoliprep.TabIndex = 15;
             this.btnmaquinariasoliprep.Text = "Maquinaria";
             this.btnmaquinariasoliprep.UseVisualStyleBackColor = true;
+            this.btnmaquinariasoliprep.Click += new System.EventHandler(this.btnmaquinariasoliprep_Click);
             // 
             // btnherramientasoliprep
             // 
@@ -279,6 +284,7 @@
             this.btnherramientasoliprep.TabIndex = 16;
             this.btnherramientasoliprep.Text = "Herramiento";
             this.btnherramientasoliprep.UseVisualStyleBackColor = true;
+            this.btnherramientasoliprep.Click += new System.EventHandler(this.btnherramientasoliprep_Click);
             // 
             // frmSolicitudRecurso
             // 

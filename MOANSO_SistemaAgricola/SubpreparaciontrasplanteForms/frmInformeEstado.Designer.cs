@@ -157,6 +157,7 @@
             this.btnGuardarInformeprep.TabIndex = 13;
             this.btnGuardarInformeprep.Text = "Guardar";
             this.btnGuardarInformeprep.UseVisualStyleBackColor = true;
+            this.btnGuardarInformeprep.Click += new System.EventHandler(this.btnGuardarInformeprep_Click);
             // 
             // btnLimpiarInformeprep
             // 
@@ -166,6 +167,7 @@
             this.btnLimpiarInformeprep.TabIndex = 14;
             this.btnLimpiarInformeprep.Text = "Limpiar";
             this.btnLimpiarInformeprep.UseVisualStyleBackColor = true;
+            this.btnLimpiarInformeprep.Click += new System.EventHandler(this.btnLimpiarInformeprep_Click);
             // 
             // btnmoduloinformeprep
             // 
@@ -175,6 +177,7 @@
             this.btnmoduloinformeprep.TabIndex = 15;
             this.btnmoduloinformeprep.Text = "Modulo";
             this.btnmoduloinformeprep.UseVisualStyleBackColor = true;
+            this.btnmoduloinformeprep.Click += new System.EventHandler(this.btnmoduloinformeprep_Click);
             // 
             // frmInformeEstado
             // 

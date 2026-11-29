@@ -54,6 +54,12 @@
     <Compile Include="log subinspeccionytratamiento\logPlagaEnfermedadDano.cs" />
     <Compile Include="log subinspeccionytratamiento\logProductoAplicar.cs" />
     <Compile Include="log subinspeccionytratamiento\logTratamiento.cs" />
+    <Compile Include="log subpreparaciontrasplante\logOrdenTrasplante.cs" />
+    <Compile Include="log subpreparaciontrasplante\logSolicitudRecurso.cs" />
+    <Compile Include="log subpreparaciontrasplante\logInformeEstado.cs" />
+    <Compile Include="log subpreparaciontrasplante\logMaquinaria.cs" />
+    <Compile Include="log subpreparaciontrasplante\logHerramienta.cs" />
+    <Compile Include="log subpreparaciontrasplante\logModuloTurnoCampo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Sub Trasplante Logica\MantenerTrabajadoresLogica.cs" />
     <Compile Include="Sub Trasplante Logica\RegistIncidenciaLogica.cs" />

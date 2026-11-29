@@ -15,6 +15,7 @@ namespace MOANSO_SistemaAgricola
         public Form1()
         {
             InitializeComponent();
+            InicializarMenuFitosanidad();
         }
     }
 }

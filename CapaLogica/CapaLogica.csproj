@@ -48,7 +48,18 @@
     <Compile Include="log Sub Seguimiento\logModuloSeguimiento.cs" />
     <Compile Include="log Sub Seguimiento\logTipoIncidenciaSeguimiento.cs" />
     <Compile Include="log Sub Seguimiento\logProgramacionSeguimiento.cs" />
+    <Compile Include="log subinspeccionytratamiento\logAjusteTratamiento.cs" />
+    <Compile Include="log subinspeccionytratamiento\logAplicacionTratamiento.cs" />
+    <Compile Include="log subinspeccionytratamiento\logMuestraAreaDano.cs" />
+    <Compile Include="log subinspeccionytratamiento\logPlagaEnfermedadDano.cs" />
+    <Compile Include="log subinspeccionytratamiento\logProductoAplicar.cs" />
+    <Compile Include="log subinspeccionytratamiento\logTratamiento.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sub Trasplante Logica\MantenerTrabajadoresLogica.cs" />
+    <Compile Include="Sub Trasplante Logica\RegistIncidenciaLogica.cs" />
+    <Compile Include="Sub Trasplante Logica\RegistrarconsuldeIncidenciaLogica.cs" />
+    <Compile Include="Sub Trasplante Logica\RegistrodeAsignacionLogica.cs" />
+    <Compile Include="Sub Trasplante Logica\RegistTrasplanteLogica.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\CapaDatos\CapaDatos.csproj">
@@ -60,5 +71,6 @@
       <Name>CapaEntidad</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

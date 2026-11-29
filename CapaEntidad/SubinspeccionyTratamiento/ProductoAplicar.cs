@@ -18,7 +18,7 @@ namespace CapaEntidad.SubinspeccionyTratamiento
 
         public string unidadMedida { get; set; }
 
-        public double stockDisponible { get; set; }
+        public decimal stockDisponible { get; set; }
 
         public string activo {  get; set; }
     }

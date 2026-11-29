@@ -16,7 +16,7 @@ namespace CapaEntidad.SubinspeccionyTratamiento
 
         public DateTime fechaAplicacion { get; set; }
 
-        public double dosisAplicada { get; set; }
+        public decimal dosisAplicada { get; set; }
 
         public string observaciones { get; set; }
 

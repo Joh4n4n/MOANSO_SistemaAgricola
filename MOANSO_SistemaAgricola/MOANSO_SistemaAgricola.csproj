@@ -285,6 +285,12 @@
     <EmbeddedResource Include="Sub SeguimientoForms\SeguiProgramacion.resx">
       <DependentUpon>SeguiProgramacion.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="SubpreparaciontrasplanteForms\frmMantenedorMaquinaria.resx">
+      <DependentUpon>frmMantenedorMaquinaria.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SubpreparaciontrasplanteForms\frmMantenedorModuloTurno.resx">
+      <DependentUpon>frmMantenedorModuloTurno.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="SubpreparaciontrasplanteForms\frmSolicitudRecurso.resx">
       <DependentUpon>frmSolicitudRecurso.cs</DependentUpon>
     </EmbeddedResource>

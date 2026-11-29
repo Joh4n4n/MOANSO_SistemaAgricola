@@ -10,7 +10,7 @@ namespace CapaLogica.Sub_Trasplante_Logica
 {
     public class MantenerTrabajadoresLogica
     {
-        
+
         private static readonly MantenerTrabajadoresLogica _instancia =
             new MantenerTrabajadoresLogica();
 
@@ -37,20 +37,17 @@ namespace CapaLogica.Sub_Trasplante_Logica
             if (trabajador == null)
                 throw new ArgumentNullException(nameof(trabajador));
 
-            if (string.IsNullOrWhiteSpace(trabajador.CodigoTrabajador))
+            if (string.IsNullOrWhiteSpace(trabajador.codigoTrabajador))
                 throw new ArgumentException("El código del trabajador es obligatorio.");
 
-            if (string.IsNullOrWhiteSpace(trabajador.Nombres))
-                throw new ArgumentException("Los nombres del trabajador son obligatorios.");
+            if (string.IsNullOrWhiteSpace(trabajador.nombreCompleto))
+                throw new ArgumentException("El nombre completo del trabajador es obligatorio.");
 
-            if (string.IsNullOrWhiteSpace(trabajador.Apellidos))
-                throw new ArgumentException("Los apellidos del trabajador son obligatorios.");
+            if (string.IsNullOrWhiteSpace(trabajador.cargo))
+                throw new ArgumentException("Debe seleccionar o ingresar el cargo del trabajador.");
 
-            if (string.IsNullOrWhiteSpace(trabajador.DocumentoIdentidad))
-                throw new ArgumentException("El documento de identidad es obligatorio.");
-
-            if (string.IsNullOrWhiteSpace(trabajador.Rol))
-                throw new ArgumentException("Debe seleccionar el rol del trabajador.");
+            if (string.IsNullOrWhiteSpace(trabajador.estado))
+                trabajador.estado = "Activo";
 
             return MantenerTrabajadoresDato.Instancia.InsertarTrabajador(trabajador);
         }
@@ -61,23 +58,20 @@ namespace CapaLogica.Sub_Trasplante_Logica
             if (trabajador == null)
                 throw new ArgumentNullException(nameof(trabajador));
 
-            if (trabajador.IdTrabajador <= 0)
+            if (trabajador.idTrabajador <= 0)
                 throw new ArgumentException("Debe seleccionar un trabajador válido.");
 
-            if (string.IsNullOrWhiteSpace(trabajador.CodigoTrabajador))
+            if (string.IsNullOrWhiteSpace(trabajador.codigoTrabajador))
                 throw new ArgumentException("El código del trabajador es obligatorio.");
 
-            if (string.IsNullOrWhiteSpace(trabajador.Nombres))
-                throw new ArgumentException("Los nombres son obligatorios.");
+            if (string.IsNullOrWhiteSpace(trabajador.nombreCompleto))
+                throw new ArgumentException("El nombre completo del trabajador es obligatorio.");
 
-            if (string.IsNullOrWhiteSpace(trabajador.Apellidos))
-                throw new ArgumentException("Los apellidos son obligatorios.");
+            if (string.IsNullOrWhiteSpace(trabajador.cargo))
+                throw new ArgumentException("Debe seleccionar o ingresar el cargo del trabajador.");
 
-            if (string.IsNullOrWhiteSpace(trabajador.DocumentoIdentidad))
-                throw new ArgumentException("El documento de identidad es obligatorio.");
-
-            if (string.IsNullOrWhiteSpace(trabajador.Rol))
-                throw new ArgumentException("Debe seleccionar un rol.");
+            if (string.IsNullOrWhiteSpace(trabajador.estado))
+                trabajador.estado = "Activo";
 
             return MantenerTrabajadoresDato.Instancia.ActualizarTrabajador(trabajador);
         }

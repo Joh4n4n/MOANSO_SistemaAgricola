@@ -28,10 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.btnOrden = new System.Windows.Forms.Button();
-            this.btnTrabajador = new System.Windows.Forms.Button();
-            this.btnTrasplante = new System.Windows.Forms.Button();
-            this.btnIncidencias = new System.Windows.Forms.Button();
+            this.btnOrden4 = new System.Windows.Forms.Button();
+            this.btnTrabajador4 = new System.Windows.Forms.Button();
+            this.btnTrasplante4 = new System.Windows.Forms.Button();
+            this.btnIncidencias4 = new System.Windows.Forms.Button();
             this.panelNuevIncidencia = new System.Windows.Forms.Panel();
             this.labelDescripci = new System.Windows.Forms.Label();
             this.textBoxDescripcion = new System.Windows.Forms.TextBox();
@@ -43,6 +43,7 @@
             this.labelOrdeTraspl = new System.Windows.Forms.Label();
             this.labelNuevaIncide = new System.Windows.Forms.Label();
             this.panelIncidenRegistra = new System.Windows.Forms.Panel();
+            this.RegistraIncidenc = new System.Windows.Forms.ListView();
             this.labelEstad = new System.Windows.Forms.Label();
             this.labelZona2 = new System.Windows.Forms.Label();
             this.labelTipo = new System.Windows.Forms.Label();
@@ -50,51 +51,54 @@
             this.labelIncideRegistr = new System.Windows.Forms.Label();
             this.btnEnviarMantenimiento = new System.Windows.Forms.Button();
             this.btnRegistrar = new System.Windows.Forms.Button();
-            this.RegistraIncidenc = new System.Windows.Forms.ListView();
             this.panelNuevIncidencia.SuspendLayout();
             this.panelIncidenRegistra.SuspendLayout();
             this.SuspendLayout();
             // 
-            // btnOrden
+            // btnOrden4
             // 
-            this.btnOrden.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOrden.Location = new System.Drawing.Point(35, 70);
-            this.btnOrden.Margin = new System.Windows.Forms.Padding(4);
-            this.btnOrden.Name = "btnOrden";
-            this.btnOrden.Size = new System.Drawing.Size(179, 38);
-            this.btnOrden.TabIndex = 2;
-            this.btnOrden.Text = "Orden De Trasplante";
-            this.btnOrden.UseVisualStyleBackColor = true;
+            this.btnOrden4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOrden4.Location = new System.Drawing.Point(35, 70);
+            this.btnOrden4.Margin = new System.Windows.Forms.Padding(4);
+            this.btnOrden4.Name = "btnOrden4";
+            this.btnOrden4.Size = new System.Drawing.Size(179, 38);
+            this.btnOrden4.TabIndex = 2;
+            this.btnOrden4.Text = "Orden De Trasplante";
+            this.btnOrden4.UseVisualStyleBackColor = true;
+            this.btnOrden4.Click += new System.EventHandler(this.btnOrden4_Click);
             // 
-            // btnTrabajador
+            // btnTrabajador4
             // 
-            this.btnTrabajador.Location = new System.Drawing.Point(281, 70);
-            this.btnTrabajador.Margin = new System.Windows.Forms.Padding(4);
-            this.btnTrabajador.Name = "btnTrabajador";
-            this.btnTrabajador.Size = new System.Drawing.Size(143, 38);
-            this.btnTrabajador.TabIndex = 3;
-            this.btnTrabajador.Text = "Trabajador";
-            this.btnTrabajador.UseVisualStyleBackColor = true;
+            this.btnTrabajador4.Location = new System.Drawing.Point(281, 70);
+            this.btnTrabajador4.Margin = new System.Windows.Forms.Padding(4);
+            this.btnTrabajador4.Name = "btnTrabajador4";
+            this.btnTrabajador4.Size = new System.Drawing.Size(143, 38);
+            this.btnTrabajador4.TabIndex = 3;
+            this.btnTrabajador4.Text = "Trabajador";
+            this.btnTrabajador4.UseVisualStyleBackColor = true;
+            this.btnTrabajador4.Click += new System.EventHandler(this.btnTrabajador4_Click);
             // 
-            // btnTrasplante
+            // btnTrasplante4
             // 
-            this.btnTrasplante.Location = new System.Drawing.Point(492, 70);
-            this.btnTrasplante.Margin = new System.Windows.Forms.Padding(4);
-            this.btnTrasplante.Name = "btnTrasplante";
-            this.btnTrasplante.Size = new System.Drawing.Size(155, 38);
-            this.btnTrasplante.TabIndex = 4;
-            this.btnTrasplante.Text = "Registrar Trasplante";
-            this.btnTrasplante.UseVisualStyleBackColor = true;
+            this.btnTrasplante4.Location = new System.Drawing.Point(492, 70);
+            this.btnTrasplante4.Margin = new System.Windows.Forms.Padding(4);
+            this.btnTrasplante4.Name = "btnTrasplante4";
+            this.btnTrasplante4.Size = new System.Drawing.Size(155, 38);
+            this.btnTrasplante4.TabIndex = 4;
+            this.btnTrasplante4.Text = "Registrar Trasplante";
+            this.btnTrasplante4.UseVisualStyleBackColor = true;
+            this.btnTrasplante4.Click += new System.EventHandler(this.btnTrasplante4_Click);
             // 
-            // btnIncidencias
+            // btnIncidencias4
             // 
-            this.btnIncidencias.Location = new System.Drawing.Point(707, 70);
-            this.btnIncidencias.Margin = new System.Windows.Forms.Padding(4);
-            this.btnIncidencias.Name = "btnIncidencias";
-            this.btnIncidencias.Size = new System.Drawing.Size(152, 38);
-            this.btnIncidencias.TabIndex = 5;
-            this.btnIncidencias.Text = "Registar Incidencias";
-            this.btnIncidencias.UseVisualStyleBackColor = true;
+            this.btnIncidencias4.Location = new System.Drawing.Point(707, 70);
+            this.btnIncidencias4.Margin = new System.Windows.Forms.Padding(4);
+            this.btnIncidencias4.Name = "btnIncidencias4";
+            this.btnIncidencias4.Size = new System.Drawing.Size(152, 38);
+            this.btnIncidencias4.TabIndex = 5;
+            this.btnIncidencias4.Text = "Registar Incidencias";
+            this.btnIncidencias4.UseVisualStyleBackColor = true;
+            this.btnIncidencias4.Click += new System.EventHandler(this.btnIncidencias4_Click);
             // 
             // panelNuevIncidencia
             // 
@@ -214,6 +218,17 @@
             this.panelIncidenRegistra.Size = new System.Drawing.Size(709, 519);
             this.panelIncidenRegistra.TabIndex = 10;
             // 
+            // RegistraIncidenc
+            // 
+            this.RegistraIncidenc.FullRowSelect = true;
+            this.RegistraIncidenc.HideSelection = false;
+            this.RegistraIncidenc.Location = new System.Drawing.Point(39, 140);
+            this.RegistraIncidenc.Name = "RegistraIncidenc";
+            this.RegistraIncidenc.Size = new System.Drawing.Size(582, 343);
+            this.RegistraIncidenc.TabIndex = 26;
+            this.RegistraIncidenc.UseCompatibleStateImageBehavior = false;
+            this.RegistraIncidenc.View = System.Windows.Forms.View.Details;
+            // 
             // labelEstad
             // 
             this.labelEstad.AutoSize = true;
@@ -273,6 +288,7 @@
             this.btnEnviarMantenimiento.TabIndex = 11;
             this.btnEnviarMantenimiento.Text = "Enviar incidencia a Mantenimiento";
             this.btnEnviarMantenimiento.UseVisualStyleBackColor = true;
+            this.btnEnviarMantenimiento.Click += new System.EventHandler(this.btnEnviarMantenimiento_Click_1);
             // 
             // btnRegistrar
             // 
@@ -282,17 +298,7 @@
             this.btnRegistrar.TabIndex = 12;
             this.btnRegistrar.Text = "Registrar";
             this.btnRegistrar.UseVisualStyleBackColor = true;
-            // 
-            // RegistraIncidenc
-            // 
-            this.RegistraIncidenc.FullRowSelect = true;
-            this.RegistraIncidenc.HideSelection = false;
-            this.RegistraIncidenc.Location = new System.Drawing.Point(39, 140);
-            this.RegistraIncidenc.Name = "RegistraIncidenc";
-            this.RegistraIncidenc.Size = new System.Drawing.Size(582, 343);
-            this.RegistraIncidenc.TabIndex = 26;
-            this.RegistraIncidenc.UseCompatibleStateImageBehavior = false;
-            this.RegistraIncidenc.View = System.Windows.Forms.View.Details;
+            this.btnRegistrar.Click += new System.EventHandler(this.btnRegistrar_Click_1);
             // 
             // Pantalla4
             // 
@@ -303,10 +309,10 @@
             this.Controls.Add(this.btnEnviarMantenimiento);
             this.Controls.Add(this.panelIncidenRegistra);
             this.Controls.Add(this.panelNuevIncidencia);
-            this.Controls.Add(this.btnIncidencias);
-            this.Controls.Add(this.btnTrasplante);
-            this.Controls.Add(this.btnTrabajador);
-            this.Controls.Add(this.btnOrden);
+            this.Controls.Add(this.btnIncidencias4);
+            this.Controls.Add(this.btnTrasplante4);
+            this.Controls.Add(this.btnTrabajador4);
+            this.Controls.Add(this.btnOrden4);
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Pantalla4";
             this.Text = "Form1";
@@ -321,10 +327,10 @@
 
         #endregion
 
-        private System.Windows.Forms.Button btnOrden;
-        private System.Windows.Forms.Button btnTrabajador;
-        private System.Windows.Forms.Button btnTrasplante;
-        private System.Windows.Forms.Button btnIncidencias;
+        private System.Windows.Forms.Button btnOrden4;
+        private System.Windows.Forms.Button btnTrabajador4;
+        private System.Windows.Forms.Button btnTrasplante4;
+        private System.Windows.Forms.Button btnIncidencias4;
         private System.Windows.Forms.Panel panelNuevIncidencia;
         private System.Windows.Forms.Panel panelIncidenRegistra;
         private System.Windows.Forms.Label labelNuevaIncide;

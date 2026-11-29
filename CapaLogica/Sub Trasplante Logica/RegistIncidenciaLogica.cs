@@ -19,7 +19,7 @@ namespace CapaLogica.Sub_Trasplante_Logica
         }
 
         // LISTAR TIPOS DE INCIDENCIA
-        public List<KeyValuePair<int, string>> ListarTiposIncidencia()
+        public List<string> ListarTiposIncidencia()
         {
             return RegistIncidenciaDato.Instancia.ListarTiposIncidencia();
         }
@@ -46,23 +46,26 @@ namespace CapaLogica.Sub_Trasplante_Logica
             if (incidencia == null)
                 throw new ArgumentNullException(nameof(incidencia));
 
-            if (incidencia.IdTrasplante <= 0)
+            if (incidencia.idTrasplante <= 0)
                 throw new ArgumentException("Debe asociar la incidencia a un trasplante válido.");
 
-            if (incidencia.IdOperadorMaquinaria <= 0)
-                throw new ArgumentException("Debe seleccionar un operador de maquinaria válido.");
+            if (string.IsNullOrWhiteSpace(incidencia.tipoIncidencia))
+                throw new ArgumentException("Debe seleccionar o ingresar un tipo de incidencia.");
 
-            if (incidencia.IdTipoIncidencia <= 0)
-                throw new ArgumentException("Debe seleccionar un tipo de incidencia.");
-
-            if (string.IsNullOrWhiteSpace(incidencia.ZonaTrasplante))
-                throw new ArgumentException("La zona del trasplante es obligatoria.");
-
-            if (string.IsNullOrWhiteSpace(incidencia.Descripcion))
+            if (string.IsNullOrWhiteSpace(incidencia.descripcion))
                 throw new ArgumentException("La descripción de la incidencia es obligatoria.");
 
-            if (incidencia.FechaRegistro == default(DateTime))
-                incidencia.FechaRegistro = DateTime.Now;
+            if (incidencia.fechaIncidencia == default(DateTime))
+                incidencia.fechaIncidencia = DateTime.Now;
+
+            if (string.IsNullOrWhiteSpace(incidencia.gravedad))
+                incidencia.gravedad = "Media";
+
+            if (string.IsNullOrWhiteSpace(incidencia.estado))
+                incidencia.estado = "Abierta";
+
+            if (string.IsNullOrWhiteSpace(incidencia.activo))
+                incidencia.activo = "Activo";
 
             return RegistIncidenciaDato.Instancia.InsertarIncidencia(incidencia);
         }

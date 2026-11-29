@@ -8,24 +8,14 @@ namespace CapaEntidad.Sub_Trasplante_Entidad
 {
     public class RegistIncidencia
     {
-        public int IdIncidencia { get; set; }
-
-        public int IdTrasplante { get; set; }
-
-        public int IdOperadorMaquinaria { get; set; }
-
-        public int IdTipoIncidencia { get; set; }
-
-        public string NombreTipoIncidencia { get; set; } = string.Empty;
-
-        public string ZonaTrasplante { get; set; } = string.Empty;
-
-        public string Descripcion { get; set; } = string.Empty;
-
-        public DateTime FechaRegistro { get; set; }
-
-        public string EstadoIncidencia { get; set; } = string.Empty;
-
-        public DateTime? FechaEnvioMantenimiento { get; set; }
+        public int idIncidencia { get; set; }
+        public int idTrasplante { get; set; }   // FK -> trasplante.idtrasplante
+        public int? idTrabajador { get; set; }  // FK opcional -> trabajador.idtrabajador
+        public DateTime fechaIncidencia { get; set; }
+        public string tipoIncidencia { get; set; }
+        public string descripcion { get; set; }
+        public string gravedad { get; set; }
+        public string estado { get; set; }
+        public string activo { get; set; }
     }
 }

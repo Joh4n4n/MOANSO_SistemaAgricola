@@ -13,7 +13,7 @@ namespace CapaLogica.Sub_Trasplante_Logica
         private static readonly RegistrarconsuldeIncidenciaLogica _instancia =
             new RegistrarconsuldeIncidenciaLogica();
 
-        public static RegistrarconsuldeIncidenciaLogica  Instancia
+        public static RegistrarconsuldeIncidenciaLogica Instancia
         {
             get { return _instancia; }
         }
@@ -24,14 +24,20 @@ namespace CapaLogica.Sub_Trasplante_Logica
             if (consulta == null)
                 throw new ArgumentNullException(nameof(consulta));
 
-            if (consulta.IdResponsableCampo <= 0)
-                throw new ArgumentException("Debe identificar al Responsable de Campo.");
+            if (consulta.idIncidencia <= 0)
+                throw new ArgumentException("Debe seleccionar una incidencia válida.");
 
-            if (consulta.CantidadResultados < 0)
-                throw new ArgumentException("La cantidad de resultados no puede ser negativa.");
+            if (string.IsNullOrWhiteSpace(consulta.resultado))
+                throw new ArgumentException("Debe ingresar el resultado de la consulta.");
 
-            if (consulta.FechaConsulta == default(DateTime))
-                consulta.FechaConsulta = DateTime.Now;
+            if (consulta.fechaConsulta == default(DateTime))
+                consulta.fechaConsulta = DateTime.Now;
+
+            if (string.IsNullOrWhiteSpace(consulta.estado))
+                consulta.estado = "Consultada";
+
+            if (string.IsNullOrWhiteSpace(consulta.activo))
+                consulta.activo = "Activo";
 
             return RegistrarconsuldeIncidenciaDato.Instancia.InsertarConsulta(consulta);
         }
@@ -42,15 +48,15 @@ namespace CapaLogica.Sub_Trasplante_Logica
             return RegistrarconsuldeIncidenciaDato.Instancia.ListarHistorialConsultas();
         }
 
-        // LISTAR HISTORIAL POR RESPONSABLE
-        public List<RegistrarconsuldeIncidencia> ListarHistorialPorResponsable(
-            int idResponsableCampo)
+        // LISTAR HISTORIAL POR INCIDENCIA
+        public List<RegistrarconsuldeIncidencia> ListarHistorialPorIncidencia(
+            int idIncidencia)
         {
-            if (idResponsableCampo <= 0)
-                throw new ArgumentException("Debe seleccionar un Responsable de Campo válido.");
+            if (idIncidencia <= 0)
+                throw new ArgumentException("Debe seleccionar una incidencia válida.");
 
-            return RegistrarconsuldeIncidenciaDato.Instancia.ListarHistorialPorResponsable(
-                idResponsableCampo);
+            return RegistrarconsuldeIncidenciaDato.Instancia.ListarHistorialPorIncidencia(
+                idIncidencia);
         }
     }
 }

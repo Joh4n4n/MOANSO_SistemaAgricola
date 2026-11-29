@@ -7,267 +7,202 @@ namespace CapaDatos.Sub_Trasplante_Datos
 {
     public class MantenerTrabajadoresDato
 	{
-		private static readonly MantenerTrabajadoresDato _instancia =
-			new MantenerTrabajadoresDato();
+        private static readonly MantenerTrabajadoresDato _instancia =
+            new MantenerTrabajadoresDato();
 
-		public static MantenerTrabajadoresDato Instancia
-		{
-			get { return _instancia; }
-		}
+        public static MantenerTrabajadoresDato Instancia
+        {
+            get { return _instancia; }
+        }
 
-		// LISTAR TRABAJADORES
-		public List<MantenerTrabajadores> ListarTrabajadores()
-		{
-			List<MantenerTrabajadores> lista =
-				new List<MantenerTrabajadores>();
+        // LISTAR TRABAJADORES
+        public List<MantenerTrabajadores> ListarTrabajadores()
+        {
+            List<MantenerTrabajadores> lista =
+                new List<MantenerTrabajadores>();
 
-			const string sql = @"
-                SELECT idtrabajador, codigotrabajador, nombres,
-                       apellidos, documentoidentidad, rol,
-                       estado, fecharegistro, fechainhabilitacion
+            const string sql = @"
+                SELECT
+                    idtrabajador,
+                    codigotrabajador,
+                    nombrecompleto,
+                    cargo,
+                    estado
                 FROM trabajador
                 ORDER BY idtrabajador DESC;";
 
-			using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
-			using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
-			{
-				cn.Open();
+            using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
+            using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
+            {
+                cn.Open();
 
-				using (NpgsqlDataReader dr = cmd.ExecuteReader())
-				{
-					while (dr.Read())
-					{
-						MantenerTrabajadores trabajador =
-							new MantenerTrabajadores
-							{
-								IdTrabajador = Convert.ToInt32(
-									dr["idtrabajador"]),
+                using (NpgsqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        lista.Add(new MantenerTrabajadores
+                        {
+                            idTrabajador = dr["idtrabajador"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idtrabajador"])
+                                : 0,
+                            codigoTrabajador = dr["codigotrabajador"]?.ToString() ?? string.Empty,
+                            nombreCompleto = dr["nombrecompleto"]?.ToString() ?? string.Empty,
+                            cargo = dr["cargo"]?.ToString() ?? string.Empty,
+                            estado = dr["estado"]?.ToString() ?? "Activo"
+                        });
+                    }
+                }
+            }
 
-								CodigoTrabajador =
-									dr["codigotrabajador"].ToString(),
+            return lista;
+        }
 
-								Nombres = dr["nombres"].ToString(),
+        // LISTAR TRABAJADORES ACTIVOS
+        public List<MantenerTrabajadores> ListarTrabajadoresActivos()
+        {
+            List<MantenerTrabajadores> lista =
+                new List<MantenerTrabajadores>();
 
-								Apellidos = dr["apellidos"].ToString(),
-
-								DocumentoIdentidad =
-									dr["documentoidentidad"].ToString(),
-
-								Rol = dr["rol"].ToString(),
-
-								Estado = Convert.ToBoolean(
-									dr["estado"]),
-
-								FechaRegistro = Convert.ToDateTime(
-									dr["fecharegistro"]),
-
-								FechaInhabilitacion =
-									dr["fechainhabilitacion"] == DBNull.Value
-									? (DateTime?)null
-									: Convert.ToDateTime(
-										dr["fechainhabilitacion"])
-							};
-
-						lista.Add(trabajador);
-					}
-				}
-			}
-
-			return lista;
-		}
-
-		// LISTAR TRABAJADORES ACTIVOS
-		public List<MantenerTrabajadores> ListarTrabajadoresActivos()
-		{
-			List<MantenerTrabajadores> lista =
-				new List<MantenerTrabajadores>();
-
-			const string sql = @"
-                SELECT idtrabajador, codigotrabajador, nombres,
-                       apellidos, documentoidentidad, rol,
-                       estado, fecharegistro, fechainhabilitacion
+            const string sql = @"
+                SELECT
+                    idtrabajador,
+                    codigotrabajador,
+                    nombrecompleto,
+                    cargo,
+                    estado
                 FROM trabajador
-                WHERE estado = TRUE
-                ORDER BY nombres ASC;";
+                WHERE estado = 'Activo'
+                ORDER BY nombrecompleto ASC;";
 
-			using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
-			using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
-			{
-				cn.Open();
+            using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
+            using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
+            {
+                cn.Open();
 
-				using (NpgsqlDataReader dr = cmd.ExecuteReader())
-				{
-					while (dr.Read())
-					{
-						MantenerTrabajadores trabajador =
-							new MantenerTrabajadores
-							{
-								IdTrabajador = Convert.ToInt32(
-									dr["idtrabajador"]),
+                using (NpgsqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        lista.Add(new MantenerTrabajadores
+                        {
+                            idTrabajador = dr["idtrabajador"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idtrabajador"])
+                                : 0,
+                            codigoTrabajador = dr["codigotrabajador"]?.ToString() ?? string.Empty,
+                            nombreCompleto = dr["nombrecompleto"]?.ToString() ?? string.Empty,
+                            cargo = dr["cargo"]?.ToString() ?? string.Empty,
+                            estado = dr["estado"]?.ToString() ?? "Activo"
+                        });
+                    }
+                }
+            }
 
-								CodigoTrabajador =
-									dr["codigotrabajador"].ToString(),
+            return lista;
+        }
 
-								Nombres = dr["nombres"].ToString(),
+        // INSERTAR TRABAJADOR
+        public bool InsertarTrabajador(MantenerTrabajadores trabajador)
+        {
+            if (trabajador == null)
+                throw new ArgumentNullException(nameof(trabajador));
 
-								Apellidos = dr["apellidos"].ToString(),
-
-								DocumentoIdentidad =
-									dr["documentoidentidad"].ToString(),
-
-								Rol = dr["rol"].ToString(),
-
-								Estado = Convert.ToBoolean(
-									dr["estado"]),
-
-								FechaRegistro = Convert.ToDateTime(
-									dr["fecharegistro"]),
-
-								FechaInhabilitacion =
-									dr["fechainhabilitacion"] == DBNull.Value
-									? (DateTime?)null
-									: Convert.ToDateTime(
-										dr["fechainhabilitacion"])
-							};
-
-						lista.Add(trabajador);
-					}
-				}
-			}
-
-			return lista;
-		}
-
-		// INSERTAR TRABAJADOR
-		public bool InsertarTrabajador(MantenerTrabajadores trabajador)
-		{
-			const string sql = @"
+            const string sql = @"
                 INSERT INTO trabajador
                 (
                     codigotrabajador,
-                    nombres,
-                    apellidos,
-                    documentoidentidad,
-                    rol,
-                    estado,
-                    fecharegistro
+                    nombrecompleto,
+                    cargo,
+                    estado
                 )
                 VALUES
                 (
-                    @codigo,
-                    @nombres,
-                    @apellidos,
-                    @documento,
-                    @rol,
-                    TRUE,
-                    CURRENT_TIMESTAMP
+                    @codigotrabajador,
+                    @nombrecompleto,
+                    @cargo,
+                    @estado
                 )
                 RETURNING idtrabajador;";
 
-			using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
-			using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
-			{
-				cmd.Parameters.AddWithValue(
-					"@codigo", trabajador.CodigoTrabajador);
+            string estado = string.IsNullOrWhiteSpace(trabajador.estado)
+                ? "Activo"
+                : trabajador.estado;
 
-				cmd.Parameters.AddWithValue(
-					"@nombres", trabajador.Nombres);
+            using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
+            using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
+            {
+                cmd.Parameters.AddWithValue("@codigotrabajador",
+                    (object)trabajador.codigoTrabajador ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@nombrecompleto",
+                    (object)trabajador.nombreCompleto ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@cargo",
+                    (object)trabajador.cargo ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@estado", estado);
 
-				cmd.Parameters.AddWithValue(
-					"@apellidos", trabajador.Apellidos);
+                cn.Open();
 
-				cmd.Parameters.AddWithValue(
-					"@documento", trabajador.DocumentoIdentidad);
+                object resultado = cmd.ExecuteScalar();
+                if (resultado != null && resultado != DBNull.Value)
+                {
+                    trabajador.idTrabajador = Convert.ToInt32(resultado);
+                    return true;
+                }
 
-				cmd.Parameters.AddWithValue(
-					"@rol", trabajador.Rol);
+                return false;
+            }
+        }
 
-				cn.Open();
+        // ACTUALIZAR TRABAJADOR
+        public bool ActualizarTrabajador(MantenerTrabajadores trabajador)
+        {
+            if (trabajador == null)
+                throw new ArgumentNullException(nameof(trabajador));
 
-				object resultado = cmd.ExecuteScalar();
-
-				if (resultado != null)
-				{
-					trabajador.IdTrabajador =
-						Convert.ToInt32(resultado);
-
-					return true;
-				}
-
-				return false;
-			}
-		}
-
-		// ACTUALIZAR TRABAJADOR
-		public bool ActualizarTrabajador(
-			MantenerTrabajadores trabajador)
-		{
-			const string sql = @"
+            const string sql = @"
                 UPDATE trabajador
                 SET
-                    codigotrabajador = @codigo,
-                    nombres = @nombres,
-                    apellidos = @apellidos,
-                    documentoidentidad = @documento,
-                    rol = @rol,
-                    estado = @estado,
-                    fechainhabilitacion =
-                        CASE WHEN @estado = TRUE
-                             THEN NULL
-                             ELSE fechainhabilitacion
-                        END
-                WHERE idtrabajador = @id;";
+                    codigotrabajador = @codigotrabajador,
+                    nombrecompleto = @nombrecompleto,
+                    cargo = @cargo,
+                    estado = @estado
+                WHERE idtrabajador = @idtrabajador;";
 
-			using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
-			using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
-			{
-				cmd.Parameters.AddWithValue(
-					"@id", trabajador.IdTrabajador);
+            using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
+            using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
+            {
+                cmd.Parameters.AddWithValue("@idtrabajador", trabajador.idTrabajador);
+                cmd.Parameters.AddWithValue("@codigotrabajador",
+                    (object)trabajador.codigoTrabajador ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@nombrecompleto",
+                    (object)trabajador.nombreCompleto ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@cargo",
+                    (object)trabajador.cargo ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@estado",
+                    string.IsNullOrWhiteSpace(trabajador.estado) ? "Activo" : trabajador.estado);
 
-				cmd.Parameters.AddWithValue(
-					"@codigo", trabajador.CodigoTrabajador);
+                cn.Open();
 
-				cmd.Parameters.AddWithValue(
-					"@nombres", trabajador.Nombres);
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
 
-				cmd.Parameters.AddWithValue(
-					"@apellidos", trabajador.Apellidos);
-
-				cmd.Parameters.AddWithValue(
-					"@documento", trabajador.DocumentoIdentidad);
-
-				cmd.Parameters.AddWithValue(
-					"@rol", trabajador.Rol);
-
-				cmd.Parameters.AddWithValue(
-					"@estado", trabajador.Estado);
-
-				cn.Open();
-
-				return cmd.ExecuteNonQuery() > 0;
-			}
-		}
-
-		// INHABILITAR TRABAJADOR
-		public bool InhabilitarTrabajador(int idTrabajador)
-		{
-			const string sql = @"
+        // INHABILITAR TRABAJADOR
+        public bool InhabilitarTrabajador(int idTrabajador)
+        {
+            const string sql = @"
                 UPDATE trabajador
-                SET
-                    estado = FALSE,
-                    fechainhabilitacion = CURRENT_TIMESTAMP
-                WHERE idtrabajador = @id
-                  AND estado = TRUE;";
+                SET estado = 'Inactivo'
+                WHERE idtrabajador = @idtrabajador
+                  AND estado = 'Activo';";
 
-			using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
-			using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
-			{
-				cmd.Parameters.AddWithValue("@id", idTrabajador);
+            using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
+            using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
+            {
+                cmd.Parameters.AddWithValue("@idtrabajador", idTrabajador);
 
-				cn.Open();
+                cn.Open();
 
-				return cmd.ExecuteNonQuery() > 0;
-			}
-		}
-	}
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+    }
 }

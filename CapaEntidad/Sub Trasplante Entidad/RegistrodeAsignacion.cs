@@ -8,20 +8,12 @@ namespace CapaEntidad.Sub_Trasplante_Entidad
 {
     public class RegistrodeAsignacion
     {
-        public int IdAsignacion { get; set; }
-
-        public int IdOrdenTrasplante { get; set; }
-
-        public int IdResponsableCampo { get; set; }
-
-        public DateTime FechaAsignacion { get; set; }
-
-        public string EstadoAsignacion { get; set; } = string.Empty;
-
-        public List<int> IdTrabajadores { get; set; }
-            = new List<int>();
-
-        public List<int> IdMaquinas { get; set; }
-            = new List<int>();
+        public int idAsignacion { get; set; }
+        public int idTrasplante { get; set; }   // FK -> trasplante.idtrasplante
+        public int idTrabajador { get; set; }   // FK -> trabajador.idtrabajador
+        public DateTime fechaAsignacion { get; set; }
+        public string rolCampo { get; set; }
+        public string estado { get; set; }
+        public string activo { get; set; }
     }
 }

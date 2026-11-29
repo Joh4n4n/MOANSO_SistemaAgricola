@@ -13,110 +13,54 @@ namespace CapaDatos.Sub_Trasplante_Datos
         private static readonly RegistTrasplanteDato _instancia =
             new RegistTrasplanteDato();
 
-        public static RegistTrasplanteDato Instancia
-        {
-            get { return _instancia; }
-        }
+        public static RegistTrasplanteDato Instancia => _instancia;
 
-        // LISTAR ASIGNACIONES PENDIENTES DEL OPERADOR
-        public List<RegistTrasplante> ListarAsignacionesPendientes(
-            int idOperadorMaquinaria)
+        public List<RegistTrasplante> ListarTrasplantes()
         {
-            List<RegistTrasplante> lista =
-                new List<RegistTrasplante>();
+            List<RegistTrasplante> lista = new List<RegistTrasplante>();
 
             const string sql = @"
                 SELECT
-                    ar.idasignacion,
-                    ar.idorden_trasplante,
-                    ot.codigo_orden,
-                    ot.zona_trasplante,
-                    tr.idtrabajador AS idoperadormaquinaria,
-                    CONCAT_WS(' ', tr.nombres, tr.apellidos)
-                        AS nombreoperador,
-                    COALESCE(
-                        STRING_AGG(DISTINCT m.nombre_maquina, ', '),
-                        ''
-                    ) AS maquinasasignadas,
-                    ar.fechaasignacion
-                FROM asignacion_recursos ar
-
-                INNER JOIN orden_trasplante ot
-                    ON ar.idorden_trasplante =
-                       ot.idorden_trasplante
-
-                INNER JOIN asignacion_trabajador at
-                    ON ar.idasignacion = at.idasignacion
-
-                INNER JOIN trabajador tr
-                    ON at.idtrabajador = tr.idtrabajador
-
-                LEFT JOIN asignacion_maquina am
-                    ON ar.idasignacion = am.idasignacion
-
-                LEFT JOIN maquina m
-                    ON am.idmaquina = m.idmaquina
-
-                WHERE tr.idtrabajador = @idOperador
-                  AND tr.estado = TRUE
-                  AND LOWER(tr.rol) = 'operador de maquinaria'
-                  AND NOT EXISTS
-                  (
-                      SELECT 1
-                      FROM trasplante t
-                      WHERE t.idasignacion = ar.idasignacion
-                  )
-
-                GROUP BY
-                    ar.idasignacion,
-                    ar.idorden_trasplante,
-                    ot.codigo_orden,
-                    ot.zona_trasplante,
-                    tr.idtrabajador,
-                    tr.nombres,
-                    tr.apellidos,
-                    ar.fechaasignacion
-
-                ORDER BY ar.fechaasignacion DESC;";
+                    idtrasplante,
+                    codigotrasplante,
+                    idmodulo,
+                    fechatrasplante,
+                    cantidadplantas,
+                    observaciones,
+                    estado,
+                    activo
+                FROM trasplante
+                WHERE activo = 'Activo'
+                ORDER BY idtrasplante DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue(
-                    "@idOperador", idOperadorMaquinaria);
-
                 cn.Open();
 
                 using (NpgsqlDataReader dr = cmd.ExecuteReader())
                 {
                     while (dr.Read())
                     {
-                        RegistTrasplante trasplante =
-                            new RegistTrasplante
-                            {
-                                IdAsignacion = Convert.ToInt32(
-                                    dr["idasignacion"]),
-
-                                IdOrdenTrasplante = Convert.ToInt32(
-                                    dr["idorden_trasplante"]),
-
-                                CodigoOrden =
-                                    dr["codigo_orden"].ToString(),
-
-                                ZonaTrasplante =
-                                    dr["zona_trasplante"].ToString(),
-
-                                IdOperadorMaquinaria = Convert.ToInt32(
-                                    dr["idoperadormaquinaria"]),
-
-                                NombreOperador =
-                                    dr["nombreoperador"].ToString(),
-
-                                MaquinasAsignadas =
-                                    dr["maquinasasignadas"].ToString()
-                            };
-
-                        lista.Add(trasplante);
+                        lista.Add(new RegistTrasplante
+                        {
+                            idTrasplante = dr["idtrasplante"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idtrasplante"])
+                                : 0,
+                            codigoTrasplante = dr["codigotrasplante"]?.ToString() ?? string.Empty,
+                            idModulo = dr["idmodulo"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idmodulo"])
+                                : 0,
+                            fechaTrasplante = dr["fechatrasplante"] != DBNull.Value
+                                ? Convert.ToDateTime(dr["fechatrasplante"])
+                                : DateTime.Now,
+                            cantidadPlantas = dr["cantidadplantas"] != DBNull.Value
+                                ? Convert.ToInt32(dr["cantidadplantas"])
+                                : 0,
+                            observaciones = dr["observaciones"]?.ToString() ?? string.Empty,
+                            estado = dr["estado"]?.ToString() ?? "Registrado",
+                            activo = dr["activo"]?.ToString() ?? "Activo"
+                        });
                     }
                 }
             }
@@ -124,64 +68,25 @@ namespace CapaDatos.Sub_Trasplante_Datos
             return lista;
         }
 
-        // OBTENER UNA ASIGNACION POR SU ID
-        public RegistTrasplante ObtenerAsignacionPorId(
-            int idAsignacion, int idOperadorMaquinaria)
+        public RegistTrasplante ObtenerPorId(int idTrasplante)
         {
             const string sql = @"
                 SELECT
-                    ar.idasignacion,
-                    ar.idorden_trasplante,
-                    ot.codigo_orden,
-                    ot.zona_trasplante,
-                    tr.idtrabajador AS idoperadormaquinaria,
-                    CONCAT_WS(' ', tr.nombres, tr.apellidos)
-                        AS nombreoperador,
-                    COALESCE(
-                        STRING_AGG(DISTINCT m.nombre_maquina, ', '),
-                        ''
-                    ) AS maquinasasignadas
-                FROM asignacion_recursos ar
-
-                INNER JOIN orden_trasplante ot
-                    ON ar.idorden_trasplante =
-                       ot.idorden_trasplante
-
-                INNER JOIN asignacion_trabajador at
-                    ON ar.idasignacion = at.idasignacion
-
-                INNER JOIN trabajador tr
-                    ON at.idtrabajador = tr.idtrabajador
-
-                LEFT JOIN asignacion_maquina am
-                    ON ar.idasignacion = am.idasignacion
-
-                LEFT JOIN maquina m
-                    ON am.idmaquina = m.idmaquina
-
-                WHERE ar.idasignacion = @idAsignacion
-                  AND tr.idtrabajador = @idOperador
-                  AND tr.estado = TRUE
-                  AND LOWER(tr.rol) = 'operador de maquinaria'
-
-                GROUP BY
-                    ar.idasignacion,
-                    ar.idorden_trasplante,
-                    ot.codigo_orden,
-                    ot.zona_trasplante,
-                    tr.idtrabajador,
-                    tr.nombres,
-                    tr.apellidos;";
+                    idtrasplante,
+                    codigotrasplante,
+                    idmodulo,
+                    fechatrasplante,
+                    cantidadplantas,
+                    observaciones,
+                    estado,
+                    activo
+                FROM trasplante
+                WHERE idtrasplante = @idtrasplante;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue(
-                    "@idAsignacion", idAsignacion);
-
-                cmd.Parameters.AddWithValue(
-                    "@idOperador", idOperadorMaquinaria);
-
+                cmd.Parameters.AddWithValue("@idtrasplante", idTrasplante);
                 cn.Open();
 
                 using (NpgsqlDataReader dr = cmd.ExecuteReader())
@@ -190,26 +95,22 @@ namespace CapaDatos.Sub_Trasplante_Datos
                     {
                         return new RegistTrasplante
                         {
-                            IdAsignacion = Convert.ToInt32(
-                                dr["idasignacion"]),
-
-                            IdOrdenTrasplante = Convert.ToInt32(
-                                dr["idorden_trasplante"]),
-
-                            CodigoOrden =
-                                dr["codigo_orden"].ToString(),
-
-                            ZonaTrasplante =
-                                dr["zona_trasplante"].ToString(),
-
-                            IdOperadorMaquinaria = Convert.ToInt32(
-                                dr["idoperadormaquinaria"]),
-
-                            NombreOperador =
-                                dr["nombreoperador"].ToString(),
-
-                            MaquinasAsignadas =
-                                dr["maquinasasignadas"].ToString()
+                            idTrasplante = dr["idtrasplante"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idtrasplante"])
+                                : 0,
+                            codigoTrasplante = dr["codigotrasplante"]?.ToString() ?? string.Empty,
+                            idModulo = dr["idmodulo"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idmodulo"])
+                                : 0,
+                            fechaTrasplante = dr["fechatrasplante"] != DBNull.Value
+                                ? Convert.ToDateTime(dr["fechatrasplante"])
+                                : DateTime.Now,
+                            cantidadPlantas = dr["cantidadplantas"] != DBNull.Value
+                                ? Convert.ToInt32(dr["cantidadplantas"])
+                                : 0,
+                            observaciones = dr["observaciones"]?.ToString() ?? string.Empty,
+                            estado = dr["estado"]?.ToString() ?? "Registrado",
+                            activo = dr["activo"]?.ToString() ?? "Activo"
                         };
                     }
                 }
@@ -218,120 +119,85 @@ namespace CapaDatos.Sub_Trasplante_Datos
             return null;
         }
 
-        // INSERTAR TRASPLANTE
         public bool InsertarTrasplante(RegistTrasplante trasplante)
         {
             if (trasplante == null)
                 throw new ArgumentNullException(nameof(trasplante));
 
-            if (trasplante.IdAsignacion <= 0 ||
-                trasplante.IdOperadorMaquinaria <= 0)
-                throw new ArgumentException(
-                    "Debe seleccionar una asignación y un operador válido.");
+            if (trasplante.idModulo <= 0)
+                throw new ArgumentException("Debe seleccionar un módulo válido.");
 
-            if (trasplante.CantidadPlantasTrasplantadas <= 0)
-                throw new ArgumentException(
-                    "La cantidad de plantas debe ser mayor que cero.");
+            if (trasplante.cantidadPlantas <= 0)
+                throw new ArgumentException("La cantidad de plantas debe ser mayor que cero.");
 
             const string sql = @"
                 INSERT INTO trasplante
                 (
-                    idasignacion,
-                    idoperadormaquinaria,
-                    fechaejecucion,
-                    cantidadplantastrasplantadas,
-                    fechafinalizacion,
-                    estadotrasplante,
-                    observaciones
+                    codigotrasplante,
+                    idmodulo,
+                    fechatrasplante,
+                    cantidadplantas,
+                    observaciones,
+                    estado,
+                    activo
                 )
-                SELECT
-                    @idAsignacion,
-                    @idOperador,
-                    @fecha,
-                    @cantidad,
-                    NULL,
-                    'En ejecución',
-                    @observaciones
-
-                WHERE EXISTS
+                VALUES
                 (
-                    SELECT 1
-                    FROM asignacion_trabajador at
-                    INNER JOIN trabajador tr
-                        ON at.idtrabajador = tr.idtrabajador
-                    WHERE at.idasignacion = @idAsignacion
-                      AND at.idtrabajador = @idOperador
-                      AND tr.estado = TRUE
-                      AND LOWER(tr.rol) = 'operador de maquinaria'
+                    @codigotrasplante,
+                    @idmodulo,
+                    @fechatrasplante,
+                    @cantidadplantas,
+                    @observaciones,
+                    @estado,
+                    @activo
                 )
+                RETURNING idtrasplante;";
 
-                AND NOT EXISTS
-                (
-                    SELECT 1
-                    FROM trasplante t
-                    WHERE t.idasignacion = @idAsignacion
-                )
-
-                RETURNING idtrasplante, estadotrasplante;";
+            DateTime fecha = trasplante.fechaTrasplante == default(DateTime)
+                ? DateTime.Now
+                : trasplante.fechaTrasplante;
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue(
-                    "@idAsignacion", trasplante.IdAsignacion);
-
-                cmd.Parameters.AddWithValue(
-                    "@idOperador", trasplante.IdOperadorMaquinaria);
-
-                cmd.Parameters.AddWithValue(
-                    "@fecha", trasplante.FechaEjecucion);
-
-                cmd.Parameters.AddWithValue(
-                    "@cantidad",
-                    trasplante.CantidadPlantasTrasplantadas);
-
-                cmd.Parameters.AddWithValue(
-                    "@observaciones",
-                    (object)trasplante.Observaciones ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@codigotrasplante",
+                    (object)trasplante.codigoTrasplante ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@idmodulo", trasplante.idModulo);
+                cmd.Parameters.AddWithValue("@fechatrasplante", fecha);
+                cmd.Parameters.AddWithValue("@cantidadplantas", trasplante.cantidadPlantas);
+                cmd.Parameters.AddWithValue("@observaciones",
+                    (object)trasplante.observaciones ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@estado",
+                    string.IsNullOrWhiteSpace(trasplante.estado) ? "Registrado" : trasplante.estado);
+                cmd.Parameters.AddWithValue("@activo",
+                    string.IsNullOrWhiteSpace(trasplante.activo) ? "Activo" : trasplante.activo);
 
                 cn.Open();
 
-                using (NpgsqlDataReader dr = cmd.ExecuteReader())
+                object result = cmd.ExecuteScalar();
+                if (result != null && result != DBNull.Value)
                 {
-                    if (dr.Read())
-                    {
-                        trasplante.IdTrasplante =
-                            Convert.ToInt32(dr["idtrasplante"]);
-
-                        trasplante.EstadoTrasplante =
-                            dr["estadotrasplante"].ToString();
-
-                        return true;
-                    }
+                    trasplante.idTrasplante = Convert.ToInt32(result);
+                    return true;
                 }
             }
 
             return false;
         }
 
-        // REGISTRAR FINALIZACION DEL TRASPLANTE
         public bool RegistrarFinalizacion(int idTrasplante)
         {
             const string sql = @"
                 UPDATE trasplante
-                SET
-                    fechafinalizacion = CURRENT_TIMESTAMP,
-                    estadotrasplante = 'Finalizado'
-                WHERE idtrasplante = @id
-                  AND estadotrasplante = 'En ejecución';";
+                SET estado = 'Finalizado'
+                WHERE idtrasplante = @idtrasplante
+                  AND activo = 'Activo';";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@id", idTrasplante);
-
+                cmd.Parameters.AddWithValue("@idtrasplante", idTrasplante);
                 cn.Open();
-
                 return cmd.ExecuteNonQuery() > 0;
             }
         }

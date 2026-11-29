@@ -10,10 +10,6 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
 {
     public partial class Pantalla1 : Form
     {
-        // IDs temporales mientras no tengas login (cámbialos por ids reales de tu BD)
-        private const int IdResponsableCampo = 1;
-
-        // Clase auxiliar para mostrar texto y guardar el id en la misma lista
         private class Item
         {
             public int Id { get; set; }
@@ -32,7 +28,6 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             CargarDatos();
         }
 
-        // Carga las tres listas. Se usa al abrir y al pulsar el botón de refrescar.
         private void CargarDatos()
         {
             try
@@ -67,15 +62,14 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             {
                 clbTrabajadores.Items.Add(new Item
                 {
-                    Id = t.IdTrabajador,
-                    Texto = $"{t.Apellidos}, {t.Nombres} — {t.Rol}"
+                    Id = t.idTrabajador,
+                    Texto = $"{t.nombreCompleto} — {t.cargo}"
                 });
             }
         }
 
         private void CargarMaquinas()
         {
-            // Si tu lista de máquinas se llama distinto, cambia checkedListBox2 aquí
             clbMaquinas.Items.Clear();
 
             foreach (var m in RegistrodeAsignacionLogica.Instancia.ListarMaquinasDisponibles())
@@ -84,26 +78,6 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             }
         }
 
-        // Botón "Orden de Trasplante": como ya estás en esta pantalla, solo refresca los datos
-        private void buttonOrdeTras_Click(object sender, EventArgs e)
-        {
-            CargarDatos();
-        }
-
-        // Al elegir una orden, la zona se llena sola
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            Item orden = cboOrden.SelectedItem as Item;
-
-            if (orden == null)
-            {
-                BoxZona1.Text = "";
-                return;
-            }
-
-            BoxZona1.Text = RegistrodeAsignacionLogica.Instancia
-                .ObtenerZonaOrden(orden.Id);
-        }
 
         // Evento opcional: muestra cuántos trabajadores llevas marcados
         private void checkedListBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -111,7 +85,16 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             // No es obligatorio. Puedes dejarlo vacío.
         }
 
-        private void buttonRegistrar_Click(object sender, EventArgs e)
+        private void LimpiarSeleccion()
+        {
+            for (int i = 0; i < clbTrabajadores.Items.Count; i++)
+                clbTrabajadores.SetItemChecked(i, false);
+
+            for (int i = 0; i < clbMaquinas.Items.Count; i++)
+                clbMaquinas.SetItemChecked(i, false);
+        }
+
+        private void btnRegistrar_Click(object sender, EventArgs e)
         {
             Item orden = cboOrden.SelectedItem as Item;
 
@@ -124,20 +107,23 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             var trabajadores = clbTrabajadores.CheckedItems.Cast<Item>().ToList();
             var maquinas = clbMaquinas.CheckedItems.Cast<Item>().ToList();
 
+            var idsTrabajadores = trabajadores.Select(t => t.Id).ToList();
+            var idsMaquinas = maquinas.Select(m => m.Id).ToList();
+
             var asignacion = new RegistrodeAsignacion
             {
-                IdOrdenTrasplante = orden.Id,
-                IdResponsableCampo = IdResponsableCampo,
-                IdTrabajadores = trabajadores.Select(t => t.Id).ToList(),
-                IdMaquinas = maquinas.Select(m => m.Id).ToList(),
-                EstadoAsignacion = "Registrada"
+                idTrasplante = orden.Id,
+                fechaAsignacion = DateTime.Now,
+                estado = "Asignado",
+                activo = "Activo"
             };
 
             try
             {
-                if (RegistrodeAsignacionLogica.Instancia.RegistrarAsignacion(asignacion))
+                if (RegistrodeAsignacionLogica.Instancia.RegistrarAsignacion(
+                    asignacion, idsTrabajadores, idsMaquinas))
                 {
-                    MessageBox.Show("Asignación registrada y notificada a los operadores.");
+                    MessageBox.Show("Asignación registrada correctamente.");
                     LimpiarSeleccion();
                 }
             }
@@ -151,13 +137,44 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             }
         }
 
-        private void LimpiarSeleccion()
+        private void cboOrden_SelectedIndexChanged(object sender, EventArgs e)
         {
-            for (int i = 0; i < clbTrabajadores.Items.Count; i++)
-                clbTrabajadores.SetItemChecked(i, false);
+            Item orden = cboOrden.SelectedItem as Item;
 
-            for (int i = 0; i < clbMaquinas.Items.Count; i++)
-                clbMaquinas.SetItemChecked(i, false);
+            if (orden == null)
+            {
+                BoxZona1.Text = "";
+                return;
+            }
+
+            BoxZona1.Text = RegistrodeAsignacionLogica.Instancia
+                .ObtenerZonaOrden(orden.Id);
+        }
+
+        private void IrA(Form destino)
+        {
+            destino.Show();
+            this.Hide();
+        }
+
+        private void btnIncidencias1_Click(object sender, EventArgs e)
+        {
+            IrA(new Pantalla4());
+        }
+
+        private void btnTrasplante1_Click(object sender, EventArgs e)
+        {
+            IrA(new Pantalla3());
+        }
+
+        private void btnTrabajador1_Click(object sender, EventArgs e)
+        {
+            IrA(new Pantalla2());
+        }
+
+        private void buttonOrdeTras1_Click(object sender, EventArgs e)
+        {
+            CargarDatos();
         }
     }
 }

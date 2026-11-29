@@ -8,22 +8,10 @@ namespace CapaEntidad.Sub_Trasplante_Entidad
 {
     public class MantenerTrabajadores
     {
-        public int IdTrabajador { get; set; }
-
-        public string CodigoTrabajador { get; set; } = string.Empty;
-
-        public string Nombres { get; set; } = string.Empty;
-
-        public string Apellidos { get; set; } = string.Empty;
-
-        public string DocumentoIdentidad { get; set; } = string.Empty;
-
-        public string Rol { get; set; } = string.Empty;
-
-        public bool Estado { get; set; }
-
-        public DateTime FechaRegistro { get; set; }
-
-        public DateTime? FechaInhabilitacion { get; set; }
+        public int idTrabajador { get; set; }
+        public string codigoTrabajador { get; set; }
+        public string nombreCompleto { get; set; }
+        public string cargo { get; set; }
+        public string estado { get; set; }
     }
 }

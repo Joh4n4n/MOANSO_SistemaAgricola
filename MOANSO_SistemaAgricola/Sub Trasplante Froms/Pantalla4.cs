@@ -8,16 +8,12 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
 {
     public partial class Pantalla4 : Form
     {
-        // Trasplante al que pertenecen las incidencias (null si se entró sin trasplante)
         private readonly RegistTrasplante _trasplante;
-
-        // Constructor normal: lo usan los botones de Pantalla1 y Pantalla2
         public Pantalla4()
         {
             InitializeComponent();
         }
 
-        // Constructor que recibe el trasplante desde Pantalla3
         public Pantalla4(RegistTrasplante trasplante) : this()
         {
             _trasplante = trasplante;
@@ -31,13 +27,14 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             if (_trasplante == null)
             {
                 btnRegistrar.Enabled = false;
+                btnEnviarMantenimiento.Enabled = false;
                 MessageBox.Show("Para registrar una incidencia, primero registre el trasplante " +
                     "en la pantalla Registrar Trasplante.");
                 return;
             }
 
-            textBoxOrdenTraspla.Text = _trasplante.CodigoOrden;
-            textBoxZonaTraspla.Text = _trasplante.ZonaTrasplante;
+            textBoxOrdenTraspla.Text = _trasplante.codigoTrasplante;
+            textBoxZonaTraspla.Text = $"Módulo {_trasplante.idModulo}";
             CargarLista();
         }
 
@@ -45,9 +42,9 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
         {
             try
             {
-                comboBoxTipoInciden.DataSource = RegistIncidenciaLogica.Instancia.ListarTiposIncidencia();
-                comboBoxTipoInciden.DisplayMember = "Value";
-                comboBoxTipoInciden.ValueMember = "Key";
+                List<string> tipos = RegistIncidenciaLogica.Instancia.ListarTiposIncidencia();
+                comboBoxTipoInciden.DataSource = null;
+                comboBoxTipoInciden.DataSource = tipos;
                 comboBoxTipoInciden.SelectedIndex = -1;
             }
             catch (Exception ex)
@@ -80,16 +77,16 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             try
             {
                 foreach (RegistIncidencia i in RegistIncidenciaLogica.Instancia
-                    .ListarIncidenciasPorTrasplante(_trasplante.IdTrasplante))
+                    .ListarIncidenciasPorTrasplante(_trasplante.idTrasplante))
                 {
                     ListViewItem item = new ListViewItem(
-                        i.FechaRegistro.ToString("dd/MM/yyyy HH:mm"))
+                        i.fechaIncidencia.ToString("dd/MM/yyyy HH:mm"))
                     {
                         Tag = i
                     };
-                    item.SubItems.Add(i.NombreTipoIncidencia);
-                    item.SubItems.Add(i.ZonaTrasplante);
-                    item.SubItems.Add(i.EstadoIncidencia);
+                    item.SubItems.Add(i.tipoIncidencia);
+                    item.SubItems.Add(textBoxZonaTraspla.Text);
+                    item.SubItems.Add(i.estado);
                     RegistraIncidenc.Items.Add(item);
                 }
             }
@@ -99,8 +96,13 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             }
         }
 
-        // Botón "Registrar"
-        private void btnRegistrar_Click(object sender, EventArgs e)
+        private void IrA(Form destino)
+        {
+            destino.Show();
+            this.Hide();
+        }
+
+        private void btnRegistrar_Click_1(object sender, EventArgs e)
         {
             if (_trasplante == null)
             {
@@ -109,22 +111,25 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
                 return;
             }
 
-            if (comboBoxTipoInciden.SelectedItem == null)
+            string tipoIncidencia = comboBoxTipoInciden.SelectedItem?.ToString()
+                ?? comboBoxTipoInciden.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(tipoIncidencia))
             {
-                MessageBox.Show("Seleccione el tipo de incidencia.", "Validación");
+                MessageBox.Show("Seleccione o escriba el tipo de incidencia.", "Validación");
                 return;
             }
 
-            KeyValuePair<int, string> tipo =
-                (KeyValuePair<int, string>)comboBoxTipoInciden.SelectedItem;
-
             RegistIncidencia incidencia = new RegistIncidencia
             {
-                IdTrasplante = _trasplante.IdTrasplante,
-                IdOperadorMaquinaria = _trasplante.IdOperadorMaquinaria,
-                IdTipoIncidencia = tipo.Key,
-                ZonaTrasplante = textBoxZonaTraspla.Text.Trim(),
-                Descripcion = textBoxDescripcion.Text.Trim()
+                idTrasplante = _trasplante.idTrasplante,
+                idTrabajador = null,
+                fechaIncidencia = DateTime.Now,
+                tipoIncidencia = tipoIncidencia,
+                descripcion = textBoxDescripcion.Text.Trim(),
+                gravedad = "Media",
+                estado = "Abierta",
+                activo = "Activo"
             };
 
             try
@@ -147,30 +152,30 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             }
         }
 
-        // Botón "Enviar incidencia a Mantenimiento"
-        private void btnEnviarMantenimiento_Click(object sender, EventArgs e)
+        private void btnEnviarMantenimiento_Click_1(object sender, EventArgs e)
         {
             if (RegistraIncidenc.SelectedItems.Count == 0)
             {
-                MessageBox.Show("Seleccione una incidencia de la lista.", "Validación");
+                MessageBox.Show("Seleccione una incidencia de la lista para enviar a mantenimiento.",
+                    "Validación");
                 return;
             }
 
-            RegistIncidencia incidencia = (RegistIncidencia)RegistraIncidenc.SelectedItems[0].Tag;
+            if (!(RegistraIncidenc.SelectedItems[0].Tag is RegistIncidencia seleccionada))
+                return;
 
             try
             {
                 if (RegistIncidenciaLogica.Instancia.EnviarIncidenciaMantenimiento(
-                    incidencia.IdIncidencia))
+                    seleccionada.idIncidencia))
                 {
                     MessageBox.Show("Incidencia enviada a mantenimiento.");
+                    CargarLista();
                 }
                 else
                 {
-                    MessageBox.Show("La incidencia ya fue enviada a mantenimiento.");
+                    MessageBox.Show("No se pudo actualizar el estado de la incidencia.");
                 }
-
-                CargarLista();
             }
             catch (ArgumentException ex)
             {
@@ -182,33 +187,24 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             }
         }
 
-        // ===== Botones de la barra superior =====
-
-        private void btnOrden_Click(object sender, EventArgs e)
+        private void btnOrden4_Click(object sender, EventArgs e)
         {
             IrA(new Pantalla1());
         }
 
-        private void btnTrabajador_Click(object sender, EventArgs e)
+        private void btnTrabajador4_Click(object sender, EventArgs e)
         {
             IrA(new Pantalla2());
         }
 
-        // Al volver a Pantalla3 se le devuelve el trasplante para no perderlo
-        private void btnRegistrarTrasplante_Click(object sender, EventArgs e)
+        private void btnTrasplante4_Click(object sender, EventArgs e)
         {
             IrA(new Pantalla3(_trasplante));
         }
 
-        private void btnRegistrarIncidencias_Click(object sender, EventArgs e)
+        private void btnIncidencias4_Click(object sender, EventArgs e)
         {
             CargarLista();
-        }
-
-        private void IrA(Form destino)
-        {
-            destino.Show();
-            this.Hide();
         }
     }
 }

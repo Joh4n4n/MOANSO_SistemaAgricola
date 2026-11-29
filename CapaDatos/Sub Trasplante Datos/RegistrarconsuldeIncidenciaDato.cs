@@ -19,40 +19,49 @@ namespace CapaDatos.Sub_Trasplante_Datos
         }
 
         // INSERTAR CONSULTA DE INCIDENCIAS
-        public bool InsertarConsulta(
-            RegistrarconsuldeIncidencia consulta)
+        public bool InsertarConsulta(RegistrarconsuldeIncidencia consulta)
         {
+            if (consulta == null)
+                throw new ArgumentNullException(nameof(consulta));
+
             const string sql = @"
-                INSERT INTO historial_consulta_incidencias
+                INSERT INTO consultaincidenciatrasplante
                 (
-                    idresponsablecampo,
+                    idincidencia,
                     fechaconsulta,
-                    criterioconsulta,
-                    cantidadresultados
+                    resultado,
+                    detalle,
+                    estado,
+                    activo
                 )
                 VALUES
                 (
-                    @idresponsable,
-                    CURRENT_TIMESTAMP,
-                    @criterio,
-                    @cantidad
+                    @idincidencia,
+                    @fechaconsulta,
+                    @resultado,
+                    @detalle,
+                    @estado,
+                    @activo
                 )
-                RETURNING idconsultaincidencia, fechaconsulta;";
+                RETURNING idconsulta, fechaconsulta;";
+
+            DateTime fecha = consulta.fechaConsulta == default(DateTime)
+                ? DateTime.Now
+                : consulta.fechaConsulta;
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue(
-                    "@idresponsable",
-                    consulta.IdResponsableCampo);
-
-                cmd.Parameters.AddWithValue(
-                    "@criterio",
-                    consulta.CriterioConsulta);
-
-                cmd.Parameters.AddWithValue(
-                    "@cantidad",
-                    consulta.CantidadResultados);
+                cmd.Parameters.AddWithValue("@idincidencia", consulta.idIncidencia);
+                cmd.Parameters.AddWithValue("@fechaconsulta", fecha);
+                cmd.Parameters.AddWithValue("@resultado",
+                    (object)consulta.resultado ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@detalle",
+                    (object)consulta.detalle ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@estado",
+                    string.IsNullOrWhiteSpace(consulta.estado) ? "Consultada" : consulta.estado);
+                cmd.Parameters.AddWithValue("@activo",
+                    string.IsNullOrWhiteSpace(consulta.activo) ? "Activo" : consulta.activo);
 
                 cn.Open();
 
@@ -60,12 +69,8 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 {
                     if (dr.Read())
                     {
-                        consulta.IdConsultaIncidencia =
-                            Convert.ToInt32(dr["idconsultaincidencia"]);
-
-                        consulta.FechaConsulta =
-                            Convert.ToDateTime(dr["fechaconsulta"]);
-
+                        consulta.idConsulta = Convert.ToInt32(dr["idconsulta"]);
+                        consulta.fechaConsulta = Convert.ToDateTime(dr["fechaconsulta"]);
                         return true;
                     }
                 }
@@ -82,14 +87,16 @@ namespace CapaDatos.Sub_Trasplante_Datos
 
             const string sql = @"
                 SELECT
-                    idconsultaincidencia,
-                    idresponsablecampo,
+                    idconsulta,
+                    idincidencia,
                     fechaconsulta,
-                    criterioconsulta,
-                    cantidadresultados
-                FROM historial_consulta_incidencias
-                ORDER BY fechaconsulta DESC,
-                         idconsultaincidencia DESC;";
+                    resultado,
+                    detalle,
+                    estado,
+                    activo
+                FROM consultaincidenciatrasplante
+                WHERE activo = 'Activo'
+                ORDER BY fechaconsulta DESC, idconsulta DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -100,31 +107,22 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 {
                     while (dr.Read())
                     {
-                        RegistrarconsuldeIncidencia consulta =
-                            new RegistrarconsuldeIncidencia
-                            {
-                                IdConsultaIncidencia =
-                                    Convert.ToInt32(
-                                        dr["idconsultaincidencia"]),
-
-                                IdResponsableCampo =
-                                    Convert.ToInt32(
-                                        dr["idresponsablecampo"]),
-
-                                FechaConsulta =
-                                    Convert.ToDateTime(
-                                        dr["fechaconsulta"]),
-
-                                CriterioConsulta =
-                                    dr["criterioconsulta"]?.ToString()
-                                    ?? string.Empty,
-
-                                CantidadResultados =
-                                    Convert.ToInt32(
-                                        dr["cantidadresultados"])
-                            };
-
-                        lista.Add(consulta);
+                        lista.Add(new RegistrarconsuldeIncidencia
+                        {
+                            idConsulta = dr["idconsulta"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idconsulta"])
+                                : 0,
+                            idIncidencia = dr["idincidencia"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idincidencia"])
+                                : 0,
+                            fechaConsulta = dr["fechaconsulta"] != DBNull.Value
+                                ? Convert.ToDateTime(dr["fechaconsulta"])
+                                : DateTime.Now,
+                            resultado = dr["resultado"]?.ToString() ?? string.Empty,
+                            detalle = dr["detalle"]?.ToString() ?? string.Empty,
+                            estado = dr["estado"]?.ToString() ?? "Consultada",
+                            activo = dr["activo"]?.ToString() ?? "Activo"
+                        });
                     }
                 }
             }
@@ -132,29 +130,30 @@ namespace CapaDatos.Sub_Trasplante_Datos
             return lista;
         }
 
-        // LISTAR HISTORIAL POR RESPONSABLE DE CAMPO
-        public List<RegistrarconsuldeIncidencia>
-            ListarHistorialPorResponsable(int idResponsableCampo)
+        // LISTAR HISTORIAL POR INCIDENCIA
+        public List<RegistrarconsuldeIncidencia> ListarHistorialPorIncidencia(int idIncidencia)
         {
             List<RegistrarconsuldeIncidencia> lista =
                 new List<RegistrarconsuldeIncidencia>();
 
             const string sql = @"
                 SELECT
-                    idconsultaincidencia,
-                    idresponsablecampo,
+                    idconsulta,
+                    idincidencia,
                     fechaconsulta,
-                    criterioconsulta,
-                    cantidadresultados
-                FROM historial_consulta_incidencias
-                WHERE idresponsablecampo = @idresponsable
-                ORDER BY fechaconsulta DESC;";
+                    resultado,
+                    detalle,
+                    estado,
+                    activo
+                FROM consultaincidenciatrasplante
+                WHERE idincidencia = @idincidencia
+                  AND activo = 'Activo'
+                ORDER BY fechaconsulta DESC, idconsulta DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue(
-                    "@idresponsable", idResponsableCampo);
+                cmd.Parameters.AddWithValue("@idincidencia", idIncidencia);
 
                 cn.Open();
 
@@ -162,31 +161,22 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 {
                     while (dr.Read())
                     {
-                        RegistrarconsuldeIncidencia consulta =
-                            new RegistrarconsuldeIncidencia
-                            {
-                                IdConsultaIncidencia =
-                                    Convert.ToInt32(
-                                        dr["idconsultaincidencia"]),
-
-                                IdResponsableCampo =
-                                    Convert.ToInt32(
-                                        dr["idresponsablecampo"]),
-
-                                FechaConsulta =
-                                    Convert.ToDateTime(
-                                        dr["fechaconsulta"]),
-
-                                CriterioConsulta =
-                                    dr["criterioconsulta"]?.ToString()
-                                    ?? string.Empty,
-
-                                CantidadResultados =
-                                    Convert.ToInt32(
-                                        dr["cantidadresultados"])
-                            };
-
-                        lista.Add(consulta);
+                        lista.Add(new RegistrarconsuldeIncidencia
+                        {
+                            idConsulta = dr["idconsulta"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idconsulta"])
+                                : 0,
+                            idIncidencia = dr["idincidencia"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idincidencia"])
+                                : 0,
+                            fechaConsulta = dr["fechaconsulta"] != DBNull.Value
+                                ? Convert.ToDateTime(dr["fechaconsulta"])
+                                : DateTime.Now,
+                            resultado = dr["resultado"]?.ToString() ?? string.Empty,
+                            detalle = dr["detalle"]?.ToString() ?? string.Empty,
+                            estado = dr["estado"]?.ToString() ?? "Consultada",
+                            activo = dr["activo"]?.ToString() ?? "Activo"
+                        });
                     }
                 }
             }

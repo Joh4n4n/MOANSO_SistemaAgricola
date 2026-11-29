@@ -28,10 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.btnOrden = new System.Windows.Forms.Button();
-            this.btnTrabajador = new System.Windows.Forms.Button();
-            this.btnTrasplante = new System.Windows.Forms.Button();
-            this.btnIncidencias = new System.Windows.Forms.Button();
+            this.btnOrden3 = new System.Windows.Forms.Button();
+            this.btnTrabajador3 = new System.Windows.Forms.Button();
+            this.btnTrasplante3 = new System.Windows.Forms.Button();
+            this.btnIncidencias3 = new System.Windows.Forms.Button();
             this.panelAsignaCorrespon = new System.Windows.Forms.Panel();
             this.textBoxMaqui = new System.Windows.Forms.TextBox();
             this.textBoxOperad = new System.Windows.Forms.TextBox();
@@ -56,46 +56,50 @@
             this.panelEjeciTrasnp.SuspendLayout();
             this.SuspendLayout();
             // 
-            // btnOrden
+            // btnOrden3
             // 
-            this.btnOrden.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOrden.Location = new System.Drawing.Point(48, 66);
-            this.btnOrden.Margin = new System.Windows.Forms.Padding(4);
-            this.btnOrden.Name = "btnOrden";
-            this.btnOrden.Size = new System.Drawing.Size(179, 38);
-            this.btnOrden.TabIndex = 1;
-            this.btnOrden.Text = "Orden De Trasplante";
-            this.btnOrden.UseVisualStyleBackColor = true;
+            this.btnOrden3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOrden3.Location = new System.Drawing.Point(48, 66);
+            this.btnOrden3.Margin = new System.Windows.Forms.Padding(4);
+            this.btnOrden3.Name = "btnOrden3";
+            this.btnOrden3.Size = new System.Drawing.Size(179, 38);
+            this.btnOrden3.TabIndex = 1;
+            this.btnOrden3.Text = "Orden De Trasplante";
+            this.btnOrden3.UseVisualStyleBackColor = true;
+            this.btnOrden3.Click += new System.EventHandler(this.btnOrden3_Click);
             // 
-            // btnTrabajador
+            // btnTrabajador3
             // 
-            this.btnTrabajador.Location = new System.Drawing.Point(272, 66);
-            this.btnTrabajador.Margin = new System.Windows.Forms.Padding(4);
-            this.btnTrabajador.Name = "btnTrabajador";
-            this.btnTrabajador.Size = new System.Drawing.Size(143, 38);
-            this.btnTrabajador.TabIndex = 2;
-            this.btnTrabajador.Text = "Trabajador";
-            this.btnTrabajador.UseVisualStyleBackColor = true;
+            this.btnTrabajador3.Location = new System.Drawing.Point(272, 66);
+            this.btnTrabajador3.Margin = new System.Windows.Forms.Padding(4);
+            this.btnTrabajador3.Name = "btnTrabajador3";
+            this.btnTrabajador3.Size = new System.Drawing.Size(143, 38);
+            this.btnTrabajador3.TabIndex = 2;
+            this.btnTrabajador3.Text = "Trabajador";
+            this.btnTrabajador3.UseVisualStyleBackColor = true;
+            this.btnTrabajador3.Click += new System.EventHandler(this.btnTrabajador3_Click);
             // 
-            // btnTrasplante
+            // btnTrasplante3
             // 
-            this.btnTrasplante.Location = new System.Drawing.Point(479, 66);
-            this.btnTrasplante.Margin = new System.Windows.Forms.Padding(4);
-            this.btnTrasplante.Name = "btnTrasplante";
-            this.btnTrasplante.Size = new System.Drawing.Size(155, 38);
-            this.btnTrasplante.TabIndex = 3;
-            this.btnTrasplante.Text = "Registrar Trasplante";
-            this.btnTrasplante.UseVisualStyleBackColor = true;
+            this.btnTrasplante3.Location = new System.Drawing.Point(479, 66);
+            this.btnTrasplante3.Margin = new System.Windows.Forms.Padding(4);
+            this.btnTrasplante3.Name = "btnTrasplante3";
+            this.btnTrasplante3.Size = new System.Drawing.Size(155, 38);
+            this.btnTrasplante3.TabIndex = 3;
+            this.btnTrasplante3.Text = "Registrar Trasplante";
+            this.btnTrasplante3.UseVisualStyleBackColor = true;
+            this.btnTrasplante3.Click += new System.EventHandler(this.btnTrasplante3_Click);
             // 
-            // btnIncidencias
+            // btnIncidencias3
             // 
-            this.btnIncidencias.Location = new System.Drawing.Point(697, 66);
-            this.btnIncidencias.Margin = new System.Windows.Forms.Padding(4);
-            this.btnIncidencias.Name = "btnIncidencias";
-            this.btnIncidencias.Size = new System.Drawing.Size(152, 38);
-            this.btnIncidencias.TabIndex = 4;
-            this.btnIncidencias.Text = "Registar Incidencias";
-            this.btnIncidencias.UseVisualStyleBackColor = true;
+            this.btnIncidencias3.Location = new System.Drawing.Point(697, 66);
+            this.btnIncidencias3.Margin = new System.Windows.Forms.Padding(4);
+            this.btnIncidencias3.Name = "btnIncidencias3";
+            this.btnIncidencias3.Size = new System.Drawing.Size(152, 38);
+            this.btnIncidencias3.TabIndex = 4;
+            this.btnIncidencias3.Text = "Registar Incidencias";
+            this.btnIncidencias3.UseVisualStyleBackColor = true;
+            this.btnIncidencias3.Click += new System.EventHandler(this.btnIncidencias3_Click);
             // 
             // panelAsignaCorrespon
             // 
@@ -287,6 +291,7 @@
             this.btnAvance.TabIndex = 11;
             this.btnAvance.Text = "Guardar Avance";
             this.btnAvance.UseVisualStyleBackColor = true;
+            this.btnAvance.Click += new System.EventHandler(this.btnAvance_Click);
             // 
             // btnFinalizar
             // 
@@ -296,6 +301,7 @@
             this.btnFinalizar.TabIndex = 12;
             this.btnFinalizar.Text = "Confirmar Finalizacion ";
             this.btnFinalizar.UseVisualStyleBackColor = true;
+            this.btnFinalizar.Click += new System.EventHandler(this.btnFinalizar_Click_1);
             // 
             // Pantalla3
             // 
@@ -306,10 +312,10 @@
             this.Controls.Add(this.btnAvance);
             this.Controls.Add(this.panelEjeciTrasnp);
             this.Controls.Add(this.panelAsignaCorrespon);
-            this.Controls.Add(this.btnIncidencias);
-            this.Controls.Add(this.btnTrasplante);
-            this.Controls.Add(this.btnTrabajador);
-            this.Controls.Add(this.btnOrden);
+            this.Controls.Add(this.btnIncidencias3);
+            this.Controls.Add(this.btnTrasplante3);
+            this.Controls.Add(this.btnTrabajador3);
+            this.Controls.Add(this.btnOrden3);
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Pantalla3";
             this.Text = "Form1";
@@ -324,10 +330,10 @@
 
         #endregion
 
-        private System.Windows.Forms.Button btnOrden;
-        private System.Windows.Forms.Button btnTrabajador;
-        private System.Windows.Forms.Button btnTrasplante;
-        private System.Windows.Forms.Button btnIncidencias;
+        private System.Windows.Forms.Button btnOrden3;
+        private System.Windows.Forms.Button btnTrabajador3;
+        private System.Windows.Forms.Button btnTrasplante3;
+        private System.Windows.Forms.Button btnIncidencias3;
         private System.Windows.Forms.Panel panelAsignaCorrespon;
         private System.Windows.Forms.Panel panelEjeciTrasnp;
         private System.Windows.Forms.Label labelAsignaCorrespo;

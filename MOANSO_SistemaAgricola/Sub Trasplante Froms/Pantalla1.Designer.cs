@@ -28,10 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.btnOrden = new System.Windows.Forms.Button();
-            this.btnTrabajador = new System.Windows.Forms.Button();
-            this.btnTrasplante = new System.Windows.Forms.Button();
-            this.btnIncidencias = new System.Windows.Forms.Button();
+            this.btnOrden1 = new System.Windows.Forms.Button();
+            this.btnTrabajador1 = new System.Windows.Forms.Button();
+            this.btnTrasplante1 = new System.Windows.Forms.Button();
+            this.btnIncidencias1 = new System.Windows.Forms.Button();
             this.OrdenTrasplante = new System.Windows.Forms.Label();
             this.PanelOrTrasplante = new System.Windows.Forms.Panel();
             this.BoxZona1 = new System.Windows.Forms.TextBox();
@@ -39,58 +39,61 @@
             this.txtOrden = new System.Windows.Forms.Label();
             this.cboOrden = new System.Windows.Forms.ComboBox();
             this.PanelTrabaDisponi = new System.Windows.Forms.Panel();
+            this.clbTrabajadores = new System.Windows.Forms.CheckedListBox();
             this.TrabajaDisponible = new System.Windows.Forms.Label();
             this.PanelMaquiDispon = new System.Windows.Forms.Panel();
-            this.MaquinaDisponible = new System.Windows.Forms.Label();
-            this.clbTrabajadores = new System.Windows.Forms.CheckedListBox();
             this.clbMaquinas = new System.Windows.Forms.CheckedListBox();
+            this.MaquinaDisponible = new System.Windows.Forms.Label();
             this.btnRegistrar = new System.Windows.Forms.Button();
             this.PanelOrTrasplante.SuspendLayout();
             this.PanelTrabaDisponi.SuspendLayout();
             this.PanelMaquiDispon.SuspendLayout();
             this.SuspendLayout();
             // 
-            // btnOrden
+            // btnOrden1
             // 
-            this.btnOrden.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOrden.Location = new System.Drawing.Point(40, 49);
-            this.btnOrden.Margin = new System.Windows.Forms.Padding(4);
-            this.btnOrden.Name = "btnOrden";
-            this.btnOrden.Size = new System.Drawing.Size(179, 38);
-            this.btnOrden.TabIndex = 0;
-            this.btnOrden.Text = "Orden De Trasplante";
-            this.btnOrden.UseVisualStyleBackColor = true;
-            this.btnOrden.Click += new System.EventHandler(this.buttonOrdeTras_Click);
+            this.btnOrden1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOrden1.Location = new System.Drawing.Point(40, 49);
+            this.btnOrden1.Margin = new System.Windows.Forms.Padding(4);
+            this.btnOrden1.Name = "btnOrden1";
+            this.btnOrden1.Size = new System.Drawing.Size(179, 38);
+            this.btnOrden1.TabIndex = 0;
+            this.btnOrden1.Text = "Orden De Trasplante";
+            this.btnOrden1.UseVisualStyleBackColor = true;
+            this.btnOrden1.Click += new System.EventHandler(this.buttonOrdeTras1_Click);
             // 
-            // btnTrabajador
+            // btnTrabajador1
             // 
-            this.btnTrabajador.Location = new System.Drawing.Point(270, 49);
-            this.btnTrabajador.Margin = new System.Windows.Forms.Padding(4);
-            this.btnTrabajador.Name = "btnTrabajador";
-            this.btnTrabajador.Size = new System.Drawing.Size(143, 38);
-            this.btnTrabajador.TabIndex = 1;
-            this.btnTrabajador.Text = "Trabajador";
-            this.btnTrabajador.UseVisualStyleBackColor = true;
+            this.btnTrabajador1.Location = new System.Drawing.Point(270, 49);
+            this.btnTrabajador1.Margin = new System.Windows.Forms.Padding(4);
+            this.btnTrabajador1.Name = "btnTrabajador1";
+            this.btnTrabajador1.Size = new System.Drawing.Size(143, 38);
+            this.btnTrabajador1.TabIndex = 1;
+            this.btnTrabajador1.Text = "Trabajador";
+            this.btnTrabajador1.UseVisualStyleBackColor = true;
+            this.btnTrabajador1.Click += new System.EventHandler(this.btnTrabajador1_Click);
             // 
-            // btnTrasplante
+            // btnTrasplante1
             // 
-            this.btnTrasplante.Location = new System.Drawing.Point(458, 49);
-            this.btnTrasplante.Margin = new System.Windows.Forms.Padding(4);
-            this.btnTrasplante.Name = "btnTrasplante";
-            this.btnTrasplante.Size = new System.Drawing.Size(155, 38);
-            this.btnTrasplante.TabIndex = 2;
-            this.btnTrasplante.Text = "Registrar Trasplante";
-            this.btnTrasplante.UseVisualStyleBackColor = true;
+            this.btnTrasplante1.Location = new System.Drawing.Point(458, 49);
+            this.btnTrasplante1.Margin = new System.Windows.Forms.Padding(4);
+            this.btnTrasplante1.Name = "btnTrasplante1";
+            this.btnTrasplante1.Size = new System.Drawing.Size(155, 38);
+            this.btnTrasplante1.TabIndex = 2;
+            this.btnTrasplante1.Text = "Registrar Trasplante";
+            this.btnTrasplante1.UseVisualStyleBackColor = true;
+            this.btnTrasplante1.Click += new System.EventHandler(this.btnTrasplante1_Click);
             // 
-            // btnIncidencias
+            // btnIncidencias1
             // 
-            this.btnIncidencias.Location = new System.Drawing.Point(670, 49);
-            this.btnIncidencias.Margin = new System.Windows.Forms.Padding(4);
-            this.btnIncidencias.Name = "btnIncidencias";
-            this.btnIncidencias.Size = new System.Drawing.Size(152, 38);
-            this.btnIncidencias.TabIndex = 3;
-            this.btnIncidencias.Text = "Registar Incidencias";
-            this.btnIncidencias.UseVisualStyleBackColor = true;
+            this.btnIncidencias1.Location = new System.Drawing.Point(670, 49);
+            this.btnIncidencias1.Margin = new System.Windows.Forms.Padding(4);
+            this.btnIncidencias1.Name = "btnIncidencias1";
+            this.btnIncidencias1.Size = new System.Drawing.Size(152, 38);
+            this.btnIncidencias1.TabIndex = 3;
+            this.btnIncidencias1.Text = "Registar Incidencias";
+            this.btnIncidencias1.UseVisualStyleBackColor = true;
+            this.btnIncidencias1.Click += new System.EventHandler(this.btnIncidencias1_Click);
             // 
             // OrdenTrasplante
             // 
@@ -152,6 +155,7 @@
             this.cboOrden.Name = "cboOrden";
             this.cboOrden.Size = new System.Drawing.Size(269, 24);
             this.cboOrden.TabIndex = 6;
+            this.cboOrden.SelectedIndexChanged += new System.EventHandler(this.cboOrden_SelectedIndexChanged);
             // 
             // PanelTrabaDisponi
             // 
@@ -162,6 +166,17 @@
             this.PanelTrabaDisponi.Name = "PanelTrabaDisponi";
             this.PanelTrabaDisponi.Size = new System.Drawing.Size(346, 519);
             this.PanelTrabaDisponi.TabIndex = 7;
+            // 
+            // clbTrabajadores
+            // 
+            this.clbTrabajadores.CheckOnClick = true;
+            this.clbTrabajadores.FormattingEnabled = true;
+            this.clbTrabajadores.Location = new System.Drawing.Point(45, 83);
+            this.clbTrabajadores.Name = "clbTrabajadores";
+            this.clbTrabajadores.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.clbTrabajadores.Size = new System.Drawing.Size(250, 378);
+            this.clbTrabajadores.TabIndex = 8;
+            this.clbTrabajadores.SelectedIndexChanged += new System.EventHandler(this.checkedListBox1_SelectedIndexChanged);
             // 
             // TrabajaDisponible
             // 
@@ -184,6 +199,15 @@
             this.PanelMaquiDispon.Size = new System.Drawing.Size(379, 518);
             this.PanelMaquiDispon.TabIndex = 8;
             // 
+            // clbMaquinas
+            // 
+            this.clbMaquinas.CheckOnClick = true;
+            this.clbMaquinas.FormattingEnabled = true;
+            this.clbMaquinas.Location = new System.Drawing.Point(75, 83);
+            this.clbMaquinas.Name = "clbMaquinas";
+            this.clbMaquinas.Size = new System.Drawing.Size(232, 378);
+            this.clbMaquinas.TabIndex = 1;
+            // 
             // MaquinaDisponible
             // 
             this.MaquinaDisponible.AutoSize = true;
@@ -195,26 +219,6 @@
             this.MaquinaDisponible.TabIndex = 0;
             this.MaquinaDisponible.Text = "Maquinas Disponibles";
             // 
-            // clbTrabajadores
-            // 
-            this.clbTrabajadores.CheckOnClick = true;
-            this.clbTrabajadores.FormattingEnabled = true;
-            this.clbTrabajadores.Location = new System.Drawing.Point(45, 83);
-            this.clbTrabajadores.Name = "clbTrabajadores";
-            this.clbTrabajadores.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.clbTrabajadores.Size = new System.Drawing.Size(250, 378);
-            this.clbTrabajadores.TabIndex = 8;
-            this.clbTrabajadores.SelectedIndexChanged += new System.EventHandler(this.checkedListBox1_SelectedIndexChanged);
-            // 
-            // clbMaquinas
-            // 
-            this.clbMaquinas.CheckOnClick = true;
-            this.clbMaquinas.FormattingEnabled = true;
-            this.clbMaquinas.Location = new System.Drawing.Point(75, 83);
-            this.clbMaquinas.Name = "clbMaquinas";
-            this.clbMaquinas.Size = new System.Drawing.Size(232, 378);
-            this.clbMaquinas.TabIndex = 1;
-            // 
             // btnRegistrar
             // 
             this.btnRegistrar.Location = new System.Drawing.Point(994, 734);
@@ -223,6 +227,7 @@
             this.btnRegistrar.TabIndex = 9;
             this.btnRegistrar.Text = "Registrar Incidencia ";
             this.btnRegistrar.UseVisualStyleBackColor = true;
+            this.btnRegistrar.Click += new System.EventHandler(this.btnRegistrar_Click);
             // 
             // Pantalla1
             // 
@@ -233,10 +238,10 @@
             this.Controls.Add(this.PanelMaquiDispon);
             this.Controls.Add(this.PanelTrabaDisponi);
             this.Controls.Add(this.PanelOrTrasplante);
-            this.Controls.Add(this.btnIncidencias);
-            this.Controls.Add(this.btnTrasplante);
-            this.Controls.Add(this.btnTrabajador);
-            this.Controls.Add(this.btnOrden);
+            this.Controls.Add(this.btnIncidencias1);
+            this.Controls.Add(this.btnTrasplante1);
+            this.Controls.Add(this.btnTrabajador1);
+            this.Controls.Add(this.btnOrden1);
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Pantalla1";
             this.Text = "+}";
@@ -253,10 +258,10 @@
 
         #endregion
 
-        private System.Windows.Forms.Button btnOrden;
-        private System.Windows.Forms.Button btnTrabajador;
-        private System.Windows.Forms.Button btnTrasplante;
-        private System.Windows.Forms.Button btnIncidencias;
+        private System.Windows.Forms.Button btnOrden1;
+        private System.Windows.Forms.Button btnTrabajador1;
+        private System.Windows.Forms.Button btnTrasplante1;
+        private System.Windows.Forms.Button btnIncidencias1;
         private System.Windows.Forms.Label OrdenTrasplante;
         private System.Windows.Forms.Panel PanelOrTrasplante;
         private System.Windows.Forms.Panel PanelTrabaDisponi;

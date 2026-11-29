@@ -10,7 +10,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
 {
     public class RegistIncidenciaDato
     {
-        
+
         private static readonly RegistIncidenciaDato _instancia =
             new RegistIncidenciaDato();
 
@@ -20,16 +20,17 @@ namespace CapaDatos.Sub_Trasplante_Datos
         }
 
         // LISTAR TIPOS DE INCIDENCIA
-        public List<KeyValuePair<int, string>> ListarTiposIncidencia()
+        public List<string> ListarTiposIncidencia()
         {
-            List<KeyValuePair<int, string>> lista =
-                new List<KeyValuePair<int, string>>();
+            List<string> lista = new List<string>();
 
             const string sql = @"
-                SELECT idtipoincidencia, nombre
-                FROM tipo_incidencia
-                WHERE estado = TRUE
-                ORDER BY nombre ASC;";
+                SELECT DISTINCT tipoincidencia
+                FROM incidenciatrasplante
+                WHERE activo = 'Activo'
+                  AND tipoincidencia IS NOT NULL
+                  AND TRIM(tipoincidencia) <> ''
+                ORDER BY tipoincidencia ASC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -40,10 +41,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 {
                     while (dr.Read())
                     {
-                        lista.Add(new KeyValuePair<int, string>(
-                            Convert.ToInt32(dr["idtipoincidencia"]),
-                            dr["nombre"].ToString()
-                        ));
+                        lista.Add(dr["tipoincidencia"].ToString());
                     }
                 }
             }
@@ -65,44 +63,39 @@ namespace CapaDatos.Sub_Trasplante_Datos
         }
 
         // CONSULTA INTERNA DE INCIDENCIAS
-        private List<RegistIncidencia> ObtenerIncidencias(
-            int? idTrasplante)
+        private List<RegistIncidencia> ObtenerIncidencias(int? idTrasplante)
         {
-            List<RegistIncidencia> lista =
-                new List<RegistIncidencia>();
+            List<RegistIncidencia> lista = new List<RegistIncidencia>();
 
             string sql = @"
                 SELECT
-                    i.idincidencia,
-                    i.idtrasplante,
-                    i.idoperadormaquinaria,
-                    i.idtipoincidencia,
-                    ti.nombre AS nombretipoincidencia,
-                    i.zonatrasplante,
-                    i.descripcion,
-                    i.fecharegistro,
-                    i.estadoincidencia,
-                    i.fechaenviomantenimiento
-                FROM incidencia i
-                INNER JOIN tipo_incidencia ti
-                    ON i.idtipoincidencia = ti.idtipoincidencia";
+                    idincidencia,
+                    idtrasplante,
+                    idtrabajador,
+                    fechaincidencia,
+                    tipoincidencia,
+                    descripcion,
+                    gravedad,
+                    estado,
+                    activo
+                FROM incidenciatrasplante
+                WHERE activo = 'Activo'";
 
             if (idTrasplante.HasValue)
             {
-                sql += " WHERE i.idtrasplante = @idTrasplante";
+                sql += " AND idtrasplante = @idtrasplante";
             }
 
             sql += @"
-                ORDER BY i.fecharegistro DESC,
-                         i.idincidencia DESC;";
+                ORDER BY fechaincidencia DESC,
+                         idincidencia DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
                 if (idTrasplante.HasValue)
                 {
-                    cmd.Parameters.AddWithValue(
-                        "@idTrasplante", idTrasplante.Value);
+                    cmd.Parameters.AddWithValue("@idtrasplante", idTrasplante.Value);
                 }
 
                 cn.Open();
@@ -111,44 +104,26 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 {
                     while (dr.Read())
                     {
-                        RegistIncidencia incidencia =
-                            new RegistIncidencia
-                            {
-                                IdIncidencia = Convert.ToInt32(
-                                    dr["idincidencia"]),
-
-                                IdTrasplante = Convert.ToInt32(
-                                    dr["idtrasplante"]),
-
-                                IdOperadorMaquinaria = Convert.ToInt32(
-                                    dr["idoperadormaquinaria"]),
-
-                                IdTipoIncidencia = Convert.ToInt32(
-                                    dr["idtipoincidencia"]),
-
-                                NombreTipoIncidencia =
-                                    dr["nombretipoincidencia"].ToString(),
-
-                                ZonaTrasplante =
-                                    dr["zonatrasplante"].ToString(),
-
-                                Descripcion =
-                                    dr["descripcion"].ToString(),
-
-                                FechaRegistro = Convert.ToDateTime(
-                                    dr["fecharegistro"]),
-
-                                EstadoIncidencia =
-                                    dr["estadoincidencia"].ToString(),
-
-                                FechaEnvioMantenimiento =
-                                    dr["fechaenviomantenimiento"] == DBNull.Value
-                                    ? (DateTime?)null
-                                    : Convert.ToDateTime(
-                                        dr["fechaenviomantenimiento"])
-                            };
-
-                        lista.Add(incidencia);
+                        lista.Add(new RegistIncidencia
+                        {
+                            idIncidencia = dr["idincidencia"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idincidencia"])
+                                : 0,
+                            idTrasplante = dr["idtrasplante"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idtrasplante"])
+                                : 0,
+                            idTrabajador = dr["idtrabajador"] == DBNull.Value
+                                ? (int?)null
+                                : Convert.ToInt32(dr["idtrabajador"]),
+                            fechaIncidencia = dr["fechaincidencia"] != DBNull.Value
+                                ? Convert.ToDateTime(dr["fechaincidencia"])
+                                : DateTime.Now,
+                            tipoIncidencia = dr["tipoincidencia"]?.ToString() ?? string.Empty,
+                            descripcion = dr["descripcion"]?.ToString() ?? string.Empty,
+                            gravedad = dr["gravedad"]?.ToString() ?? "Media",
+                            estado = dr["estado"]?.ToString() ?? "Abierta",
+                            activo = dr["activo"]?.ToString() ?? "Activo"
+                        });
                     }
                 }
             }
@@ -159,47 +134,60 @@ namespace CapaDatos.Sub_Trasplante_Datos
         // INSERTAR INCIDENCIA
         public bool InsertarIncidencia(RegistIncidencia incidencia)
         {
+            if (incidencia == null)
+                throw new ArgumentNullException(nameof(incidencia));
+
+            if (incidencia.idTrasplante <= 0)
+                throw new ArgumentException("Debe seleccionar un trasplante válido.");
+
             const string sql = @"
-                INSERT INTO incidencia
+                INSERT INTO incidenciatrasplante
                 (
                     idtrasplante,
-                    idoperadormaquinaria,
-                    idtipoincidencia,
-                    zonatrasplante,
+                    idtrabajador,
+                    fechaincidencia,
+                    tipoincidencia,
                     descripcion,
-                    fecharegistro,
-                    estadoincidencia
+                    gravedad,
+                    estado,
+                    activo
                 )
                 VALUES
                 (
                     @idtrasplante,
-                    @idoperador,
-                    @idtipo,
-                    @zona,
+                    @idtrabajador,
+                    @fechaincidencia,
+                    @tipoincidencia,
                     @descripcion,
-                    CURRENT_TIMESTAMP,
-                    'Registrada'
+                    @gravedad,
+                    @estado,
+                    @activo
                 )
-                RETURNING idincidencia, fecharegistro,
-                          estadoincidencia;";
+                RETURNING idincidencia, fechaincidencia, estado;";
+
+            DateTime fecha = incidencia.fechaIncidencia == default(DateTime)
+                ? DateTime.Now
+                : incidencia.fechaIncidencia;
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue(
-                    "@idtrasplante", incidencia.IdTrasplante);
-
-                cmd.Parameters.AddWithValue(
-                    "@idoperador", incidencia.IdOperadorMaquinaria);
-
-                cmd.Parameters.AddWithValue(
-                    "@idtipo", incidencia.IdTipoIncidencia);
-
-                cmd.Parameters.AddWithValue(
-                    "@zona", incidencia.ZonaTrasplante);
-
-                cmd.Parameters.AddWithValue(
-                    "@descripcion", incidencia.Descripcion);
+                cmd.Parameters.AddWithValue("@idtrasplante", incidencia.idTrasplante);
+                cmd.Parameters.AddWithValue("@idtrabajador",
+                    incidencia.idTrabajador.HasValue
+                        ? (object)incidencia.idTrabajador.Value
+                        : DBNull.Value);
+                cmd.Parameters.AddWithValue("@fechaincidencia", fecha);
+                cmd.Parameters.AddWithValue("@tipoincidencia",
+                    (object)incidencia.tipoIncidencia ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@descripcion",
+                    (object)incidencia.descripcion ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@gravedad",
+                    string.IsNullOrWhiteSpace(incidencia.gravedad) ? "Media" : incidencia.gravedad);
+                cmd.Parameters.AddWithValue("@estado",
+                    string.IsNullOrWhiteSpace(incidencia.estado) ? "Abierta" : incidencia.estado);
+                cmd.Parameters.AddWithValue("@activo",
+                    string.IsNullOrWhiteSpace(incidencia.activo) ? "Activo" : incidencia.activo);
 
                 cn.Open();
 
@@ -207,15 +195,9 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 {
                     if (dr.Read())
                     {
-                        incidencia.IdIncidencia = Convert.ToInt32(
-                            dr["idincidencia"]);
-
-                        incidencia.FechaRegistro = Convert.ToDateTime(
-                            dr["fecharegistro"]);
-
-                        incidencia.EstadoIncidencia =
-                            dr["estadoincidencia"].ToString();
-
+                        incidencia.idIncidencia = Convert.ToInt32(dr["idincidencia"]);
+                        incidencia.fechaIncidencia = Convert.ToDateTime(dr["fechaincidencia"]);
+                        incidencia.estado = dr["estado"].ToString();
                         return true;
                     }
                 }
@@ -228,20 +210,16 @@ namespace CapaDatos.Sub_Trasplante_Datos
         public bool EnviarIncidenciaMantenimiento(int idIncidencia)
         {
             const string sql = @"
-                UPDATE incidencia
-                SET
-                    estadoincidencia = 'Enviada a mantenimiento',
-                    fechaenviomantenimiento = CURRENT_TIMESTAMP
-                WHERE idincidencia = @id
-                  AND estadoincidencia = 'Registrada';";
+                UPDATE incidenciatrasplante
+                SET estado = 'Enviada a mantenimiento'
+                WHERE idincidencia = @idincidencia
+                  AND activo = 'Activo';";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@id", idIncidencia);
-
+                cmd.Parameters.AddWithValue("@idincidencia", idIncidencia);
                 cn.Open();
-
                 return cmd.ExecuteNonQuery() > 0;
             }
         }

@@ -8,14 +8,12 @@ namespace CapaEntidad.Sub_Trasplante_Entidad
 {
     public class RegistrarconsuldeIncidencia
     {
-        public int IdConsultaIncidencia { get; set; }
-
-        public int IdResponsableCampo { get; set; }
-
-        public DateTime FechaConsulta { get; set; }
-
-        public string CriterioConsulta { get; set; } = string.Empty;
-
-        public int CantidadResultados { get; set; }
+        public int idConsulta { get; set; }
+        public int idIncidencia { get; set; }   // FK -> incidenciatrasplante.idincidencia
+        public DateTime fechaConsulta { get; set; }
+        public string resultado { get; set; }
+        public string detalle { get; set; }
+        public string estado { get; set; }
+        public string activo { get; set; }
     }
 }

@@ -13,10 +13,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
         private static readonly RegistrodeAsignacionDato _instancia =
             new RegistrodeAsignacionDato();
 
-        public static RegistrodeAsignacionDato Instancia
-        {
-            get { return _instancia; }
-        }
+        public static RegistrodeAsignacionDato Instancia => _instancia;
 
         // LISTAR ORDENES DE TRASPLANTE
         public List<KeyValuePair<int, string>> ListarOrdenesTrasplante()
@@ -25,9 +22,10 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 new List<KeyValuePair<int, string>>();
 
             const string sql = @"
-                SELECT idorden_trasplante, codigo_orden
-                FROM orden_trasplante
-                ORDER BY idorden_trasplante DESC;";
+                SELECT idtrasplante, codigotrasplante
+                FROM trasplante
+                WHERE activo = 'Activo'
+                ORDER BY idtrasplante DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -39,8 +37,8 @@ namespace CapaDatos.Sub_Trasplante_Datos
                     while (dr.Read())
                     {
                         lista.Add(new KeyValuePair<int, string>(
-                            Convert.ToInt32(dr["idorden_trasplante"]),
-                            dr["codigo_orden"].ToString()
+                            Convert.ToInt32(dr["idtrasplante"]),
+                            dr["codigotrasplante"]?.ToString() ?? string.Empty
                         ));
                     }
                 }
@@ -49,26 +47,24 @@ namespace CapaDatos.Sub_Trasplante_Datos
             return lista;
         }
 
-        // OBTENER ZONA DE LA ORDEN SELECCIONADA
-        public string ObtenerZonaOrden(int idOrdenTrasplante)
+        // OBTENER ZONA / MODULO DE LA ORDEN SELECCIONADA
+        public string ObtenerZonaOrden(int idTrasplante)
         {
             const string sql = @"
-                SELECT zona_trasplante
-                FROM orden_trasplante
-                WHERE idorden_trasplante = @idOrden;";
+                SELECT idmodulo
+                FROM trasplante
+                WHERE idtrasplante = @idtrasplante;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idOrden", idOrdenTrasplante);
-
+                cmd.Parameters.AddWithValue("@idtrasplante", idTrasplante);
                 cn.Open();
 
                 object resultado = cmd.ExecuteScalar();
-
                 return resultado == null || resultado == DBNull.Value
                     ? string.Empty
-                    : resultado.ToString();
+                    : $"Módulo {resultado}";
             }
         }
 
@@ -82,20 +78,12 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 SELECT
                     idtrabajador,
                     codigotrabajador,
-                    nombres,
-                    apellidos,
-                    documentoidentidad,
-                    rol,
-                    estado,
-                    fecharegistro,
-                    fechainhabilitacion
+                    nombrecompleto,
+                    cargo,
+                    estado
                 FROM trabajador
-                WHERE estado = TRUE
-                  AND LOWER(rol) IN (
-                      'operador de campo',
-                      'operador de maquinaria'
-                  )
-                ORDER BY nombres ASC;";
+                WHERE estado = 'Activo'
+                ORDER BY nombrecompleto ASC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -106,41 +94,16 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 {
                     while (dr.Read())
                     {
-                        MantenerTrabajadores trabajador =
-                            new MantenerTrabajadores
-                            {
-                                IdTrabajador = Convert.ToInt32(
-                                    dr["idtrabajador"]),
-
-                                CodigoTrabajador =
-                                    dr["codigotrabajador"].ToString(),
-
-                                Nombres =
-                                    dr["nombres"].ToString(),
-
-                                Apellidos =
-                                    dr["apellidos"].ToString(),
-
-                                DocumentoIdentidad =
-                                    dr["documentoidentidad"].ToString(),
-
-                                Rol =
-                                    dr["rol"].ToString(),
-
-                                Estado =
-                                    Convert.ToBoolean(dr["estado"]),
-
-                                FechaRegistro =
-                                    Convert.ToDateTime(dr["fecharegistro"]),
-
-                                FechaInhabilitacion =
-                                    dr["fechainhabilitacion"] == DBNull.Value
-                                    ? (DateTime?)null
-                                    : Convert.ToDateTime(
-                                        dr["fechainhabilitacion"])
-                            };
-
-                        lista.Add(trabajador);
+                        lista.Add(new MantenerTrabajadores
+                        {
+                            idTrabajador = dr["idtrabajador"] != DBNull.Value
+                                ? Convert.ToInt32(dr["idtrabajador"])
+                                : 0,
+                            codigoTrabajador = dr["codigotrabajador"]?.ToString() ?? string.Empty,
+                            nombreCompleto = dr["nombrecompleto"]?.ToString() ?? string.Empty,
+                            cargo = dr["cargo"]?.ToString() ?? string.Empty,
+                            estado = dr["estado"]?.ToString() ?? "Activo"
+                        });
                     }
                 }
             }
@@ -155,10 +118,11 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 new List<KeyValuePair<int, string>>();
 
             const string sql = @"
-                SELECT idmaquina, nombre_maquina
-                FROM maquina
-                WHERE estado = TRUE
-                ORDER BY nombre_maquina ASC;";
+                SELECT idmaquinaria, nombremaquinaria
+                FROM maquinaria
+                WHERE activo = 'Activo'
+                  AND disponibilidad = 'Disponible'
+                ORDER BY nombremaquinaria ASC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -170,8 +134,8 @@ namespace CapaDatos.Sub_Trasplante_Datos
                     while (dr.Read())
                     {
                         lista.Add(new KeyValuePair<int, string>(
-                            Convert.ToInt32(dr["idmaquina"]),
-                            dr["nombre_maquina"].ToString()
+                            Convert.ToInt32(dr["idmaquinaria"]),
+                            dr["nombremaquinaria"]?.ToString() ?? string.Empty
                         ));
                     }
                 }
@@ -181,71 +145,77 @@ namespace CapaDatos.Sub_Trasplante_Datos
         }
 
         // REGISTRAR ASIGNACION DE RECURSOS
-        public bool RegistrarAsignacion(RegistrodeAsignacion asignacion)
+        public bool RegistrarAsignacion(
+            RegistrodeAsignacion asignacion,
+            IEnumerable<int> idsTrabajadores,
+            IEnumerable<int> idsMaquinas)
         {
             if (asignacion == null)
                 throw new ArgumentNullException(nameof(asignacion));
 
-            if (asignacion.IdOrdenTrasplante <= 0 ||
-                asignacion.IdResponsableCampo <= 0)
-                throw new ArgumentException(
-                    "Debe seleccionar una orden y un responsable.");
+            if (asignacion.idTrasplante <= 0)
+                throw new ArgumentException("Debe seleccionar una orden de trasplante válida.");
 
-            if (asignacion.IdTrabajadores == null ||
-                asignacion.IdTrabajadores.Count == 0)
-                throw new ArgumentException(
-                    "Debe seleccionar al menos un trabajador.");
+            List<int> listaTrabajadores = idsTrabajadores?
+                .Where(id => id > 0)
+                .Distinct()
+                .ToList() ?? new List<int>();
 
-            if (asignacion.IdMaquinas == null ||
-                asignacion.IdMaquinas.Count == 0)
-                throw new ArgumentException(
-                    "Debe seleccionar al menos una máquina.");
+            List<int> listaMaquinas = idsMaquinas?
+                .Where(id => id > 0)
+                .Distinct()
+                .ToList() ?? new List<int>();
 
-            if (asignacion.IdTrabajadores.Any(x => x <= 0) ||
-                asignacion.IdMaquinas.Any(x => x <= 0))
-                throw new ArgumentException(
-                    "Los identificadores de trabajadores y máquinas deben ser válidos.");
+            if (listaTrabajadores.Count == 0)
+                throw new ArgumentException("Debe seleccionar al menos un trabajador.");
+
+            if (listaMaquinas.Count == 0)
+                throw new ArgumentException("Debe seleccionar al menos una máquina.");
 
             const string sqlAsignacion = @"
-                INSERT INTO asignacion_recursos
+                INSERT INTO asignaciontrasplante
                 (
-                    idorden_trasplante,
-                    idresponsablecampo,
+                    idtrasplante,
+                    idtrabajador,
                     fechaasignacion,
-                    estadoasignacion
+                    rolcampo,
+                    estado,
+                    activo
                 )
                 VALUES
                 (
-                    @idOrden,
-                    @idResponsable,
-                    CURRENT_TIMESTAMP,
-                    @estado
+                    @idtrasplante,
+                    @idtrabajador,
+                    @fechaasignacion,
+                    @rolcampo,
+                    @estado,
+                    @activo
                 )
                 RETURNING idasignacion, fechaasignacion;";
-
-            const string sqlTrabajador = @"
-                INSERT INTO asignacion_trabajador
-                (
-                    idasignacion,
-                    idtrabajador
-                )
-                VALUES
-                (
-                    @idAsignacion,
-                    @idTrabajador
-                );";
 
             const string sqlMaquina = @"
                 INSERT INTO asignacion_maquina
                 (
                     idasignacion,
-                    idmaquina
+                    idmaquinaria
                 )
                 VALUES
                 (
-                    @idAsignacion,
-                    @idMaquina
+                    @idasignacion,
+                    @idmaquinaria
                 );";
+
+            DateTime fecha = asignacion.fechaAsignacion == default(DateTime)
+                ? DateTime.Now
+                : asignacion.fechaAsignacion;
+
+            string estado = string.IsNullOrWhiteSpace(asignacion.estado)
+                ? "Asignado"
+                : asignacion.estado;
+
+            string activo = string.IsNullOrWhiteSpace(asignacion.activo)
+                ? "Activo"
+                : asignacion.activo;
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             {
@@ -255,74 +225,48 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 {
                     try
                     {
-                        // REGISTRAR ASIGNACION PRINCIPAL
-                        using (NpgsqlCommand cmd =
-                            new NpgsqlCommand(sqlAsignacion, cn, transaccion))
-                        {
-                            cmd.Parameters.AddWithValue(
-                                "@idOrden", asignacion.IdOrdenTrasplante);
+                        int idAsignacionPrincipal = 0;
 
-                            cmd.Parameters.AddWithValue(
-                                "@idResponsable", asignacion.IdResponsableCampo);
-
-                            string estado = string.IsNullOrWhiteSpace(
-                                asignacion.EstadoAsignacion)
-                                ? "Registrada"
-                                : asignacion.EstadoAsignacion;
-
-                            cmd.Parameters.AddWithValue("@estado", estado);
-
-                            using (NpgsqlDataReader dr = cmd.ExecuteReader())
-                            {
-                                if (!dr.Read())
-                                    throw new Exception(
-                                        "No se pudo registrar la asignación.");
-
-                                asignacion.IdAsignacion =
-                                    Convert.ToInt32(dr["idasignacion"]);
-
-                                asignacion.FechaAsignacion =
-                                    Convert.ToDateTime(dr["fechaasignacion"]);
-                            }
-                        }
-
-                        // REGISTRAR TRABAJADORES ASIGNADOS
-                        foreach (int idTrabajador in
-                            asignacion.IdTrabajadores.Distinct())
+                        foreach (int idTrabajador in listaTrabajadores)
                         {
                             using (NpgsqlCommand cmd =
-                                new NpgsqlCommand(sqlTrabajador, cn, transaccion))
+                                new NpgsqlCommand(sqlAsignacion, cn, transaccion))
                             {
-                                cmd.Parameters.AddWithValue(
-                                    "@idAsignacion", asignacion.IdAsignacion);
+                                cmd.Parameters.AddWithValue("@idtrasplante", asignacion.idTrasplante);
+                                cmd.Parameters.AddWithValue("@idtrabajador", idTrabajador);
+                                cmd.Parameters.AddWithValue("@fechaasignacion", fecha);
+                                cmd.Parameters.AddWithValue("@rolcampo",
+                                    (object)asignacion.rolCampo ?? DBNull.Value);
+                                cmd.Parameters.AddWithValue("@estado", estado);
+                                cmd.Parameters.AddWithValue("@activo", activo);
 
-                                cmd.Parameters.AddWithValue(
-                                    "@idTrabajador", idTrabajador);
+                                using (NpgsqlDataReader dr = cmd.ExecuteReader())
+                                {
+                                    if (!dr.Read())
+                                        throw new Exception("No se pudo registrar la asignación.");
 
-                                cmd.ExecuteNonQuery();
+                                    if (idAsignacionPrincipal == 0)
+                                    {
+                                        idAsignacionPrincipal = Convert.ToInt32(dr["idasignacion"]);
+                                        asignacion.idAsignacion = idAsignacionPrincipal;
+                                        asignacion.fechaAsignacion = Convert.ToDateTime(dr["fechaasignacion"]);
+                                    }
+                                }
                             }
                         }
 
-                        // REGISTRAR MAQUINAS ASIGNADAS
-                        foreach (int idMaquina in
-                            asignacion.IdMaquinas.Distinct())
+                        foreach (int idMaquina in listaMaquinas)
                         {
                             using (NpgsqlCommand cmd =
                                 new NpgsqlCommand(sqlMaquina, cn, transaccion))
                             {
-                                cmd.Parameters.AddWithValue(
-                                    "@idAsignacion", asignacion.IdAsignacion);
-
-                                cmd.Parameters.AddWithValue(
-                                    "@idMaquina", idMaquina);
-
+                                cmd.Parameters.AddWithValue("@idasignacion", idAsignacionPrincipal);
+                                cmd.Parameters.AddWithValue("@idmaquinaria", idMaquina);
                                 cmd.ExecuteNonQuery();
                             }
                         }
 
-                        // CONFIRMAR TRANSACCION
                         transaccion.Commit();
-
                         return true;
                     }
                     catch

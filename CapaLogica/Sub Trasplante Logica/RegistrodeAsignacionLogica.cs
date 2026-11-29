@@ -24,13 +24,13 @@ namespace CapaLogica.Sub_Trasplante_Logica
             return RegistrodeAsignacionDato.Instancia.ListarOrdenesTrasplante();
         }
 
-        // OBTENER ZONA DE LA ORDEN
-        public string ObtenerZonaOrden(int idOrdenTrasplante)
+        // OBTENER ZONA / MODULO DE LA ORDEN
+        public string ObtenerZonaOrden(int idTrasplante)
         {
-            if (idOrdenTrasplante <= 0)
+            if (idTrasplante <= 0)
                 throw new ArgumentException("Debe seleccionar una orden de trasplante válida.");
 
-            return RegistrodeAsignacionDato.Instancia.ObtenerZonaOrden(idOrdenTrasplante);
+            return RegistrodeAsignacionDato.Instancia.ObtenerZonaOrden(idTrasplante);
         }
 
         // LISTAR TRABAJADORES DISPONIBLES
@@ -46,45 +46,46 @@ namespace CapaLogica.Sub_Trasplante_Logica
         }
 
         // REGISTRAR ASIGNACION
-        public bool RegistrarAsignacion(RegistrodeAsignacion asignacion)
+        public bool RegistrarAsignacion(
+            RegistrodeAsignacion asignacion,
+            IEnumerable<int> idsTrabajadores,
+            IEnumerable<int> idsMaquinas)
         {
             if (asignacion == null)
                 throw new ArgumentNullException(nameof(asignacion));
 
-            if (asignacion.IdOrdenTrasplante <= 0)
+            if (asignacion.idTrasplante <= 0)
                 throw new ArgumentException("Debe seleccionar una orden de trasplante.");
 
-            if (asignacion.IdResponsableCampo <= 0)
-                throw new ArgumentException("Debe identificar al Responsable de Campo.");
+            List<int> trabajadoresLimpiados = idsTrabajadores?
+                .Where(id => id > 0)
+                .Distinct()
+                .ToList() ?? new List<int>();
 
-            if (asignacion.IdTrabajadores == null ||
-                asignacion.IdTrabajadores.Count == 0)
-                throw new ArgumentException("Debe seleccionar al menos un trabajador.");
+            List<int> maquinasLimpiadas = idsMaquinas?
+                .Where(id => id > 0)
+                .Distinct()
+                .ToList() ?? new List<int>();
 
-            if (asignacion.IdMaquinas == null ||
-                asignacion.IdMaquinas.Count == 0)
-                throw new ArgumentException("Debe seleccionar al menos una máquina.");
+            if (trabajadoresLimpiados.Count == 0)
+                throw new ArgumentException("Debe seleccionar al menos un trabajador válido.");
 
-            if (asignacion.IdTrabajadores.Any(id => id <= 0))
-                throw new ArgumentException("Existe un trabajador seleccionado no válido.");
+            if (maquinasLimpiadas.Count == 0)
+                throw new ArgumentException("Debe seleccionar al menos una máquina válida.");
 
-            if (asignacion.IdMaquinas.Any(id => id <= 0))
-                throw new ArgumentException("Existe una máquina seleccionada no válida.");
+            if (string.IsNullOrWhiteSpace(asignacion.estado))
+                asignacion.estado = "Asignado";
 
-            // ELIMINAR IDENTIFICADORES REPETIDOS
-            asignacion.IdTrabajadores =
-                asignacion.IdTrabajadores.Distinct().ToList();
+            if (string.IsNullOrWhiteSpace(asignacion.activo))
+                asignacion.activo = "Activo";
 
-            asignacion.IdMaquinas =
-                asignacion.IdMaquinas.Distinct().ToList();
+            if (asignacion.fechaAsignacion == default(DateTime))
+                asignacion.fechaAsignacion = DateTime.Now;
 
-            if (string.IsNullOrWhiteSpace(asignacion.EstadoAsignacion))
-                asignacion.EstadoAsignacion = "Registrada";
-
-            if (asignacion.FechaAsignacion == default(DateTime))
-                asignacion.FechaAsignacion = DateTime.Now;
-
-            return RegistrodeAsignacionDato.Instancia.RegistrarAsignacion(asignacion);
+            return RegistrodeAsignacionDato.Instancia.RegistrarAsignacion(
+                asignacion,
+                trabajadoresLimpiados,
+                maquinasLimpiadas);
         }
     }
 }

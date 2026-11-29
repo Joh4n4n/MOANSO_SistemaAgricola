@@ -58,10 +58,11 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
 
                 foreach (var t in MantenerTrabajadoresLogica.Instancia.ListarTrabajadores())
                 {
-                    var item = new ListViewItem(t.Apellidos + ", " + t.Nombres) { Tag = t };
-                    item.SubItems.Add(t.DocumentoIdentidad);
-                    item.SubItems.Add(t.Rol);
-                    item.SubItems.Add(t.Estado ? "Activo" : "Inhabilitado");
+                    bool estaActivo = string.Equals(t.estado, "Activo", StringComparison.OrdinalIgnoreCase);
+                    var item = new ListViewItem(t.nombreCompleto) { Tag = t };
+                    item.SubItems.Add(t.codigoTrabajador);
+                    item.SubItems.Add(t.cargo);
+                    item.SubItems.Add(estaActivo ? "Activo" : "Inhabilitado");
                     lvTrabajadores.Items.Add(item);
                 }
             }
@@ -82,43 +83,37 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
 
             _seleccionado = (MantenerTrabajadores)lvTrabajadores.SelectedItems[0].Tag;
 
-            textNombreYApellido.Text = _seleccionado.Apellidos + ", " + _seleccionado.Nombres;
-            textBoxDNI.Text = _seleccionado.DocumentoIdentidad;
-            cboRol.Text = _seleccionado.Rol;
-            cboEstado.Text = _seleccionado.Estado ? "Activo" : "Inhabilitado";
+            textNombreYApellido.Text = _seleccionado.nombreCompleto;
+            textBoxDNI.Text = _seleccionado.codigoTrabajador;
+            cboRol.Text = _seleccionado.cargo;
+            cboEstado.Text = string.Equals(_seleccionado.estado, "Activo", StringComparison.OrdinalIgnoreCase)
+                ? "Activo"
+                : "Inhabilitado";
         }
 
         // Toma los datos de los campos y crea el objeto para la capa lógica.
         // Devuelve null (y avisa) si el nombre no tiene el formato "Apellidos, Nombres".
         private MantenerTrabajadores LeerFormulario(int id, string codigoExistente)
         {
-            string[] partes = textNombreYApellido.Text.Split(',');
-
-            if (partes.Length != 2
-                || string.IsNullOrWhiteSpace(partes[0])
-                || string.IsNullOrWhiteSpace(partes[1]))
+            string nombre = textNombreYApellido.Text.Trim();
+            if (string.IsNullOrWhiteSpace(nombre))
             {
-                MessageBox.Show(
-                    "Escriba el nombre con el formato: Apellidos, Nombres\n" +
-                    "Ejemplo: Rojas Pérez, Marco",
-                    "Validación");
+                MessageBox.Show("Escriba el nombre completo del trabajador.", "Validación");
                 return null;
             }
 
             string dni = textBoxDNI.Text.Trim();
+            string estadoTexto = string.IsNullOrWhiteSpace(cboEstado.Text) ? "Activo" : cboEstado.Text.Trim();
 
             return new MantenerTrabajadores
             {
-                IdTrabajador = id,
-                // Si es nuevo, el código se genera con el DNI; si ya existe, se conserva
-                CodigoTrabajador = string.IsNullOrEmpty(codigoExistente)
+                idTrabajador = id,
+                codigoTrabajador = string.IsNullOrEmpty(codigoExistente)
                     ? "T" + dni
                     : codigoExistente,
-                Apellidos = partes[0].Trim(),
-                Nombres = partes[1].Trim(),
-                DocumentoIdentidad = dni,
-                Rol = cboRol.Text,
-                Estado = cboEstado.Text == "Activo"
+                nombreCompleto = nombre,
+                cargo = cboRol.Text.Trim(),
+                estado = estadoTexto
             };
         }
 
@@ -186,7 +181,7 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             }
 
             MantenerTrabajadores trabajador = LeerFormulario(
-                _seleccionado.IdTrabajador, _seleccionado.CodigoTrabajador);
+                _seleccionado.idTrabajador, _seleccionado.codigoTrabajador);
             if (trabajador == null)
                 return;
 
@@ -225,7 +220,7 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             try
             {
                 if (MantenerTrabajadoresLogica.Instancia.InhabilitarTrabajador(
-                    _seleccionado.IdTrabajador))
+                    _seleccionado.idTrabajador))
                 {
                     MessageBox.Show("Trabajador inhabilitado.");
                     LimpiarCampos();
@@ -243,36 +238,31 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
         }
 
         // ===== Botones de la barra superior =====
-
-        // "Orden De Trasplante" -> Pantalla1
-        private void btnOrden_Click(object sender, EventArgs e)
-        {
-            IrA(new Pantalla1());
-        }
-
-        // "Trabajador" -> ya estamos aquí, solo refresca
-        private void btnTrabajador_Click(object sender, EventArgs e)
-        {
-            CargarLista();
-        }
-
-        // "Registrar Trasplante" -> Pantalla3
-        private void btnRegistrarTrasplante_Click(object sender, EventArgs e)
-        {
-            IrA(new Pantalla3());
-        }
-
-        // "Registrar Incidencias" -> Pantalla4
-        private void btnRegistrarIncidencias_Click(object sender, EventArgs e)
-        {
-            IrA(new Pantalla4());
-        }
-
-        // Abre la pantalla destino y oculta la actual
         private void IrA(Form destino)
         {
             destino.Show();
             this.Hide();
+        }
+
+        private void btnOrden2_Click(object sender, EventArgs e)
+        {
+            IrA(new Pantalla1());
+        }
+
+        private void btnTrabajador2_Click(object sender, EventArgs e)
+        {
+            CargarLista();
+        }
+
+        private void btnRegistrarTrasplante2_Click(object sender, EventArgs e)
+        {
+            IrA(new Pantalla3());
+        }
+
+        private void btnRegistrarIncidencias2_Click(object sender, EventArgs e)
+        {
+            IrA(new Pantalla4());
+
         }
     }
 }

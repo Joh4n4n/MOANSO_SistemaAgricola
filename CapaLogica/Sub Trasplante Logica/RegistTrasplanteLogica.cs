@@ -18,29 +18,19 @@ namespace CapaLogica.Sub_Trasplante_Logica
             get { return _instancia; }
         }
 
-        // LISTAR ASIGNACIONES PENDIENTES
-        public List<RegistTrasplante> ListarAsignacionesPendientes(
-            int idOperadorMaquinaria)
+        // LISTAR TRASPLANTES
+        public List<RegistTrasplante> ListarTrasplantes()
         {
-            if (idOperadorMaquinaria <= 0)
-                throw new ArgumentException("Debe seleccionar un operador de maquinaria válido.");
-
-            return RegistTrasplanteDato.Instancia.ListarAsignacionesPendientes(
-                idOperadorMaquinaria);
+            return RegistTrasplanteDato.Instancia.ListarTrasplantes();
         }
 
-        // OBTENER ASIGNACION POR ID
-        public RegistTrasplante ObtenerAsignacionPorId(
-            int idAsignacion, int idOperadorMaquinaria)
+        // OBTENER TRASPLANTE POR ID
+        public RegistTrasplante ObtenerPorId(int idTrasplante)
         {
-            if (idAsignacion <= 0)
-                throw new ArgumentException("Debe seleccionar una asignación válida.");
+            if (idTrasplante <= 0)
+                throw new ArgumentException("Debe seleccionar un trasplante válido.");
 
-            if (idOperadorMaquinaria <= 0)
-                throw new ArgumentException("Debe identificar al operador de maquinaria.");
-
-            return RegistTrasplanteDato.Instancia.ObtenerAsignacionPorId(
-                idAsignacion, idOperadorMaquinaria);
+            return RegistTrasplanteDato.Instancia.ObtenerPorId(idTrasplante);
         }
 
         // INSERTAR TRASPLANTE
@@ -49,20 +39,23 @@ namespace CapaLogica.Sub_Trasplante_Logica
             if (trasplante == null)
                 throw new ArgumentNullException(nameof(trasplante));
 
-            if (trasplante.IdAsignacion <= 0)
-                throw new ArgumentException("Debe seleccionar una asignación válida.");
+            if (string.IsNullOrWhiteSpace(trasplante.codigoTrasplante))
+                throw new ArgumentException("El código del trasplante es obligatorio.");
 
-            if (trasplante.IdOperadorMaquinaria <= 0)
-                throw new ArgumentException("Debe identificar al operador de maquinaria.");
+            if (trasplante.idModulo <= 0)
+                throw new ArgumentException("Debe seleccionar un módulo válido.");
 
-            if (trasplante.CantidadPlantasTrasplantadas <= 0)
+            if (trasplante.cantidadPlantas <= 0)
                 throw new ArgumentException("La cantidad de plantas trasplantadas debe ser mayor que cero.");
 
-            if (trasplante.FechaEjecucion == default(DateTime))
-                trasplante.FechaEjecucion = DateTime.Now;
+            if (trasplante.fechaTrasplante == default(DateTime))
+                trasplante.fechaTrasplante = DateTime.Now;
 
-            if (string.IsNullOrWhiteSpace(trasplante.EstadoTrasplante))
-                trasplante.EstadoTrasplante = "En ejecución";
+            if (string.IsNullOrWhiteSpace(trasplante.estado))
+                trasplante.estado = "Registrado";
+
+            if (string.IsNullOrWhiteSpace(trasplante.activo))
+                trasplante.activo = "Activo";
 
             return RegistTrasplanteDato.Instancia.InsertarTrasplante(trasplante);
         }
@@ -73,8 +66,7 @@ namespace CapaLogica.Sub_Trasplante_Logica
             if (idTrasplante <= 0)
                 throw new ArgumentException("Debe seleccionar un trasplante válido.");
 
-            return RegistTrasplanteDato.Instancia.RegistrarFinalizacion(
-                idTrasplante);
+            return RegistTrasplanteDato.Instancia.RegistrarFinalizacion(idTrasplante);
         }
     }
 }

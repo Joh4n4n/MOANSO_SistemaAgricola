@@ -60,6 +60,12 @@
     <Compile Include="SubinspeccionyTratamiento\ProductoAplicar.cs" />
     <Compile Include="SubinspeccionyTratamiento\MuestraAreaDano.cs" />
     <Compile Include="SubinspeccionyTratamiento\AjusteTratamiento.cs" />
+    <Compile Include="SubPreparacionTrasplante\OrdenTrasplante.cs" />
+    <Compile Include="SubPreparacionTrasplante\SolicitudRecurso.cs" />
+    <Compile Include="SubPreparacionTrasplante\InformeEstado.cs" />
+    <Compile Include="SubPreparacionTrasplante\Maquinaria.cs" />
+    <Compile Include="SubPreparacionTrasplante\Herramienta.cs" />
+    <Compile Include="SubPreparacionTrasplante\ModuloTurnoCampo.cs" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

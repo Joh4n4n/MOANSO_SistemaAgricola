@@ -103,6 +103,12 @@
     <Compile Include="dat SubInspeccionytratamiento\datPlagaEnfermedadDano.cs" />
     <Compile Include="dat SubInspeccionytratamiento\datProductoAplicar.cs" />
     <Compile Include="dat SubInspeccionytratamiento\datTratamiento.cs" />
+    <Compile Include="dat Subpreparaciontrasplante\datOrdenTrasplante.cs" />
+    <Compile Include="dat Subpreparaciontrasplante\datSolicitudRecurso.cs" />
+    <Compile Include="dat Subpreparaciontrasplante\datInformeEstado.cs" />
+    <Compile Include="dat Subpreparaciontrasplante\datMaquinaria.cs" />
+    <Compile Include="dat Subpreparaciontrasplante\datHerramienta.cs" />
+    <Compile Include="dat Subpreparaciontrasplante\datModuloTurnoCampo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Sub Trasplante Datos\MantenerTrabajadoresDato.cs" />
     <Compile Include="Sub Trasplante Datos\RegistIncidenciaDato.cs" />

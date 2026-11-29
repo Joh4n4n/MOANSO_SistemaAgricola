@@ -191,6 +191,42 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="SubpreparaciontrasplanteForms\frmSolicitudRecurso.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SubpreparaciontrasplanteForms\frmSolicitudRecurso.Designer.cs">
+      <DependentUpon>frmSolicitudRecurso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SubpreparaciontrasplanteForms\frmInformeEstado.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SubpreparaciontrasplanteForms\frmInformeEstado.Designer.cs">
+      <DependentUpon>frmInformeEstado.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SubpreparaciontrasplanteForms\frmOrdenTrasplante.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SubpreparaciontrasplanteForms\frmOrdenTrasplante.Designer.cs">
+      <DependentUpon>frmOrdenTrasplante.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SubpreparaciontrasplanteForms\frmMantenedorMaquinaria.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SubpreparaciontrasplanteForms\frmMantenedorMaquinaria.Designer.cs">
+      <DependentUpon>frmMantenedorMaquinaria.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SubpreparaciontrasplanteForms\frmMantenedorHerramienta.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SubpreparaciontrasplanteForms\frmMantenedorHerramienta.Designer.cs">
+      <DependentUpon>frmMantenedorHerramienta.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SubpreparaciontrasplanteForms\frmMantenedorModuloTurno.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SubpreparaciontrasplanteForms\frmMantenedorModuloTurno.Designer.cs">
+      <DependentUpon>frmMantenedorModuloTurno.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <!-- ARCHIVOS DE RECURSOS RESX -->
   <ItemGroup>
@@ -249,6 +285,9 @@
     <EmbeddedResource Include="Sub SeguimientoForms\SeguiProgramacion.resx">
       <DependentUpon>SeguiProgramacion.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="SubpreparaciontrasplanteForms\frmSolicitudRecurso.resx">
+      <DependentUpon>frmSolicitudRecurso.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -268,5 +307,6 @@
       <Name>CapaLogica</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -119,10 +119,6 @@
       <Project>{6e576e07-34cb-475a-b767-90d99f3fc0fd}</Project>
       <Name>CapaEntidad</Name>
     </ProjectReference>
-    <ProjectReference Include="..\MOANSO_SistemaAgricola\MOANSO_SistemaAgricola.csproj">
-      <Project>{94dcc7b6-4750-437e-93e9-db429f3ad38a}</Project>
-      <Name>MOANSO_SistemaAgricola</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\Microsoft.Extensions.Logging.Abstractions.6.0.0\build\Microsoft.Extensions.Logging.Abstractions.targets" Condition="Exists('..\packages\Microsoft.Extensions.Logging.Abstractions.6.0.0\build\Microsoft.Extensions.Logging.Abstractions.targets')" />

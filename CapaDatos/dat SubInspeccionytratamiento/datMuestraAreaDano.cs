@@ -13,18 +13,16 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
         private static readonly datMuestraAreaDano _instancia = new datMuestraAreaDano();
         public static datMuestraAreaDano Instancia => _instancia;
 
-        private string cadenaConexion = "TU_CADENA_CONEXION_SUPABASE_NPGSQL";
-
         public List<MuestraAreaDano> ListarMuestras()
         {
             List<MuestraAreaDano> lista = new List<MuestraAreaDano>();
 
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT idmuestra, idtratamiento, codigomuestra, fechatoma,
+                string sql = @"SELECT muestraareadanoid, idtratamiento, codigomuestra, fechatoma,
                                       areaafectada, descripcionmuestra, activo
                                FROM muestraareadano
-                               ORDER BY idmuestra DESC;";
+                               ORDER BY muestraareadanoid DESC;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
@@ -35,7 +33,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
                         {
                             lista.Add(new MuestraAreaDano
                             {
-                                idMuestra = dr["idmuestra"] != DBNull.Value ? Convert.ToInt32(dr["idmuestra"]) : 0,
+                                idMuestra = dr["muestraareadanoid"] != DBNull.Value ? Convert.ToInt32(dr["muestraareadanoid"]) : 0,
                                 idTratamiento = dr["idtratamiento"] != DBNull.Value ? Convert.ToInt32(dr["idtratamiento"]) : 0,
                                 codigoMuestra = dr["codigomuestra"]?.ToString() ?? string.Empty,
                                 fechaToma = dr["fechatoma"] != DBNull.Value ? Convert.ToDateTime(dr["fechatoma"]) : DateTime.Now,
@@ -53,7 +51,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool InsertarMuestra(MuestraAreaDano obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO muestraareadano
                                (idtratamiento, codigomuestra, fechatoma, areaafectada, descripcionmuestra, activo)
@@ -62,7 +60,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idtratamiento", obj.idTratamiento);
+                    cmd.Parameters.AddWithValue("@idtratamiento", obj.idTratamiento.ToString());
                     cmd.Parameters.AddWithValue("@codigomuestra", (object)obj.codigoMuestra ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@fechatoma", obj.fechaToma);
                     cmd.Parameters.AddWithValue("@areaafectada", (object)obj.areaAfectada ?? DBNull.Value);
@@ -77,7 +75,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool EditarMuestra(MuestraAreaDano obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE muestraareadano
                                SET idtratamiento = @idtratamiento,
@@ -86,12 +84,12 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
                                    areaafectada = @areaafectada,
                                    descripcionmuestra = @descripcionmuestra,
                                    activo = @activo
-                               WHERE idmuestra = @idmuestra;";
+                               WHERE muestraareadanoid = @muestraareadanoid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idmuestra", obj.idMuestra);
-                    cmd.Parameters.AddWithValue("@idtratamiento", obj.idTratamiento);
+                    cmd.Parameters.AddWithValue("@muestraareadanoid", obj.idMuestra.ToString());
+                    cmd.Parameters.AddWithValue("@idtratamiento", obj.idTratamiento.ToString());
                     cmd.Parameters.AddWithValue("@codigomuestra", (object)obj.codigoMuestra ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@fechatoma", obj.fechaToma);
                     cmd.Parameters.AddWithValue("@areaafectada", (object)obj.areaAfectada ?? DBNull.Value);
@@ -106,15 +104,15 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool InhabilitarMuestra(int idMuestra)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE muestraareadano
                                SET activo = 'Inactivo'
-                               WHERE idmuestra = @idmuestra;";
+                               WHERE muestraareadanoid = @muestraareadanoid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idmuestra", idMuestra);
+                    cmd.Parameters.AddWithValue("@muestraareadanoid", idMuestra.ToString());
 
                     cn.Open();
                     return cmd.ExecuteNonQuery() > 0;

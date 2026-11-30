@@ -13,18 +13,16 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
         private static readonly datHerramienta _instancia = new datHerramienta();
         public static datHerramienta Instancia => _instancia;
 
-        private string cadenaConexion = "TU_CADENA_CONEXION_SUPABASE_NPGSQL";
-
         public List<Herramienta> ListarHerramientas()
         {
             List<Herramienta> lista = new List<Herramienta>();
 
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT idherramienta, codigoherramienta, nombreherramienta, unidadmedida,
+                string sql = @"SELECT herramientaid, codigoherramienta, nombreherramienta, unidadmedida,
                                       stockdisponible, disponibilidad, activo
                                FROM herramienta
-                               ORDER BY idherramienta DESC;";
+                               ORDER BY herramientaid DESC;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
@@ -35,7 +33,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
                         {
                             lista.Add(new Herramienta
                             {
-                                idHerramienta = dr["idherramienta"] != DBNull.Value ? Convert.ToInt32(dr["idherramienta"]) : 0,
+                                idHerramienta = dr["herramientaid"] != DBNull.Value ? Convert.ToInt32(dr["herramientaid"]) : 0,
                                 codigoHerramienta = dr["codigoherramienta"]?.ToString() ?? string.Empty,
                                 nombreHerramienta = dr["nombreherramienta"]?.ToString() ?? string.Empty,
                                 unidadMedida = dr["unidadmedida"]?.ToString() ?? string.Empty,
@@ -53,7 +51,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
         public bool InsertarHerramienta(Herramienta obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO herramienta
                                (codigoherramienta, nombreherramienta, unidadmedida, stockdisponible, disponibilidad, activo)
@@ -77,7 +75,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
         public bool EditarHerramienta(Herramienta obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE herramienta
                                SET codigoherramienta = @codigoherramienta,
@@ -86,11 +84,11 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
                                    stockdisponible = @stockdisponible,
                                    disponibilidad = @disponibilidad,
                                    activo = @activo
-                               WHERE idherramienta = @idherramienta;";
+                               WHERE herramientaid = @herramientaid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idherramienta", obj.idHerramienta);
+                    cmd.Parameters.AddWithValue("@herramientaid", obj.idHerramienta.ToString());
                     cmd.Parameters.AddWithValue("@codigoherramienta", (object)obj.codigoHerramienta ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@nombreherramienta", (object)obj.nombreHerramienta ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@unidadmedida", (object)obj.unidadMedida ?? DBNull.Value);
@@ -106,15 +104,15 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
         public bool InhabilitarHerramienta(int idHerramienta)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE herramienta
                                SET activo = 'Inactivo'
-                               WHERE idherramienta = @idherramienta;";
+                               WHERE herramientaid = @herramientaid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idherramienta", idHerramienta);
+                    cmd.Parameters.AddWithValue("@herramientaid", idHerramienta.ToString());
 
                     cn.Open();
                     return cmd.ExecuteNonQuery() > 0;

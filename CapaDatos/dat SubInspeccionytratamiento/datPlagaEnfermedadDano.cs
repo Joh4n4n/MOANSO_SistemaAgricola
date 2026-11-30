@@ -13,17 +13,15 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
         private static readonly datPlagaEnfermedadDano _instancia = new datPlagaEnfermedadDano();
         public static datPlagaEnfermedadDano Instancia => _instancia;
 
-        private string cadenaConexion = "TU_CADENA_CONEXION_SUPABASE_NPGSQL";
-
         public List<PlagaEnfermedadDano> ListarPlagas()
         {
             List<PlagaEnfermedadDano> lista = new List<PlagaEnfermedadDano>();
 
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT idplagaenfermedad, codigo, nombre, categoria, severidad, activo
+                string sql = @"SELECT plagaenfermedaddanoid, codigo, nombre, categoria, severidad, activo
                                FROM plagaenfermedaddano
-                               ORDER BY idplagaenfermedad DESC;";
+                               ORDER BY plagaenfermedaddanoid DESC;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
@@ -34,7 +32,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
                         {
                             lista.Add(new PlagaEnfermedadDano
                             {
-                                idPlagaEnfermedad = dr["idplagaenfermedad"] != DBNull.Value ? Convert.ToInt32(dr["idplagaenfermedad"]) : 0,
+                                idPlagaEnfermedad = dr["plagaenfermedaddanoid"] != DBNull.Value ? Convert.ToInt32(dr["plagaenfermedaddanoid"]) : 0,
                                 codigo = dr["codigo"]?.ToString() ?? string.Empty,
                                 nombre = dr["nombre"]?.ToString() ?? string.Empty,
                                 categoria = dr["categoria"]?.ToString() ?? string.Empty,
@@ -51,7 +49,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool InsertarPlaga(PlagaEnfermedadDano obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO plagaenfermedaddano
                                (codigo, nombre, categoria, severidad, activo)
@@ -74,7 +72,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool EditarPlaga(PlagaEnfermedadDano obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE plagaenfermedaddano
                                SET codigo = @codigo,
@@ -82,11 +80,11 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
                                    categoria = @categoria,
                                    severidad = @severidad,
                                    activo = @activo
-                               WHERE idplagaenfermedad = @idplagaenfermedad;";
+                               WHERE plagaenfermedaddanoid = @plagaenfermedaddanoid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idplagaenfermedad", obj.idPlagaEnfermedad);
+                    cmd.Parameters.AddWithValue("@plagaenfermedaddanoid", obj.idPlagaEnfermedad.ToString());
                     cmd.Parameters.AddWithValue("@codigo", (object)obj.codigo ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@nombre", (object)obj.nombre ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@categoria", (object)obj.categoria ?? DBNull.Value);
@@ -101,15 +99,15 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool InhabilitarPlaga(int idPlagaEnfermedad)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE plagaenfermedaddano
                                SET activo = 'Inactivo'
-                               WHERE idplagaenfermedad = @idplagaenfermedad;";
+                               WHERE plagaenfermedaddanoid = @plagaenfermedaddanoid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idplagaenfermedad", idPlagaEnfermedad);
+                    cmd.Parameters.AddWithValue("@plagaenfermedaddanoid", idPlagaEnfermedad.ToString());
 
                     cn.Open();
                     return cmd.ExecuteNonQuery() > 0;

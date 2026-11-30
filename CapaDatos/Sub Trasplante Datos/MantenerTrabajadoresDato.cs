@@ -23,13 +23,13 @@ namespace CapaDatos.Sub_Trasplante_Datos
 
             const string sql = @"
                 SELECT
-                    idtrabajador,
+                    mantenertrabajadoresid AS idtrabajador,
                     codigotrabajador,
                     nombrecompleto,
                     cargo,
                     estado
-                FROM trabajador
-                ORDER BY idtrabajador DESC;";
+                FROM mantenertrabajadores
+                ORDER BY mantenertrabajadoresid DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -65,12 +65,12 @@ namespace CapaDatos.Sub_Trasplante_Datos
 
             const string sql = @"
                 SELECT
-                    idtrabajador,
+                    mantenertrabajadoresid AS idtrabajador,
                     codigotrabajador,
                     nombrecompleto,
                     cargo,
                     estado
-                FROM trabajador
+                FROM mantenertrabajadores
                 WHERE estado = 'Activo'
                 ORDER BY nombrecompleto ASC;";
 
@@ -107,7 +107,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 throw new ArgumentNullException(nameof(trabajador));
 
             const string sql = @"
-                INSERT INTO trabajador
+                INSERT INTO mantenertrabajadores
                 (
                     codigotrabajador,
                     nombrecompleto,
@@ -121,7 +121,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                     @cargo,
                     @estado
                 )
-                RETURNING idtrabajador;";
+                RETURNING mantenertrabajadoresid;";
 
             string estado = string.IsNullOrWhiteSpace(trabajador.estado)
                 ? "Activo"
@@ -158,18 +158,18 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 throw new ArgumentNullException(nameof(trabajador));
 
             const string sql = @"
-                UPDATE trabajador
+                UPDATE mantenertrabajadores
                 SET
                     codigotrabajador = @codigotrabajador,
                     nombrecompleto = @nombrecompleto,
                     cargo = @cargo,
                     estado = @estado
-                WHERE idtrabajador = @idtrabajador;";
+                WHERE mantenertrabajadoresid = @idtrabajador;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idtrabajador", trabajador.idTrabajador);
+                cmd.Parameters.AddWithValue("@idtrabajador", trabajador.idTrabajador.ToString());
                 cmd.Parameters.AddWithValue("@codigotrabajador",
                     (object)trabajador.codigoTrabajador ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@nombrecompleto",
@@ -189,15 +189,15 @@ namespace CapaDatos.Sub_Trasplante_Datos
         public bool InhabilitarTrabajador(int idTrabajador)
         {
             const string sql = @"
-                UPDATE trabajador
+                UPDATE mantenertrabajadores
                 SET estado = 'Inactivo'
-                WHERE idtrabajador = @idtrabajador
+                WHERE mantenertrabajadoresid = @idtrabajador
                   AND estado = 'Activo';";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idtrabajador", idTrabajador);
+                cmd.Parameters.AddWithValue("@idtrabajador", idTrabajador.ToString());
 
                 cn.Open();
 

@@ -23,9 +23,9 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             List<Modulo> lista = new List<Modulo>();
             const string sql = @"
-                SELECT idmodulo, codigo, nombre, zonaagricola, estado
+                SELECT moduloid AS idmodulo, codigo, nombremodulo AS nombre, zonaagricola, activo AS estado
                 FROM modulo
-                ORDER BY idmodulo DESC;";
+                ORDER BY moduloid DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -54,10 +54,10 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             List<Modulo> lista = new List<Modulo>();
             const string sql = @"
-                SELECT idmodulo, codigo, nombre, zonaagricola, estado
+                SELECT moduloid AS idmodulo, codigo, nombremodulo AS nombre, zonaagricola, activo AS estado
                 FROM modulo
                 WHERE codigo ILIKE @codigo
-                ORDER BY idmodulo DESC;";
+                ORDER BY moduloid DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -86,7 +86,7 @@ namespace CapaDatos.dat_Sub_Seguimiento
         public bool InsertarModulo(Modulo mod)
         {
             const string sql = @"
-                INSERT INTO modulo (codigo, nombre, zonaagricola, estado)
+                INSERT INTO modulo (codigo, nombremodulo, zonaagricola, activo)
                 VALUES (@codigo, @nombre, @zonaAgricola, @estado);";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
@@ -107,15 +107,15 @@ namespace CapaDatos.dat_Sub_Seguimiento
             const string sql = @"
                 UPDATE modulo
                 SET codigo = @codigo,
-                    nombre = @nombre,
+                    nombremodulo = @nombre,
                     zonaagricola = @zonaAgricola,
-                    estado = @estado
-                WHERE idmodulo = @idModulo;";
+                    activo = @estado
+                WHERE moduloid = @idModulo;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idModulo", mod.idModulo);
+                cmd.Parameters.AddWithValue("@idModulo", mod.idModulo.ToString());
                 cmd.Parameters.AddWithValue("@codigo", mod.Codigo);
                 cmd.Parameters.AddWithValue("@nombre", mod.NombreModulo);
                 cmd.Parameters.AddWithValue("@zonaAgricola", mod.ZonaAgricola);
@@ -129,13 +129,13 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             const string sql = @"
                 UPDATE modulo
-                SET estado = 'Inactivo'
-                WHERE idmodulo = @idModulo;";
+                SET activo = 'Inactivo'
+                WHERE moduloid = @idModulo;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idModulo", idModulo);
+                cmd.Parameters.AddWithValue("@idModulo", idModulo.ToString());
 
                 cn.Open();
                 return cmd.ExecuteNonQuery() > 0;

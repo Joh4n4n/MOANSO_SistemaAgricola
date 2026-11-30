@@ -21,9 +21,9 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             List<TipoIncidencia> lista = new List<TipoIncidencia>();
             const string sql = @"
-                SELECT idtipoincidencia, nombre, descripcion, estado
+                SELECT tipoincidenciaid AS idtipoincidencia, nombretipo AS nombre, descripcionincidencia AS descripcion, activotipo AS estado
                 FROM tipoincidencia
-                ORDER BY nombre;";
+                ORDER BY nombretipo;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -52,14 +52,14 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             TipoIncidencia tipo = null;
             const string sql = @"
-                SELECT idtipoincidencia, nombre, descripcion, estado
+                SELECT tipoincidenciaid AS idtipoincidencia, nombretipo AS nombre, descripcionincidencia AS descripcion, activotipo AS estado
                 FROM tipoincidencia
-                WHERE idtipoincidencia = @idTipoIncidencia;";
+                WHERE tipoincidenciaid = @idTipoIncidencia;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idTipoIncidencia", idTipoIncidencia);
+                cmd.Parameters.AddWithValue("@idTipoIncidencia", idTipoIncidencia.ToString());
 
                 cn.Open();
                 using (NpgsqlDataReader dr = cmd.ExecuteReader())

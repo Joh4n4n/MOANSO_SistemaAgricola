@@ -13,18 +13,16 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
         private static readonly datInformeEstado _instancia = new datInformeEstado();
         public static datInformeEstado Instancia => _instancia;
 
-        private string cadenaConexion = "TU_CADENA_CONEXION_SUPABASE_NPGSQL";
-
         public List<InformeEstado> ListarInformes()
         {
             List<InformeEstado> lista = new List<InformeEstado>();
 
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT idinformeestado, idmoduloturno, fechainforme, condicioncampo,
+                string sql = @"SELECT informeestadoid, idmoduloturno, fechainforme, condicioncampo,
                                       observaciones, estadoinforme, activo
                                FROM informeestado
-                               ORDER BY idinformeestado DESC;";
+                               ORDER BY informeestadoid DESC;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
@@ -35,7 +33,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
                         {
                             lista.Add(new InformeEstado
                             {
-                                idInformeEstado = dr["idinformeestado"] != DBNull.Value ? Convert.ToInt32(dr["idinformeestado"]) : 0,
+                                idInformeEstado = dr["informeestadoid"] != DBNull.Value ? Convert.ToInt32(dr["informeestadoid"]) : 0,
                                 idModuloTurno = dr["idmoduloturno"] != DBNull.Value ? Convert.ToInt32(dr["idmoduloturno"]) : 0,
                                 fechaInforme = dr["fechainforme"] != DBNull.Value ? Convert.ToDateTime(dr["fechainforme"]) : DateTime.Now,
                                 condicionCampo = dr["condicioncampo"]?.ToString() ?? string.Empty,
@@ -53,7 +51,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
         public bool InsertarInforme(InformeEstado obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO informeestado
                                (idmoduloturno, fechainforme, condicioncampo, observaciones, estadoinforme, activo)
@@ -62,7 +60,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idmoduloturno", obj.idModuloTurno);
+                    cmd.Parameters.AddWithValue("@idmoduloturno", obj.idModuloTurno.ToString());
                     cmd.Parameters.AddWithValue("@fechainforme", obj.fechaInforme);
                     cmd.Parameters.AddWithValue("@condicioncampo", (object)obj.condicionCampo ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@observaciones", (object)obj.observaciones ?? DBNull.Value);

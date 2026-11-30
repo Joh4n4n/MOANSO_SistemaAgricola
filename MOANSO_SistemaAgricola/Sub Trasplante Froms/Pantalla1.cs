@@ -3,6 +3,7 @@ using CapaLogica.Sub_Trasplante_Logica;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
@@ -10,6 +11,8 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
 {
     public partial class Pantalla1 : Form
     {
+        private bool _cargandoDatos;
+        private bool _actualizandoOrdenes;
         private class Item
         {
             public int Id { get; set; }
@@ -23,42 +26,78 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
         }
 
         // Se ejecuta al abrir la pantalla
-        private void Pantalla1_Load(object sender, EventArgs e)
+        private async void Pantalla1_Load(object sender, EventArgs e)
         {
-            CargarDatos();
+            await CargarDatosAsync();
         }
 
-        private void CargarDatos()
+        private async Task CargarDatosAsync()
         {
+            if (_cargandoDatos)
+                return;
+
+            _cargandoDatos = true;
+            UseWaitCursor = true;
             try
             {
-                CargarOrdenes();
-                CargarTrabajadores();
-                CargarMaquinas();
+                Task<List<KeyValuePair<int, string>>> ordenesTask = Task.Run(
+                    () => RegistrodeAsignacionLogica.Instancia.ListarOrdenesTrasplante());
+                Task<List<MantenerTrabajadores>> trabajadoresTask = Task.Run(
+                    () => RegistrodeAsignacionLogica.Instancia.ListarTrabajadoresDisponibles());
+                Task<List<KeyValuePair<int, string>>> maquinasTask = Task.Run(
+                    () => RegistrodeAsignacionLogica.Instancia.ListarMaquinasDisponibles());
+
+                await Task.WhenAll(ordenesTask, trabajadoresTask, maquinasTask);
+                if (IsDisposed)
+                    return;
+
+                CargarOrdenes(ordenesTask.Result);
+                CargarTrabajadores(trabajadoresTask.Result);
+                CargarMaquinas(maquinasTask.Result);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al cargar datos: " + ex.Message);
+                if (IsDisposed)
+                    return;
+
+                Exception causa = ex.GetBaseException();
+                MessageBox.Show(
+                    "No se pudieron cargar los datos de Supabase. La pantalla sigue disponible; compruebe la conexión e intente actualizar.\n\n" + causa.Message,
+                    "Error de conexión",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _cargandoDatos = false;
+                if (!IsDisposed)
+                    UseWaitCursor = false;
             }
         }
 
-        private void CargarOrdenes()
+        private void CargarOrdenes(List<KeyValuePair<int, string>> ordenes)
         {
-            var ordenes = RegistrodeAsignacionLogica.Instancia.ListarOrdenesTrasplante()
+            var items = ordenes
                 .Select(o => new Item { Id = o.Key, Texto = o.Value })
                 .ToList();
 
-            cboOrden.DataSource = ordenes;
-            cboOrden.DisplayMember = "Texto";
-            cboOrden.ValueMember = "Id";
-            cboOrden.SelectedIndex = -1;
+            _actualizandoOrdenes = true;
+            try
+            {
+                cboOrden.DataSource = items;
+                cboOrden.DisplayMember = "Texto";
+                cboOrden.ValueMember = "Id";
+                cboOrden.SelectedIndex = -1;
+            }
+            finally
+            {
+                _actualizandoOrdenes = false;
+            }
         }
-
-        private void CargarTrabajadores()
+        private void CargarTrabajadores(List<MantenerTrabajadores> trabajadores)
         {
             clbTrabajadores.Items.Clear();
-
-            foreach (var t in RegistrodeAsignacionLogica.Instancia.ListarTrabajadoresDisponibles())
+            foreach (var t in trabajadores)
             {
                 clbTrabajadores.Items.Add(new Item
                 {
@@ -68,17 +107,12 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             }
         }
 
-        private void CargarMaquinas()
+        private void CargarMaquinas(List<KeyValuePair<int, string>> maquinas)
         {
             clbMaquinas.Items.Clear();
-
-            foreach (var m in RegistrodeAsignacionLogica.Instancia.ListarMaquinasDisponibles())
-            {
+            foreach (var m in maquinas)
                 clbMaquinas.Items.Add(new Item { Id = m.Key, Texto = m.Value });
-            }
         }
-
-
         // Evento opcional: muestra cuántos trabajadores llevas marcados
         private void checkedListBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -137,20 +171,36 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             }
         }
 
-        private void cboOrden_SelectedIndexChanged(object sender, EventArgs e)
+        private async void cboOrden_SelectedIndexChanged(object sender, EventArgs e)
         {
-            Item orden = cboOrden.SelectedItem as Item;
+            if (_actualizandoOrdenes)
+                return;
 
+            Item orden = cboOrden.SelectedItem as Item;
             if (orden == null)
             {
                 BoxZona1.Text = "";
                 return;
             }
 
-            BoxZona1.Text = RegistrodeAsignacionLogica.Instancia
-                .ObtenerZonaOrden(orden.Id);
+            int idSeleccionado = orden.Id;
+            BoxZona1.Text = "Consultando módulo…";
+            try
+            {
+                string zona = await Task.Run(() => RegistrodeAsignacionLogica.Instancia.ObtenerZonaOrden(idSeleccionado));
+                Item actual = cboOrden.SelectedItem as Item;
+                if (!IsDisposed && actual != null && actual.Id == idSeleccionado)
+                    BoxZona1.Text = zona;
+            }
+            catch (Exception ex)
+            {
+                if (!IsDisposed)
+                {
+                    BoxZona1.Text = "No disponible";
+                    MessageBox.Show("No se pudo consultar el módulo en Supabase. La interfaz sigue respondiendo.\n\n" + ex.GetBaseException().Message, "Error de conexión", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
         }
-
         private void IrA(Form destino)
         {
             destino.Show();
@@ -172,9 +222,9 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
             IrA(new Pantalla2());
         }
 
-        private void buttonOrdeTras1_Click(object sender, EventArgs e)
+        private async void buttonOrdeTras1_Click(object sender, EventArgs e)
         {
-            CargarDatos();
+            await CargarDatosAsync();
         }
     }
 }

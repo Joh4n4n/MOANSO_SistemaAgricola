@@ -26,7 +26,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
 
             const string sql = @"
                 SELECT DISTINCT tipoincidencia
-                FROM incidenciatrasplante
+                FROM registincidencia
                 WHERE activo = 'Activo'
                   AND tipoincidencia IS NOT NULL
                   AND TRIM(tipoincidencia) <> ''
@@ -69,7 +69,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
 
             string sql = @"
                 SELECT
-                    idincidencia,
+                    registincidenciaid AS idincidencia,
                     idtrasplante,
                     idtrabajador,
                     fechaincidencia,
@@ -78,7 +78,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                     gravedad,
                     estado,
                     activo
-                FROM incidenciatrasplante
+                FROM registincidencia
                 WHERE activo = 'Activo'";
 
             if (idTrasplante.HasValue)
@@ -95,7 +95,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
             {
                 if (idTrasplante.HasValue)
                 {
-                    cmd.Parameters.AddWithValue("@idtrasplante", idTrasplante.Value);
+                    cmd.Parameters.AddWithValue("@idtrasplante", idTrasplante.Value.ToString());
                 }
 
                 cn.Open();
@@ -141,7 +141,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 throw new ArgumentException("Debe seleccionar un trasplante válido.");
 
             const string sql = @"
-                INSERT INTO incidenciatrasplante
+                INSERT INTO registincidencia
                 (
                     idtrasplante,
                     idtrabajador,
@@ -163,7 +163,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                     @estado,
                     @activo
                 )
-                RETURNING idincidencia, fechaincidencia, estado;";
+                RETURNING registincidenciaid, fechaincidencia, estado;";
 
             DateTime fecha = incidencia.fechaIncidencia == default(DateTime)
                 ? DateTime.Now
@@ -172,10 +172,10 @@ namespace CapaDatos.Sub_Trasplante_Datos
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idtrasplante", incidencia.idTrasplante);
+                cmd.Parameters.AddWithValue("@idtrasplante", incidencia.idTrasplante.ToString());
                 cmd.Parameters.AddWithValue("@idtrabajador",
                     incidencia.idTrabajador.HasValue
-                        ? (object)incidencia.idTrabajador.Value
+                        ? (object)incidencia.idTrabajador.Value.ToString().ToString()
                         : DBNull.Value);
                 cmd.Parameters.AddWithValue("@fechaincidencia", fecha);
                 cmd.Parameters.AddWithValue("@tipoincidencia",
@@ -210,15 +210,15 @@ namespace CapaDatos.Sub_Trasplante_Datos
         public bool EnviarIncidenciaMantenimiento(int idIncidencia)
         {
             const string sql = @"
-                UPDATE incidenciatrasplante
+                UPDATE registincidencia
                 SET estado = 'Enviada a mantenimiento'
-                WHERE idincidencia = @idincidencia
+                WHERE registincidenciaid = @idincidencia
                   AND activo = 'Activo';";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idincidencia", idIncidencia);
+                cmd.Parameters.AddWithValue("@idincidencia", idIncidencia.ToString());
                 cn.Open();
                 return cmd.ExecuteNonQuery() > 0;
             }

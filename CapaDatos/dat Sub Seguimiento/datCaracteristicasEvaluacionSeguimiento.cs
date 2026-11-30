@@ -21,9 +21,9 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             List<CaracteristicasEvaluacion> lista = new List<CaracteristicasEvaluacion>();
             const string sql = @"
-                SELECT idcaracteristicaevaluacion, descripcion
+                SELECT caracteristicasevaluacionid AS idcaracteristicaevaluacion, descripcion
                 FROM caracteristicasevaluacion
-                ORDER BY idcaracteristicaevaluacion;";
+                ORDER BY caracteristicasevaluacionid;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))

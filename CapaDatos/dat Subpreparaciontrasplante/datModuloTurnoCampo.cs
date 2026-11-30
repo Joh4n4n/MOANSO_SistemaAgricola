@@ -13,17 +13,15 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
         private static readonly datModuloTurnoCampo _instancia = new datModuloTurnoCampo();
         public static datModuloTurnoCampo Instancia => _instancia;
 
-        private string cadenaConexion = "TU_CADENA_CONEXION_SUPABASE_NPGSQL";
-
         public List<ModuloTurnoCampo> ListarModulosTurno()
         {
             List<ModuloTurnoCampo> lista = new List<ModuloTurnoCampo>();
 
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT idmoduloturno, idmodulo, turno, fechaturno, estadomodulo, activo
+                string sql = @"SELECT moduloturnocampoid, idmodulo, turno, fechaturno, estadomodulo, activo
                                FROM moduloturnocampo
-                               ORDER BY idmoduloturno DESC;";
+                               ORDER BY moduloturnocampoid DESC;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
@@ -34,7 +32,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
                         {
                             lista.Add(new ModuloTurnoCampo
                             {
-                                idModuloTurno = dr["idmoduloturno"] != DBNull.Value ? Convert.ToInt32(dr["idmoduloturno"]) : 0,
+                                idModuloTurno = dr["moduloturnocampoid"] != DBNull.Value ? Convert.ToInt32(dr["moduloturnocampoid"]) : 0,
                                 idModulo = dr["idmodulo"] != DBNull.Value ? Convert.ToInt32(dr["idmodulo"]) : 0,
                                 turno = dr["turno"]?.ToString() ?? string.Empty,
                                 fechaTurno = dr["fechaturno"] != DBNull.Value ? Convert.ToDateTime(dr["fechaturno"]) : DateTime.Now,
@@ -51,7 +49,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
         public bool InsertarModuloTurno(ModuloTurnoCampo obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO moduloturnocampo
                                (idmodulo, turno, fechaturno, estadomodulo, activo)
@@ -60,7 +58,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idmodulo", obj.idModulo);
+                    cmd.Parameters.AddWithValue("@idmodulo", obj.idModulo.ToString());
                     cmd.Parameters.AddWithValue("@turno", (object)obj.turno ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@fechaturno", obj.fechaTurno);
                     cmd.Parameters.AddWithValue("@estadomodulo", (object)obj.estadoModulo ?? "Disponible");
@@ -74,7 +72,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
         public bool EditarModuloTurno(ModuloTurnoCampo obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE moduloturnocampo
                                SET idmodulo = @idmodulo,
@@ -82,12 +80,12 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
                                    fechaturno = @fechaturno,
                                    estadomodulo = @estadomodulo,
                                    activo = @activo
-                               WHERE idmoduloturno = @idmoduloturno;";
+                               WHERE moduloturnocampoid = @moduloturnocampoid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idmoduloturno", obj.idModuloTurno);
-                    cmd.Parameters.AddWithValue("@idmodulo", obj.idModulo);
+                    cmd.Parameters.AddWithValue("@moduloturnocampoid", obj.idModuloTurno.ToString());
+                    cmd.Parameters.AddWithValue("@idmodulo", obj.idModulo.ToString());
                     cmd.Parameters.AddWithValue("@turno", (object)obj.turno ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@fechaturno", obj.fechaTurno);
                     cmd.Parameters.AddWithValue("@estadomodulo", (object)obj.estadoModulo ?? "Disponible");
@@ -101,15 +99,15 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
         public bool InhabilitarModuloTurno(int idModuloTurno)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE moduloturnocampo
                                SET activo = 'Inactivo'
-                               WHERE idmoduloturno = @idmoduloturno;";
+                               WHERE moduloturnocampoid = @moduloturnocampoid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idmoduloturno", idModuloTurno);
+                    cmd.Parameters.AddWithValue("@moduloturnocampoid", idModuloTurno.ToString());
 
                     cn.Open();
                     return cmd.ExecuteNonQuery() > 0;

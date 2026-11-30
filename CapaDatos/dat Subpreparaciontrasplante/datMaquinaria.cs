@@ -13,18 +13,16 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
         private static readonly datMaquinaria _instancia = new datMaquinaria();
         public static datMaquinaria Instancia => _instancia;
 
-        private string cadenaConexion = "TU_CADENA_CONEXION_SUPABASE_NPGSQL";
-
         public List<Maquinaria> ListarMaquinarias()
         {
             List<Maquinaria> lista = new List<Maquinaria>();
 
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT idmaquinaria, codigomaquinaria, nombremaquinaria, tipomaquinaria,
+                string sql = @"SELECT maquinariaid, codigomaquinaria, nombremaquinaria, tipomaquinaria,
                                       disponibilidad, activo
                                FROM maquinaria
-                               ORDER BY idmaquinaria DESC;";
+                               ORDER BY maquinariaid DESC;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
@@ -35,7 +33,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
                         {
                             lista.Add(new Maquinaria
                             {
-                                idMaquinaria = dr["idmaquinaria"] != DBNull.Value ? Convert.ToInt32(dr["idmaquinaria"]) : 0,
+                                idMaquinaria = dr["maquinariaid"] != DBNull.Value ? Convert.ToInt32(dr["maquinariaid"]) : 0,
                                 codigoMaquinaria = dr["codigomaquinaria"]?.ToString() ?? string.Empty,
                                 nombreMaquinaria = dr["nombremaquinaria"]?.ToString() ?? string.Empty,
                                 tipoMaquinaria = dr["tipomaquinaria"]?.ToString() ?? string.Empty,
@@ -52,7 +50,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
         public bool InsertarMaquinaria(Maquinaria obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO maquinaria
                                (codigomaquinaria, nombremaquinaria, tipomaquinaria, disponibilidad, activo)
@@ -75,7 +73,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
         public bool EditarMaquinaria(Maquinaria obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE maquinaria
                                SET codigomaquinaria = @codigomaquinaria,
@@ -83,11 +81,11 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
                                    tipomaquinaria = @tipomaquinaria,
                                    disponibilidad = @disponibilidad,
                                    activo = @activo
-                               WHERE idmaquinaria = @idmaquinaria;";
+                               WHERE maquinariaid = @maquinariaid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idmaquinaria", obj.idMaquinaria);
+                    cmd.Parameters.AddWithValue("@maquinariaid", obj.idMaquinaria.ToString());
                     cmd.Parameters.AddWithValue("@codigomaquinaria", (object)obj.codigoMaquinaria ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@nombremaquinaria", (object)obj.nombreMaquinaria ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@tipomaquinaria", (object)obj.tipoMaquinaria ?? DBNull.Value);
@@ -102,15 +100,15 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
         public bool InhabilitarMaquinaria(int idMaquinaria)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE maquinaria
                                SET activo = 'Inactivo'
-                               WHERE idmaquinaria = @idmaquinaria;";
+                               WHERE maquinariaid = @maquinariaid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idmaquinaria", idMaquinaria);
+                    cmd.Parameters.AddWithValue("@maquinariaid", idMaquinaria.ToString());
 
                     cn.Open();
                     return cmd.ExecuteNonQuery() > 0;

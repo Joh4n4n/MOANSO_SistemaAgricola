@@ -21,7 +21,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
 
             const string sql = @"
                 SELECT
-                    idtrasplante,
+                    registtrasplanteid AS idtrasplante,
                     codigotrasplante,
                     idmodulo,
                     fechatrasplante,
@@ -29,7 +29,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                     observaciones,
                     estado,
                     activo
-                FROM trasplante
+                FROM registtrasplante
                 WHERE activo = 'Activo'
                 ORDER BY idtrasplante DESC;";
 
@@ -72,7 +72,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
         {
             const string sql = @"
                 SELECT
-                    idtrasplante,
+                    registtrasplanteid AS idtrasplante,
                     codigotrasplante,
                     idmodulo,
                     fechatrasplante,
@@ -80,13 +80,13 @@ namespace CapaDatos.Sub_Trasplante_Datos
                     observaciones,
                     estado,
                     activo
-                FROM trasplante
-                WHERE idtrasplante = @idtrasplante;";
+                FROM registtrasplante
+                WHERE registtrasplanteid = @idtrasplante;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idtrasplante", idTrasplante);
+                cmd.Parameters.AddWithValue("@idtrasplante", idTrasplante.ToString());
                 cn.Open();
 
                 using (NpgsqlDataReader dr = cmd.ExecuteReader())
@@ -131,7 +131,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 throw new ArgumentException("La cantidad de plantas debe ser mayor que cero.");
 
             const string sql = @"
-                INSERT INTO trasplante
+                INSERT INTO registtrasplante
                 (
                     codigotrasplante,
                     idmodulo,
@@ -151,7 +151,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                     @estado,
                     @activo
                 )
-                RETURNING idtrasplante;";
+                RETURNING registtrasplanteid;";
 
             DateTime fecha = trasplante.fechaTrasplante == default(DateTime)
                 ? DateTime.Now
@@ -162,7 +162,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
             {
                 cmd.Parameters.AddWithValue("@codigotrasplante",
                     (object)trasplante.codigoTrasplante ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("@idmodulo", trasplante.idModulo);
+                cmd.Parameters.AddWithValue("@idmodulo", trasplante.idModulo.ToString());
                 cmd.Parameters.AddWithValue("@fechatrasplante", fecha);
                 cmd.Parameters.AddWithValue("@cantidadplantas", trasplante.cantidadPlantas);
                 cmd.Parameters.AddWithValue("@observaciones",
@@ -188,15 +188,15 @@ namespace CapaDatos.Sub_Trasplante_Datos
         public bool RegistrarFinalizacion(int idTrasplante)
         {
             const string sql = @"
-                UPDATE trasplante
+                UPDATE registtrasplante
                 SET estado = 'Finalizado'
-                WHERE idtrasplante = @idtrasplante
+                WHERE registtrasplanteid = @idtrasplante
                   AND activo = 'Activo';";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idtrasplante", idTrasplante);
+                cmd.Parameters.AddWithValue("@idtrasplante", idTrasplante.ToString());
                 cn.Open();
                 return cmd.ExecuteNonQuery() > 0;
             }

@@ -13,18 +13,16 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
         private static readonly datSolicitudRecurso _instancia = new datSolicitudRecurso();
         public static datSolicitudRecurso Instancia => _instancia;
 
-        private string cadenaConexion = "TU_CADENA_CONEXION_SUPABASE_NPGSQL";
-
         public List<SolicitudRecurso> ListarSolicitudes()
         {
             List<SolicitudRecurso> lista = new List<SolicitudRecurso>();
 
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT idsolicitud, codigosolicitud, fechasolicitud, prioridad,
+                string sql = @"SELECT solicitudrecursoid, codigosolicitud, fechasolicitud, prioridad,
                                       estadosolicitud, observaciones, activo
                                FROM solicitudrecurso
-                               ORDER BY idsolicitud DESC;";
+                               ORDER BY solicitudrecursoid DESC;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
@@ -35,7 +33,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
                         {
                             lista.Add(new SolicitudRecurso
                             {
-                                idSolicitud = dr["idsolicitud"] != DBNull.Value ? Convert.ToInt32(dr["idsolicitud"]) : 0,
+                                idSolicitud = dr["solicitudrecursoid"] != DBNull.Value ? Convert.ToInt32(dr["solicitudrecursoid"]) : 0,
                                 codigoSolicitud = dr["codigosolicitud"]?.ToString() ?? string.Empty,
                                 fechaSolicitud = dr["fechasolicitud"] != DBNull.Value ? Convert.ToDateTime(dr["fechasolicitud"]) : DateTime.Now,
                                 prioridad = dr["prioridad"]?.ToString() ?? "Media",
@@ -53,7 +51,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
         public bool InsertarSolicitud(SolicitudRecurso obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO solicitudrecurso
                                (codigosolicitud, fechasolicitud, prioridad, estadosolicitud, observaciones, activo)

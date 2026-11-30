@@ -25,7 +25,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 throw new ArgumentNullException(nameof(consulta));
 
             const string sql = @"
-                INSERT INTO consultaincidenciatrasplante
+                INSERT INTO registrarconsuldeincidencia
                 (
                     idincidencia,
                     fechaconsulta,
@@ -43,7 +43,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                     @estado,
                     @activo
                 )
-                RETURNING idconsulta, fechaconsulta;";
+                RETURNING registrarconsuldeincidenciaid, fechaconsulta;";
 
             DateTime fecha = consulta.fechaConsulta == default(DateTime)
                 ? DateTime.Now
@@ -52,7 +52,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idincidencia", consulta.idIncidencia);
+                cmd.Parameters.AddWithValue("@idincidencia", consulta.idIncidencia.ToString());
                 cmd.Parameters.AddWithValue("@fechaconsulta", fecha);
                 cmd.Parameters.AddWithValue("@resultado",
                     (object)consulta.resultado ?? DBNull.Value);
@@ -87,16 +87,16 @@ namespace CapaDatos.Sub_Trasplante_Datos
 
             const string sql = @"
                 SELECT
-                    idconsulta,
+                    registrarconsuldeincidenciaid AS idconsulta,
                     idincidencia,
                     fechaconsulta,
                     resultado,
                     detalle,
                     estado,
                     activo
-                FROM consultaincidenciatrasplante
+                FROM registrarconsuldeincidencia
                 WHERE activo = 'Activo'
-                ORDER BY fechaconsulta DESC, idconsulta DESC;";
+                ORDER BY fechaconsulta DESC, registrarconsuldeincidenciaid DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -138,22 +138,22 @@ namespace CapaDatos.Sub_Trasplante_Datos
 
             const string sql = @"
                 SELECT
-                    idconsulta,
+                    registrarconsuldeincidenciaid AS idconsulta,
                     idincidencia,
                     fechaconsulta,
                     resultado,
                     detalle,
                     estado,
                     activo
-                FROM consultaincidenciatrasplante
+                FROM registrarconsuldeincidencia
                 WHERE idincidencia = @idincidencia
                   AND activo = 'Activo'
-                ORDER BY fechaconsulta DESC, idconsulta DESC;";
+                ORDER BY fechaconsulta DESC, registrarconsuldeincidenciaid DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idincidencia", idIncidencia);
+                cmd.Parameters.AddWithValue("@idincidencia", idIncidencia.ToString());
 
                 cn.Open();
 

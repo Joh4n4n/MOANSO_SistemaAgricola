@@ -22,9 +22,9 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             List<EntProgramacionSemanal> lista = new List<EntProgramacionSemanal>();
             const string sql = @"
-            SELECT idprogramacion, fechaevaluacion, idmodulo, estado
-            FROM programacion
-            ORDER BY idprogramacion;";
+            SELECT entprogramacionsemanalid AS idprogramacion, fechaevaluacion, idmodulo, estado
+            FROM entprogramacionsemanal
+            ORDER BY entprogramacionsemanalid;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -52,14 +52,14 @@ namespace CapaDatos.dat_Sub_Seguimiento
         public bool InsertarProgramacion(EntProgramacionSemanal prog)
         {
             const string sql = @"
-            INSERT INTO programacion (fechaevaluacion, idmodulo, estado)
+            INSERT INTO entprogramacionsemanal (fechaevaluacion, idmodulo, estado)
             VALUES (@fechaevaluacion, @idModulo, @estado);";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
                 cmd.Parameters.AddWithValue("@fechaevaluacion", prog.fechaevaluacion);;
-                cmd.Parameters.AddWithValue("@idModulo", prog.IdModulo);
+                cmd.Parameters.AddWithValue("@idModulo", prog.IdModulo.ToString());
                 cmd.Parameters.AddWithValue("@estado", (object)prog.estado ?? DBNull.Value);
 
                 cn.Open();

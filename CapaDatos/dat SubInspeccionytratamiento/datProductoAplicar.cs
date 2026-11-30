@@ -13,18 +13,16 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
         private static readonly datProductoAplicar _instancia = new datProductoAplicar();
         public static datProductoAplicar Instancia => _instancia;
 
-        private string cadenaConexion = "TU_CADENA_CONEXION_SUPABASE_NPGSQL";
-
         public List<ProductoAplicar> ListarProductos()
         {
             List<ProductoAplicar> lista = new List<ProductoAplicar>();
 
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT idproducto, codigoproducto, nombreproducto, principioactivo,
+                string sql = @"SELECT productoaplicarid, codigoproducto, nombreproducto, principioactivo,
                                       unidadmedida, stockdisponible, activo
                                FROM productoaplicar
-                               ORDER BY idproducto DESC;";
+                               ORDER BY productoaplicarid DESC;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
@@ -35,7 +33,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
                         {
                             lista.Add(new ProductoAplicar
                             {
-                                idProducto = dr["idproducto"] != DBNull.Value ? Convert.ToInt32(dr["idproducto"]) : 0,
+                                idProducto = dr["productoaplicarid"] != DBNull.Value ? Convert.ToInt32(dr["productoaplicarid"]) : 0,
                                 codigoProducto = dr["codigoproducto"]?.ToString() ?? string.Empty,
                                 nombreProducto = dr["nombreproducto"]?.ToString() ?? string.Empty,
                                 principioActivo = dr["principioactivo"]?.ToString() ?? string.Empty,
@@ -53,7 +51,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool InsertarProducto(ProductoAplicar obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO productoaplicar
                                (codigoproducto, nombreproducto, principioactivo, unidadmedida, stockdisponible, activo)
@@ -77,7 +75,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool EditarProducto(ProductoAplicar obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE productoaplicar
                                SET codigoproducto = @codigoproducto,
@@ -86,11 +84,11 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
                                    unidadmedida = @unidadmedida,
                                    stockdisponible = @stockdisponible,
                                    activo = @activo
-                               WHERE idproducto = @idproducto;";
+                               WHERE productoaplicarid = @productoaplicarid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idproducto", obj.idProducto);
+                    cmd.Parameters.AddWithValue("@productoaplicarid", obj.idProducto.ToString());
                     cmd.Parameters.AddWithValue("@codigoproducto", (object)obj.codigoProducto ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@nombreproducto", (object)obj.nombreProducto ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@principioactivo", (object)obj.principioActivo ?? DBNull.Value);
@@ -106,15 +104,15 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool InhabilitarProducto(int idProducto)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE productoaplicar
                                SET activo = 'Inactivo'
-                               WHERE idproducto = @idproducto;";
+                               WHERE productoaplicarid = @productoaplicarid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idproducto", idProducto);
+                    cmd.Parameters.AddWithValue("@productoaplicarid", idProducto.ToString());
 
                     cn.Open();
                     return cmd.ExecuteNonQuery() > 0;

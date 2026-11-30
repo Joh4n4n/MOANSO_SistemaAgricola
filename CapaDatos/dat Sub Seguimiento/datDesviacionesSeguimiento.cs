@@ -21,9 +21,9 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             List<Desviacion> lista = new List<Desviacion>();
             const string sql = @"
-                SELECT iddesviacion, idtipoincidencia,idevaluacion, fecha, descripcion
+                SELECT desviacionid AS iddesviacion, idtipoincidencia, COALESCE(enteevaluacionmoduloid, idevaluacion) AS idevaluacion, fecregistro AS fecha, descripcion
                 FROM desviacion
-                ORDER BY fecha DESC, iddesviacion DESC;";
+                ORDER BY fecregistro DESC, desviacionid DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -52,15 +52,15 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             List<Desviacion> lista = new List<Desviacion>();
             const string sql = @"
-                SELECT iddesviacion, idtipoincidencia,idevaluacion, fecha, descripcion
+                SELECT desviacionid AS iddesviacion, idtipoincidencia, COALESCE(enteevaluacionmoduloid, idevaluacion) AS idevaluacion, fecregistro AS fecha, descripcion
                 FROM desviacion
                 WHERE idtipoincidencia = @idTipoIncidencia
-                ORDER BY fecha DESC, iddesviacion DESC;";
+                ORDER BY fecregistro DESC, desviacionid DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idTipoIncidencia", idTipoIncidencia);
+                cmd.Parameters.AddWithValue("@idTipoIncidencia", idTipoIncidencia.ToString());
 
                 cn.Open();
                 using (NpgsqlDataReader dr = cmd.ExecuteReader())
@@ -85,14 +85,14 @@ namespace CapaDatos.dat_Sub_Seguimiento
         public bool InsertarDesviacion(Desviacion desv)
         {
             const string sql = @"
-                INSERT INTO desviacion (idtipoincidencia,idevaluacion, fecha, descripcion)
-                VALUES (@idTipoIncidencia,@idevaluacion, @fecha, @descripcion);";
+                INSERT INTO desviacion (idtipoincidencia, idevaluacion, fecregistro, descripcion, enteevaluacionmoduloid)
+                VALUES (@idTipoIncidencia, @idevaluacion, @fecha, @descripcion, @idevaluacion);";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idTipoIncidencia", desv.IdTipoIncidencia);
-                cmd.Parameters.AddWithValue("@idevaluacion", desv.IdEvaluacion);
+                cmd.Parameters.AddWithValue("@idTipoIncidencia", desv.IdTipoIncidencia.ToString());
+                cmd.Parameters.AddWithValue("@idevaluacion", desv.IdEvaluacion.ToString());
                 cmd.Parameters.AddWithValue("@fecha", desv.fecRegistro);
                 cmd.Parameters.AddWithValue("@descripcion", (object)desv.Descripcion ?? DBNull.Value);
 

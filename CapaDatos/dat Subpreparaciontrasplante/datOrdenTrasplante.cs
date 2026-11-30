@@ -13,18 +13,16 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
         private static readonly datOrdenTrasplante _instancia = new datOrdenTrasplante();
         public static datOrdenTrasplante Instancia => _instancia;
 
-        private string cadenaConexion = "TU_CADENA_CONEXION_SUPABASE_NPGSQL";
-
         public List<OrdenTrasplante> ListarOrdenes()
         {
             List<OrdenTrasplante> lista = new List<OrdenTrasplante>();
 
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT idordentrasplante, idsolicitud, idinformeestado, codigoorden,
+                string sql = @"SELECT ordentrasplanteid, idsolicitud, informeestadoid, codigoorden,
                                       fechaemision, observaciones, estadoorden, activo
                                FROM ordentrasplante
-                               ORDER BY idordentrasplante DESC;";
+                               ORDER BY ordentrasplanteid DESC;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
@@ -35,9 +33,9 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
                         {
                             lista.Add(new OrdenTrasplante
                             {
-                                idOrdenTrasplante = dr["idordentrasplante"] != DBNull.Value ? Convert.ToInt32(dr["idordentrasplante"]) : 0,
+                                idOrdenTrasplante = dr["ordentrasplanteid"] != DBNull.Value ? Convert.ToInt32(dr["ordentrasplanteid"]) : 0,
                                 idSolicitud = dr["idsolicitud"] != DBNull.Value ? Convert.ToInt32(dr["idsolicitud"]) : 0,
-                                idInformeEstado = dr["idinformeestado"] != DBNull.Value ? Convert.ToInt32(dr["idinformeestado"]) : 0,
+                                idInformeEstado = dr["informeestadoid"] != DBNull.Value ? Convert.ToInt32(dr["informeestadoid"]) : 0,
                                 codigoOrden = dr["codigoorden"]?.ToString() ?? string.Empty,
                                 fechaEmision = dr["fechaemision"] != DBNull.Value ? Convert.ToDateTime(dr["fechaemision"]) : DateTime.Now,
                                 observaciones = dr["observaciones"]?.ToString() ?? string.Empty,
@@ -54,17 +52,17 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
         public bool InsertarOrden(OrdenTrasplante obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO ordentrasplante
-                               (idsolicitud, idinformeestado, codigoorden, fechaemision, observaciones, estadoorden, activo)
+                               (idsolicitud, informeestadoid, codigoorden, fechaemision, observaciones, estadoorden, activo)
                                VALUES
-                               (@idsolicitud, @idinformeestado, @codigoorden, @fechaemision, @observaciones, @estadoorden, @activo);";
+                               (@idsolicitud, @informeestadoid, @codigoorden, @fechaemision, @observaciones, @estadoorden, @activo);";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idsolicitud", obj.idSolicitud);
-                    cmd.Parameters.AddWithValue("@idinformeestado", obj.idInformeEstado);
+                    cmd.Parameters.AddWithValue("@idsolicitud", obj.idSolicitud.ToString());
+                    cmd.Parameters.AddWithValue("@informeestadoid", obj.idInformeEstado.ToString());
                     cmd.Parameters.AddWithValue("@codigoorden", (object)obj.codigoOrden ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@fechaemision", obj.fechaEmision);
                     cmd.Parameters.AddWithValue("@observaciones", (object)obj.observaciones ?? DBNull.Value);

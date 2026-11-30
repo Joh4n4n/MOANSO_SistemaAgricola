@@ -13,18 +13,16 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
         private static readonly datTratamiento _instancia = new datTratamiento();
         public static datTratamiento Instancia => _instancia;
 
-        private string cadenaConexion = "TU_CADENA_CONEXION_SUPABASE_NPGSQL";
-
         public List<Tratamiento> ListarTratamientos()
         {
             List<Tratamiento> lista = new List<Tratamiento>();
 
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT idtratamiento, idmodulo, iddesviacion, fecharegistro,
+                string sql = @"SELECT tratamientoid, idmodulo, iddesviacion, fecharegistro,
                                       diagnosticogeneral, estadoverificacion, activo
                                FROM tratamiento
-                               ORDER BY idtratamiento DESC;";
+                               ORDER BY tratamientoid DESC;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
@@ -35,7 +33,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
                         {
                             lista.Add(new Tratamiento
                             {
-                                idTratamiento = dr["idtratamiento"] != DBNull.Value ? Convert.ToInt32(dr["idtratamiento"]) : 0,
+                                idTratamiento = dr["tratamientoid"] != DBNull.Value ? Convert.ToInt32(dr["tratamientoid"]) : 0,
                                 idModulo = dr["idmodulo"] != DBNull.Value ? Convert.ToInt32(dr["idmodulo"]) : 0,
                                 idDesviacion = dr["iddesviacion"] != DBNull.Value ? Convert.ToInt32(dr["iddesviacion"]) : 0,
                                 fechaRegistro = dr["fecharegistro"] != DBNull.Value ? Convert.ToDateTime(dr["fecharegistro"]) : DateTime.Now,
@@ -53,7 +51,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool InsertarTratamiento(Tratamiento obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO tratamiento
                                (idmodulo, iddesviacion, fecharegistro, diagnosticogeneral, estadoverificacion, activo)
@@ -62,8 +60,8 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idmodulo", obj.idModulo);
-                    cmd.Parameters.AddWithValue("@iddesviacion", obj.idDesviacion);
+                    cmd.Parameters.AddWithValue("@idmodulo", obj.idModulo.ToString());
+                    cmd.Parameters.AddWithValue("@iddesviacion", obj.idDesviacion.ToString());
                     cmd.Parameters.AddWithValue("@fecharegistro", obj.fechaRegistro);
                     cmd.Parameters.AddWithValue("@diagnosticogeneral", (object)obj.diagnosticoGeneral ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@estadoverificacion", (object)obj.estadoverificacion ?? "Pendiente");
@@ -77,16 +75,16 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool ActualizarEstadoVerificacion(int idTratamiento, string estadoVerificacion)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE tratamiento
                                SET estadoverificacion = @estadoverificacion
-                               WHERE idtratamiento = @idtratamiento;";
+                               WHERE tratamientoid = @tratamientoid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
                     cmd.Parameters.AddWithValue("@estadoverificacion", estadoVerificacion);
-                    cmd.Parameters.AddWithValue("@idtratamiento", idTratamiento);
+                    cmd.Parameters.AddWithValue("@tratamientoid", idTratamiento.ToString());
 
                     cn.Open();
                     return cmd.ExecuteNonQuery() > 0;

@@ -22,9 +22,9 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             List<Planta> lista = new List<Planta>();
             const string sql = @"
-                SELECT idplanta, codigo, nombrecomun, variedad, estado
+                SELECT plantaid AS idplanta, codigoplanta AS codigo, nombrecomun, variedad, activo AS estado
                 FROM planta
-                ORDER BY idplanta DESC;";
+                ORDER BY plantaid DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -53,10 +53,10 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             List<Planta> lista = new List<Planta>();
             const string sql = @"
-                SELECT idplanta, codigo, nombrecomun, variedad, estado
+                SELECT plantaid AS idplanta, codigoplanta AS codigo, nombrecomun, variedad, activo AS estado
                 FROM planta
-                WHERE codigo ILIKE @codigo
-                ORDER BY idplanta DESC;";
+                WHERE codigoplanta ILIKE @codigo
+                ORDER BY plantaid DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -86,7 +86,7 @@ namespace CapaDatos.dat_Sub_Seguimiento
         public bool InsertarPlanta(Planta pl)
         {
             const string sql = @"
-                INSERT INTO planta (codigo, nombrecomun, variedad, estado)
+                INSERT INTO planta (codigoplanta, nombrecomun, variedad, activo)
                 VALUES (@codigo, @nombreComun, @variedad, @estado);";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
@@ -106,16 +106,16 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             const string sql = @"
                 UPDATE planta
-                SET codigo = @codigo,
+                SET codigoplanta = @codigo,
                     nombrecomun = @nombreComun,
                     variedad = @variedad,
-                    estado = @estado
-                WHERE idplanta = @idPlanta;";
+                    activo = @estado
+                WHERE plantaid = @idPlanta;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idPlanta", pl.idPlanta);
+                cmd.Parameters.AddWithValue("@idPlanta", pl.idPlanta.ToString());
                 cmd.Parameters.AddWithValue("@codigo", pl.codigoPlanta);
                 cmd.Parameters.AddWithValue("@nombreComun", pl.NombreComun);
                 cmd.Parameters.AddWithValue("@variedad", pl.Variedad);
@@ -130,13 +130,13 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             const string sql = @"
                 UPDATE planta
-                SET estado = 'Inactivo'
-                WHERE idplanta = @idPlanta;";
+                SET activo = 'Inactivo'
+                WHERE plantaid = @idPlanta;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idPlanta", idPlanta);
+                cmd.Parameters.AddWithValue("@idPlanta", idPlanta.ToString());
 
                 cn.Open();
                 return cmd.ExecuteNonQuery() > 0;

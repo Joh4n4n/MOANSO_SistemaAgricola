@@ -22,10 +22,10 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 new List<KeyValuePair<int, string>>();
 
             const string sql = @"
-                SELECT idtrasplante, codigotrasplante
-                FROM trasplante
+                SELECT registtrasplanteid AS idtrasplante, codigotrasplante
+                FROM registtrasplante
                 WHERE activo = 'Activo'
-                ORDER BY idtrasplante DESC;";
+                ORDER BY registtrasplanteid DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -52,13 +52,13 @@ namespace CapaDatos.Sub_Trasplante_Datos
         {
             const string sql = @"
                 SELECT idmodulo
-                FROM trasplante
-                WHERE idtrasplante = @idtrasplante;";
+                FROM registtrasplante
+                WHERE registtrasplanteid = @idtrasplante;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idtrasplante", idTrasplante);
+                cmd.Parameters.AddWithValue("@idtrasplante", idTrasplante.ToString());
                 cn.Open();
 
                 object resultado = cmd.ExecuteScalar();
@@ -76,12 +76,12 @@ namespace CapaDatos.Sub_Trasplante_Datos
 
             const string sql = @"
                 SELECT
-                    idtrabajador,
+                    mantenertrabajadoresid AS idtrabajador,
                     codigotrabajador,
                     nombrecompleto,
                     cargo,
                     estado
-                FROM trabajador
+                FROM mantenertrabajadores
                 WHERE estado = 'Activo'
                 ORDER BY nombrecompleto ASC;";
 
@@ -118,7 +118,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 new List<KeyValuePair<int, string>>();
 
             const string sql = @"
-                SELECT idmaquinaria, nombremaquinaria
+                SELECT maquinariaid AS idmaquinaria, nombremaquinaria
                 FROM maquinaria
                 WHERE activo = 'Activo'
                   AND disponibilidad = 'Disponible'
@@ -173,10 +173,12 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 throw new ArgumentException("Debe seleccionar al menos una máquina.");
 
             const string sqlAsignacion = @"
-                INSERT INTO asignaciontrasplante
+                INSERT INTO registrodeasignacion
                 (
                     idtrasplante,
                     idtrabajador,
+                    registtrasplanteid,
+                    mantenertrabajadoresid,
                     fechaasignacion,
                     rolcampo,
                     estado,
@@ -186,23 +188,25 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 (
                     @idtrasplante,
                     @idtrabajador,
+                    @registtrasplanteid,
+                    @mantenertrabajadoresid,
                     @fechaasignacion,
                     @rolcampo,
                     @estado,
                     @activo
                 )
-                RETURNING idasignacion, fechaasignacion;";
+                RETURNING registrodeasignacionid, fechaasignacion;";
 
             const string sqlMaquina = @"
                 INSERT INTO asignacion_maquina
                 (
-                    idasignacion,
-                    idmaquinaria
+                    registrodeasignacionid,
+                    maquinariaid
                 )
                 VALUES
                 (
-                    @idasignacion,
-                    @idmaquinaria
+                    @registrodeasignacionid,
+                    @maquinariaid
                 );";
 
             DateTime fecha = asignacion.fechaAsignacion == default(DateTime)
@@ -232,8 +236,10 @@ namespace CapaDatos.Sub_Trasplante_Datos
                             using (NpgsqlCommand cmd =
                                 new NpgsqlCommand(sqlAsignacion, cn, transaccion))
                             {
-                                cmd.Parameters.AddWithValue("@idtrasplante", asignacion.idTrasplante);
-                                cmd.Parameters.AddWithValue("@idtrabajador", idTrabajador);
+                                cmd.Parameters.AddWithValue("@idtrasplante", asignacion.idTrasplante.ToString());
+                                cmd.Parameters.AddWithValue("@idtrabajador", idTrabajador.ToString());
+                                cmd.Parameters.AddWithValue("@registtrasplanteid", asignacion.idTrasplante.ToString());
+                                cmd.Parameters.AddWithValue("@mantenertrabajadoresid", idTrabajador.ToString());
                                 cmd.Parameters.AddWithValue("@fechaasignacion", fecha);
                                 cmd.Parameters.AddWithValue("@rolcampo",
                                     (object)asignacion.rolCampo ?? DBNull.Value);
@@ -247,7 +253,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
 
                                     if (idAsignacionPrincipal == 0)
                                     {
-                                        idAsignacionPrincipal = Convert.ToInt32(dr["idasignacion"]);
+                                        idAsignacionPrincipal = Convert.ToInt32(dr["registrodeasignacionid"]);
                                         asignacion.idAsignacion = idAsignacionPrincipal;
                                         asignacion.fechaAsignacion = Convert.ToDateTime(dr["fechaasignacion"]);
                                     }
@@ -260,8 +266,8 @@ namespace CapaDatos.Sub_Trasplante_Datos
                             using (NpgsqlCommand cmd =
                                 new NpgsqlCommand(sqlMaquina, cn, transaccion))
                             {
-                                cmd.Parameters.AddWithValue("@idasignacion", idAsignacionPrincipal);
-                                cmd.Parameters.AddWithValue("@idmaquinaria", idMaquina);
+                                cmd.Parameters.AddWithValue("@registrodeasignacionid", idAsignacionPrincipal.ToString());
+                                cmd.Parameters.AddWithValue("@maquinariaid", idMaquina.ToString());
                                 cmd.ExecuteNonQuery();
                             }
                         }

@@ -13,18 +13,16 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
         private static readonly datAplicacionTratamiento _instancia = new datAplicacionTratamiento();
         public static datAplicacionTratamiento Instancia => _instancia;
 
-        private string cadenaConexion = "TU_CADENA_CONEXION_SUPABASE_NPGSQL";
-
         public List<AplicacionTratamiento> ListarAplicaciones()
         {
             List<AplicacionTratamiento> lista = new List<AplicacionTratamiento>();
 
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT idaplicacion, idtratamiento, idproducto, fechaaplicacion,
-                                      dosisaplicada, observaciones, estadoaplicacion
+                string sql = @"SELECT aplicaciontratamientoid, tratamientoid AS idtratamiento, idproducto, fechaaplicacion,
+                                      dosisaplicacion, observaciones, estadoaplicacion
                                FROM aplicaciontratamiento
-                               ORDER BY idaplicacion DESC;";
+                               ORDER BY aplicaciontratamientoid DESC;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
@@ -35,11 +33,11 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
                         {
                             lista.Add(new AplicacionTratamiento
                             {
-                                idAplicacion = dr["idaplicacion"] != DBNull.Value ? Convert.ToInt32(dr["idaplicacion"]) : 0,
+                                idAplicacion = dr["aplicaciontratamientoid"] != DBNull.Value ? Convert.ToInt32(dr["aplicaciontratamientoid"]) : 0,
                                 idTratamiento = dr["idtratamiento"] != DBNull.Value ? Convert.ToInt32(dr["idtratamiento"]) : 0,
                                 idProducto = dr["idproducto"] != DBNull.Value ? Convert.ToInt32(dr["idproducto"]) : 0,
                                 fechaAplicacion = dr["fechaaplicacion"] != DBNull.Value ? Convert.ToDateTime(dr["fechaaplicacion"]) : DateTime.Now,
-                                dosisAplicada = dr["dosisaplicada"] != DBNull.Value ? Convert.ToDecimal(dr["dosisaplicada"]) : 0m,
+                                dosisAplicada = dr["dosisaplicacion"] != DBNull.Value ? Convert.ToDecimal(dr["dosisaplicacion"]) : 0m,
                                 observaciones = dr["observaciones"]?.ToString() ?? string.Empty,
                                 estadoAplicacion = dr["estadoaplicacion"]?.ToString() ?? "Registrada"
                             });
@@ -53,19 +51,19 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool InsertarAplicacion(AplicacionTratamiento obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO aplicaciontratamiento
-                               (idtratamiento, idproducto, fechaaplicacion, dosisaplicada, observaciones, estadoaplicacion)
+                               (tratamientoid, idproducto, fechaaplicacion, dosisaplicacion, observaciones, estadoaplicacion)
                                VALUES
-                               (@idtratamiento, @idproducto, @fechaaplicacion, @dosisaplicada, @observaciones, @estadoaplicacion);";
+                               (@idtratamiento, @idproducto, @fechaaplicacion, @dosisaplicacion, @observaciones, @estadoaplicacion);";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idtratamiento", obj.idTratamiento);
-                    cmd.Parameters.AddWithValue("@idproducto", obj.idProducto);
+                    cmd.Parameters.AddWithValue("@idtratamiento", obj.idTratamiento.ToString());
+                    cmd.Parameters.AddWithValue("@idproducto", obj.idProducto.ToString());
                     cmd.Parameters.AddWithValue("@fechaaplicacion", obj.fechaAplicacion);
-                    cmd.Parameters.AddWithValue("@dosisaplicada", obj.dosisAplicada);
+                    cmd.Parameters.AddWithValue("@dosisaplicacion", obj.dosisAplicada);
                     cmd.Parameters.AddWithValue("@observaciones", (object)obj.observaciones ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@estadoaplicacion", (object)obj.estadoAplicacion ?? "Registrada");
 

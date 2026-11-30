@@ -13,17 +13,15 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
         private static readonly DatAjusteTratamiento _instancia = new DatAjusteTratamiento();
         public static DatAjusteTratamiento Instancia => _instancia;
 
-        private string cadenaConexion = "TU_CADENA_CONEXION_SUPABASE_NPGSQL";
-
         public List<AjusteTratamiento> ListarAjustes()
         {
             List<AjusteTratamiento> lista = new List<AjusteTratamiento>();
 
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT idajuste, idtratamiento, fechaajuste, motivoajuste, detalleajuste, activo
+                string sql = @"SELECT ajustetratamientoid, idtratamiento, fechaajsute, motivoajuste, detalleajuste, activo
                                FROM ajustetratamiento
-                               ORDER BY idajuste DESC;";
+                               ORDER BY ajustetratamientoid DESC;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
@@ -34,9 +32,9 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
                         {
                             lista.Add(new AjusteTratamiento
                             {
-                                idAjuste = dr["idajuste"] != DBNull.Value ? Convert.ToInt32(dr["idajuste"]) : 0,
+                                idAjuste = dr["ajustetratamientoid"] != DBNull.Value ? Convert.ToInt32(dr["ajustetratamientoid"]) : 0,
                                 idTratamiento = dr["idtratamiento"] != DBNull.Value ? Convert.ToInt32(dr["idtratamiento"]) : 0,
-                                fechaAjuste = dr["fechaajuste"] != DBNull.Value ? Convert.ToDateTime(dr["fechaajuste"]) : DateTime.Now,
+                                fechaAjuste = dr["fechaajsute"] != DBNull.Value ? Convert.ToDateTime(dr["fechaajsute"]) : DateTime.Now,
                                 motivoAjuste = dr["motivoajuste"]?.ToString() ?? string.Empty,
                                 detalleAjuste = dr["detalleajuste"]?.ToString() ?? string.Empty,
                                 activo = dr["activo"]?.ToString() ?? "Activo"
@@ -51,17 +49,17 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool InsertarAjuste(AjusteTratamiento obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO ajustetratamiento
-                               (idtratamiento, fechaajuste, motivoajuste, detalleajuste, activo)
+                               (idtratamiento, fechaajsute, motivoajuste, detalleajuste, activo)
                                VALUES
-                               (@idtratamiento, @fechaajuste, @motivoajuste, @detalleajuste, @activo);";
+                               (@idtratamiento, @fechaajsute, @motivoajuste, @detalleajuste, @activo);";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idtratamiento", obj.idTratamiento);
-                    cmd.Parameters.AddWithValue("@fechaajuste", obj.fechaAjuste);
+                    cmd.Parameters.AddWithValue("@idtratamiento", obj.idTratamiento.ToString());
+                    cmd.Parameters.AddWithValue("@fechaajsute", obj.fechaAjuste);
                     cmd.Parameters.AddWithValue("@motivoajuste", (object)obj.motivoAjuste ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@detalleajuste", (object)obj.detalleAjuste ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@activo", (object)obj.activo ?? "Activo");
@@ -74,21 +72,21 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool EditarAjuste(AjusteTratamiento obj)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE ajustetratamiento
                                SET idtratamiento = @idtratamiento,
-                                   fechaajuste = @fechaajuste,
+                                   fechaajsute = @fechaajsute,
                                    motivoajuste = @motivoajuste,
                                    detalleajuste = @detalleajuste,
                                    activo = @activo
-                               WHERE idajuste = @idajuste;";
+                               WHERE ajustetratamientoid = @ajustetratamientoid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idajuste", obj.idAjuste);
-                    cmd.Parameters.AddWithValue("@idtratamiento", obj.idTratamiento);
-                    cmd.Parameters.AddWithValue("@fechaajuste", obj.fechaAjuste);
+                    cmd.Parameters.AddWithValue("@ajustetratamientoid", obj.idAjuste.ToString());
+                    cmd.Parameters.AddWithValue("@idtratamiento", obj.idTratamiento.ToString());
+                    cmd.Parameters.AddWithValue("@fechaajsute", obj.fechaAjuste);
                     cmd.Parameters.AddWithValue("@motivoajuste", (object)obj.motivoAjuste ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@detalleajuste", (object)obj.detalleAjuste ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@activo", (object)obj.activo ?? "Activo");
@@ -101,15 +99,15 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
 
         public bool InhabilitarAjuste(int idAjuste)
         {
-            using (NpgsqlConnection cn = new NpgsqlConnection(cadenaConexion))
+            using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"UPDATE ajustetratamiento
                                SET activo = 'Inactivo'
-                               WHERE idajuste = @idajuste;";
+                               WHERE ajustetratamientoid = @ajustetratamientoid;";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
-                    cmd.Parameters.AddWithValue("@idajuste", idAjuste);
+                    cmd.Parameters.AddWithValue("@ajustetratamientoid", idAjuste.ToString());
 
                     cn.Open();
                     return cmd.ExecuteNonQuery() > 0;

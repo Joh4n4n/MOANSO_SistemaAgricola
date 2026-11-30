@@ -20,9 +20,9 @@ namespace CapaDatos.dat_Sub_Seguimiento
         {
             List<EntEvaluacionModulo> lista = new List<EntEvaluacionModulo>();
             const string sql = @"
-                SELECT idevaluacionmodulo, idprogramacion, plantasevaluadas, plantasafectadas, perdidas, observaciones
-                FROM evaluacionmodulo
-                ORDER BY idevaluacionmodulo DESC;";
+                SELECT enteevaluacionmoduloid AS idevaluacionmodulo, idprogramacion, plantasevaluadas, plantasafectadas, perdidas, observaciones
+                FROM enteevaluacionmodulo
+                ORDER BY enteevaluacionmoduloid DESC;";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
@@ -51,17 +51,17 @@ namespace CapaDatos.dat_Sub_Seguimiento
         public bool InsertarEvaluacion(EntEvaluacionModulo eval)
         {
             const string sql = @"
-                INSERT INTO evaluacionmodulo (idprogramacion, plantasevaluadas, plantasafectadas, perdidas, caracteristicas)
-                VALUES (@idProgramacion, @plantasEvaluadas, @plantasAfectadas, @perdidas, @caracteristicas);";
+                INSERT INTO enteevaluacionmodulo (idprogramacion, plantasevaluadas, plantasafectadas, perdidas, observaciones)
+                VALUES (@idProgramacion, @plantasEvaluadas, @plantasAfectadas, @perdidas, @observaciones);";
 
             using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
             using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
             {
-                cmd.Parameters.AddWithValue("@idProgramacion", eval.idProgramacion);
+                cmd.Parameters.AddWithValue("@idProgramacion", eval.idProgramacion.ToString());
                 cmd.Parameters.AddWithValue("@plantasEvaluadas", eval.PlantasEvaluadas);
                 cmd.Parameters.AddWithValue("@plantasAfectadas", eval.PlantasAfectadas);
                 cmd.Parameters.AddWithValue("@perdidas", eval.Perdidas);
-                cmd.Parameters.AddWithValue("@caracteristicas", (object)eval.observaciones ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@observaciones", (object)eval.observaciones ?? DBNull.Value);
 
                 cn.Open();
                 return cmd.ExecuteNonQuery() > 0;

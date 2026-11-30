@@ -1,5 +1,6 @@
-﻿using CapaEntidad.SubPreparacionTrasplante;
+using CapaEntidad.SubPreparacionTrasplante;
 using CapaLogica.log_subpreparaciontrasplante;
+using CapaLogica.log_Sub_Seguimiento;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -25,31 +26,63 @@ namespace MOANSO_SistemaAgricola.SubpreparaciontrasplanteForms
         public frmMantenedorModuloTurno()
         {
             InitializeComponent();
+            Load += frmMantenedorModuloTurno_Load;
         }
 
         private void frmMantenedorModuloTurno_Load(object sender, EventArgs e)
         {
             CargarCombos();
-            ListarModulosTurno();
+            try
+            {
+                ListarModulosTurno();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudieron cargar los módulos/turnos desde Supabase: " + ex.Message,
+                    "Error de carga", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             LimpiarCampos();
         }
 
         private void CargarCombos()
         {
-            // Módulos base del campo (ajusta si los cargas desde otra capa lógica)
-            var modulos = new List<ItemModuloCampo>
+            List<ItemModuloCampo> modulos = new List<ItemModuloCampo>();
+            string errorCarga = null;
+            try
             {
-                new ItemModuloCampo { IdModulo = 1, Texto = "Módulo 01" },
-                new ItemModuloCampo { IdModulo = 2, Texto = "Módulo 02" },
-                new ItemModuloCampo { IdModulo = 3, Texto = "Módulo 03" },
-                new ItemModuloCampo { IdModulo = 4, Texto = "Módulo 04" }
-            };
+                modulos = logModuloSeguimiento.Instancia.ListarModulos()
+                    .Where(m => string.Equals(m.activo, "Activo", StringComparison.OrdinalIgnoreCase))
+                    .Select(m => new ItemModuloCampo
+                    {
+                        IdModulo = m.idModulo,
+                        Texto = string.IsNullOrWhiteSpace(m.Codigo)
+                            ? m.NombreModulo
+                            : $"{m.Codigo} - {m.NombreModulo}"
+                    })
+                    .ToList();
+            }
+            catch (Exception ex)
+            {
+                errorCarga = ex.Message;
+            }
 
             cbModuloturnoprep.DataSource = null;
-            cbModuloturnoprep.DataSource = modulos;
             cbModuloturnoprep.DisplayMember = "Texto";
             cbModuloturnoprep.ValueMember = "IdModulo";
-            cbModuloturnoprep.SelectedIndex = -1;
+            cbModuloturnoprep.DataSource = modulos;
+            cbModuloturnoprep.SelectedIndex = cbModuloturnoprep.Items.Count > 0 ? 0 : -1;
+
+            if (errorCarga != null)
+            {
+                MessageBox.Show("No se pudieron cargar los módulos desde Supabase: " + errorCarga,
+                    "Error de carga", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else if (modulos.Count == 0)
+            {
+                MessageBox.Show(
+                    "No hay módulos activos en Supabase. Registre primero un módulo en el mantenedor de Seguimiento.",
+                    "Sin módulos", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
 
             cbTurnoModuloturnoprep.Items.Clear();
             cbTurnoModuloturnoprep.Items.AddRange(new object[] { "Mañana", "Tarde", "Noche" });

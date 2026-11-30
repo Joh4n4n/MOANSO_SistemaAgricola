@@ -40,6 +40,19 @@ namespace CapaLogica.log_subpreparaciontrasplante
                 return false;
             }
 
+            if (obj.recursos == null || obj.recursos.Count == 0)
+            {
+                mensaje = "Agregue al menos un recurso a la solicitud.";
+                return false;
+            }
+
+            if (obj.recursos.Any(r => r == null || r.idRecurso <= 0 || r.cantidad <= 0 ||
+                                      string.IsNullOrWhiteSpace(r.tipoRecurso)))
+            {
+                mensaje = "Revise el tipo, recurso y cantidad de cada línea.";
+                return false;
+            }
+
             if (obj.fechaSolicitud == default(DateTime))
             {
                 obj.fechaSolicitud = DateTime.Now;

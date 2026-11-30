@@ -53,22 +53,46 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
         {
             using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"INSERT INTO solicitudrecurso
+                cn.Open();
+                using (NpgsqlTransaction tx = cn.BeginTransaction())
+                {
+                    string sql = @"INSERT INTO solicitudrecurso
                                (codigosolicitud, fechasolicitud, prioridad, estadosolicitud, observaciones, activo)
                                VALUES
-                               (@codigosolicitud, @fechasolicitud, @prioridad, @estadosolicitud, @observaciones, @activo);";
+                               (@codigosolicitud, @fechasolicitud, @prioridad, @estadosolicitud, @observaciones, @activo)
+                               RETURNING solicitudrecursoid;";
 
-                using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
-                {
-                    cmd.Parameters.AddWithValue("@codigosolicitud", (object)obj.codigoSolicitud ?? DBNull.Value);
-                    cmd.Parameters.AddWithValue("@fechasolicitud", obj.fechaSolicitud);
-                    cmd.Parameters.AddWithValue("@prioridad", (object)obj.prioridad ?? "Media");
-                    cmd.Parameters.AddWithValue("@estadosolicitud", (object)obj.estadoSolicitud ?? "Pendiente");
-                    cmd.Parameters.AddWithValue("@observaciones", (object)obj.observaciones ?? DBNull.Value);
-                    cmd.Parameters.AddWithValue("@activo", (object)obj.activo ?? "Activo");
+                    int idSolicitud;
+                    using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn, tx))
+                    {
+                        cmd.Parameters.AddWithValue("@codigosolicitud", (object)obj.codigoSolicitud ?? DBNull.Value);
+                        cmd.Parameters.AddWithValue("@fechasolicitud", obj.fechaSolicitud);
+                        cmd.Parameters.AddWithValue("@prioridad", (object)obj.prioridad ?? "Media");
+                        cmd.Parameters.AddWithValue("@estadosolicitud", (object)obj.estadoSolicitud ?? "Pendiente");
+                        cmd.Parameters.AddWithValue("@observaciones", (object)obj.observaciones ?? DBNull.Value);
+                        cmd.Parameters.AddWithValue("@activo", (object)obj.activo ?? "Activo");
+                        idSolicitud = Convert.ToInt32(cmd.ExecuteScalar());
+                    }
 
-                    cn.Open();
-                    return cmd.ExecuteNonQuery() > 0;
+                    const string sqlDetalle = @"INSERT INTO solicitudrecurso_detalle
+                        (solicitudrecursoid, tiporecurso, idrecurso, codigo, nombre, cantidad)
+                        VALUES (@solicitud, @tipo, @idrecurso, @codigo, @nombre, @cantidad);";
+                    foreach (SolicitudRecursoDetalle recurso in obj.recursos)
+                    {
+                        using (NpgsqlCommand cmd = new NpgsqlCommand(sqlDetalle, cn, tx))
+                        {
+                            cmd.Parameters.AddWithValue("@solicitud", idSolicitud.ToString());
+                            cmd.Parameters.AddWithValue("@tipo", recurso.tipoRecurso);
+                            cmd.Parameters.AddWithValue("@idrecurso", recurso.idRecurso.ToString());
+                            cmd.Parameters.AddWithValue("@codigo", (object)recurso.codigo ?? DBNull.Value);
+                            cmd.Parameters.AddWithValue("@nombre", (object)recurso.nombre ?? DBNull.Value);
+                            cmd.Parameters.AddWithValue("@cantidad", recurso.cantidad);
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+
+                    tx.Commit();
+                    return true;
                 }
             }
         }

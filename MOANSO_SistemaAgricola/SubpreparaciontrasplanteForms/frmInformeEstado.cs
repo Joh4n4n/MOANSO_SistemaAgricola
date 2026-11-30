@@ -24,7 +24,17 @@ namespace MOANSO_SistemaAgricola.SubpreparaciontrasplanteForms
         public frmInformeEstado()
         {
             InitializeComponent();
+            ConfigurarEstadosInforme();
+            Load += frmInformeEstado_Load;
         }
+
+        private void ConfigurarEstadosInforme()
+        {
+            cbestadoinformeprep.Items.Clear();
+            cbestadoinformeprep.Items.AddRange(new object[] { "Registrado", "Observado", "Apto" });
+            cbestadoinformeprep.SelectedIndex = cbestadoinformeprep.Items.Count > 0 ? 0 : -1;
+        }
+
         private void frmInformeEstado_Load(object sender, EventArgs e)
         {
             dtpfechainformeprep.Value = DateTime.Now;
@@ -50,11 +60,8 @@ namespace MOANSO_SistemaAgricola.SubpreparaciontrasplanteForms
                 cbModeloturnoinformeprep.DataSource = modulosTurno;
                 cbModeloturnoinformeprep.DisplayMember = "TextoMostrar";
                 cbModeloturnoinformeprep.ValueMember = "Id";
-                cbModeloturnoinformeprep.SelectedIndex = -1;
+                cbModeloturnoinformeprep.SelectedIndex = modulosTurno.Count > 0 ? 0 : -1;
 
-                cbestadoinformeprep.Items.Clear();
-                cbestadoinformeprep.Items.AddRange(new object[] { "Registrado", "Observado", "Apto" });
-                cbestadoinformeprep.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
@@ -114,6 +121,7 @@ namespace MOANSO_SistemaAgricola.SubpreparaciontrasplanteForms
                 InformeEstado obj = new InformeEstado
                 {
                     idModuloTurno = Convert.ToInt32(cbModeloturnoinformeprep.SelectedValue),
+                    idUsuario = "SISTEMA",
                     fechaInforme = dtpfechainformeprep.Value,
                     condicionCampo = txcondicioninformeprep.Text.Trim(),
                     observaciones = txObservacionesadiinformeprep.Text.Trim(),
@@ -146,9 +154,9 @@ namespace MOANSO_SistemaAgricola.SubpreparaciontrasplanteForms
 
         private void LimpiarFormulario()
         {
-            cbModeloturnoinformeprep.SelectedIndex = -1;
+            cbModeloturnoinformeprep.SelectedIndex = cbModeloturnoinformeprep.Items.Count > 0 ? 0 : -1;
             dtpfechainformeprep.Value = DateTime.Now;
-            cbestadoinformeprep.SelectedIndex = 0;
+            cbestadoinformeprep.SelectedIndex = cbestadoinformeprep.Items.Count > 0 ? 0 : -1;
             txcondicioninformeprep.Clear();
             txObservacionesadiinformeprep.Clear();
         }

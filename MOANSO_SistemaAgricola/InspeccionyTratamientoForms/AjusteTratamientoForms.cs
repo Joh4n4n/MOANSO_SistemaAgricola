@@ -1,4 +1,4 @@
-﻿using CapaEntidad.SubinspeccionyTratamiento;
+using CapaEntidad.SubinspeccionyTratamiento;
 using CapaLogica.log_subinspeccionytratamiento;
 using System;
 using System.Collections.Generic;
@@ -19,6 +19,7 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
         public AjusteTratamientoForms()
         {
             InitializeComponent();
+            Load += AjusteTratamientoForms_Load;
         }
 
         private void AjusteTratamientoForms_Load(object sender, EventArgs e)

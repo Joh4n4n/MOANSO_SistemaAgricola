@@ -46,6 +46,19 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 }
             }
 
+            // Permite registrar la primera incidencia cuando la tabla aún no contiene tipos.
+            if (lista.Count == 0)
+            {
+                lista.AddRange(new[]
+                {
+                    "Falla de maquinaria",
+                    "Incidente de seguridad",
+                    "Problema de riego",
+                    "Plaga o enfermedad",
+                    "Otro"
+                });
+            }
+
             return lista;
         }
 
@@ -163,7 +176,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                     @estado,
                     @activo
                 )
-                RETURNING registincidenciaid, fechaincidencia, estado;";
+                RETURNING registincidenciaid AS idincidencia, fechaincidencia, estado;";
 
             DateTime fecha = incidencia.fechaIncidencia == default(DateTime)
                 ? DateTime.Now

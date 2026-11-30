@@ -1,4 +1,4 @@
-﻿using CapaEntidad.SubinspeccionyTratamiento;
+using CapaEntidad.SubinspeccionyTratamiento;
 using CapaLogica.log_subinspeccionytratamiento;
 using System;
 using System.Collections.Generic;
@@ -15,10 +15,15 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
     public partial class ProductoAplicarForms : Form
     {
         private int _idProductoSeleccionado = 0;
+        private readonly bool _modoSeleccion;
+        public ProductoAplicar Seleccionado { get; private set; }
         private List<ProductoAplicar> _listaProductos = new List<ProductoAplicar>();
-        public ProductoAplicarForms()
+        public ProductoAplicarForms(bool modoSeleccion = false)
         {
             InitializeComponent();
+            _modoSeleccion = modoSeleccion;
+            Load += ProductoAplicarForms_Load;
+            dtgvProductRegistrInspc.CellDoubleClick += dtgvProductRegistrInspc_CellDoubleClick;
         }
 
         private void ProductoAplicarForms_Load(object sender, EventArgs e)
@@ -42,6 +47,8 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
         private void ListarProductos(string filtro = "")
         {
             _listaProductos = logProductoAplicar.Instancia.ListarProductos();
+            if (_modoSeleccion)
+                _listaProductos = _listaProductos.Where(p => string.Equals(p.activo, "Activo", StringComparison.OrdinalIgnoreCase)).ToList();
 
             if (!string.IsNullOrWhiteSpace(filtro))
             {
@@ -173,6 +180,17 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
             cbUnidadMediProInspc.Text = item.unidadMedida;
             txStockDispoProInspc.Text = item.stockDisponible.ToString();
             cbEstadoProInspc.Text = item.activo;
+        }
+
+        private void dtgvProductRegistrInspc_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (!_modoSeleccion || e.RowIndex < 0) return;
+            Seleccionado = dtgvProductRegistrInspc.Rows[e.RowIndex].DataBoundItem as ProductoAplicar;
+            if (Seleccionado != null)
+            {
+                DialogResult = DialogResult.OK;
+                Close();
+            }
         }
     }
 }

@@ -68,5 +68,25 @@ namespace CapaLogica.Sub_Trasplante_Logica
 
             return RegistTrasplanteDato.Instancia.RegistrarFinalizacion(idTrasplante);
         }
+
+        public bool ActualizarTrasplante(RegistTrasplante trasplante)
+        {
+            if (trasplante == null)
+                throw new ArgumentNullException(nameof(trasplante));
+            if (trasplante.idTrasplante <= 0)
+                throw new ArgumentException("Debe seleccionar un trasplante válido.");
+            if (string.IsNullOrWhiteSpace(trasplante.codigoTrasplante))
+                throw new ArgumentException("El código del trasplante es obligatorio.");
+            if (trasplante.idModulo <= 0)
+                throw new ArgumentException("Debe seleccionar un módulo válido.");
+            if (trasplante.cantidadPlantas <= 0)
+                throw new ArgumentException("La cantidad de plantas trasplantadas debe ser mayor que cero.");
+            if (trasplante.fechaTrasplante == default(DateTime))
+                throw new ArgumentException("La fecha del trasplante es obligatoria.");
+            if (string.IsNullOrWhiteSpace(trasplante.estado))
+                throw new ArgumentException("El estado del trasplante es obligatorio.");
+
+            return RegistTrasplanteDato.Instancia.ActualizarTrasplante(trasplante);
+        }
     }
 }

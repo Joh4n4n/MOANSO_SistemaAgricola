@@ -52,7 +52,7 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
                         ? DateTime.Now
                         : _trasplanteEnCurso.fechaTrasplante;
 
-                    btnAvance.Enabled = false;
+                    btnAvance.Enabled = true;
                     btnFinalizar.Enabled = true;
                 }
                 else
@@ -133,6 +133,7 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
 
             RegistTrasplante trasplante = new RegistTrasplante
             {
+                idTrasplante = _trasplanteEnCurso?.idTrasplante ?? 0,
                 codigoTrasplante = codigo,
                 idModulo = idModulo,
                 fechaTrasplante = Calendario.Value,
@@ -144,12 +145,18 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
 
             try
             {
-                if (RegistTrasplanteLogica.Instancia.InsertarTrasplante(trasplante))
+                bool guardado = trasplante.idTrasplante > 0
+                    ? RegistTrasplanteLogica.Instancia.ActualizarTrasplante(trasplante)
+                    : RegistTrasplanteLogica.Instancia.InsertarTrasplante(trasplante);
+
+                if (guardado)
                 {
                     _trasplanteEnCurso = trasplante;
-                    MessageBox.Show("Avance guardado. Estado: En ejecución.");
+                    MessageBox.Show(trasplante.idTrasplante > 0
+                        ? "Avance actualizado correctamente."
+                        : "Avance guardado. Estado: En ejecución.");
 
-                    btnAvance.Enabled = false;
+                    btnAvance.Enabled = true;
                     btnFinalizar.Enabled = true;
                 }
                 else
@@ -179,10 +186,34 @@ namespace MOANSO_SistemaAgricola.Sub_TrasplanteFroms
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
 
+            string codigo = textBoxOrden.Text.Trim();
+            string soloDigitosModulo = new string(textBoxZona1.Text.Where(char.IsDigit).ToArray());
+            if (string.IsNullOrWhiteSpace(codigo))
+            {
+                MessageBox.Show("Ingrese el código de la orden o trasplante.", "Validación");
+                return;
+            }
+            if (!int.TryParse(soloDigitosModulo, out int idModulo) || idModulo <= 0)
+            {
+                MessageBox.Show("Ingrese un número de módulo válido.", "Validación");
+                return;
+            }
+            if (!int.TryParse(textBoxCantaplanTrans.Text.Trim(), out int cantidad) || cantidad <= 0)
+            {
+                MessageBox.Show("Ingrese una cantidad de plantas válida.", "Validación");
+                return;
+            }
+
+            _trasplanteEnCurso.codigoTrasplante = codigo;
+            _trasplanteEnCurso.idModulo = idModulo;
+            _trasplanteEnCurso.fechaTrasplante = Calendario.Value;
+            _trasplanteEnCurso.cantidadPlantas = cantidad;
+            _trasplanteEnCurso.observaciones = textBoxObservacion.Text.Trim();
+            _trasplanteEnCurso.estado = "Finalizado";
+
             try
             {
-                if (RegistTrasplanteLogica.Instancia.RegistrarFinalizacion(
-                    _trasplanteEnCurso.idTrasplante))
+                if (RegistTrasplanteLogica.Instancia.ActualizarTrasplante(_trasplanteEnCurso))
                 {
                     MessageBox.Show("Trasplante finalizado.");
                     _trasplanteEnCurso = null;

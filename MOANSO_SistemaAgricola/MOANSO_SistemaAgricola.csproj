@@ -206,37 +206,6 @@
     <Compile Include="Sub Trasplante Froms\Pantalla1.Designer.cs">
       <DependentUpon>Pantalla1.cs</DependentUpon>
     </Compile>
-    <!-- FORMULARIOS DE SEGUIMIENTO -->
-    <Compile Include="Sub SeguimientoForms\SeguiDesviaciones.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiDesviaciones.Designer.cs">
-      <DependentUpon>SeguiDesviaciones.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiEvaluacion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiEvaluacion.Designer.cs">
-      <DependentUpon>SeguiEvaluacion.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiModuloMantenedor.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiModuloMantenedor.Designer.cs">
-      <DependentUpon>SeguiModuloMantenedor.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiPlantaMantenedor.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiPlantaMantenedor.Designer.cs">
-      <DependentUpon>SeguiPlantaMantenedor.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiProgramacion.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Sub SeguimientoForms\SeguiProgramacion.Designer.cs">
-      <DependentUpon>SeguiProgramacion.cs</DependentUpon>
-    </Compile>
     <!-- CONFIGURACION Y RECURSOS -->
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>

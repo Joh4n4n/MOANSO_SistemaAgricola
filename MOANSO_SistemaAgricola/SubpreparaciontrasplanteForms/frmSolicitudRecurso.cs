@@ -1,4 +1,4 @@
-﻿using CapaEntidad.SubPreparacionTrasplante;
+using CapaEntidad.SubPreparacionTrasplante;
 using CapaLogica.log_subpreparaciontrasplante;
 using System;
 using System.Collections.Generic;
@@ -24,6 +24,8 @@ namespace MOANSO_SistemaAgricola.SubpreparaciontrasplanteForms
         public frmSolicitudRecurso()
         {
             InitializeComponent();
+            Load += frmSolicitudRecurso_Load;
+            cbtiporecursosolicitudprep.SelectedIndexChanged += cbtiporecursosolicitudprep_SelectedIndexChanged;
         }
 
         private void frmSolicitudRecurso_Load(object sender, EventArgs e)
@@ -191,7 +193,15 @@ namespace MOANSO_SistemaAgricola.SubpreparaciontrasplanteForms
                     prioridad = cbprioridadsolicitudprep.SelectedItem?.ToString() ?? "Media",
                     estadoSolicitud = cbsolicitudestadoprep.SelectedItem?.ToString() ?? "Pendiente",
                     observaciones = txobservacionessolicitudprep.Text.Trim(),
-                    activo = "Activo"
+                    activo = "Activo",
+                    recursos = dgvrecursossolicitudprep.Rows.Cast<DataGridViewRow>().Select(row => new SolicitudRecursoDetalle
+                    {
+                        tipoRecurso = row.Cells["tipo"].Value?.ToString(),
+                        idRecurso = Convert.ToInt32(row.Cells["idRecurso"].Value),
+                        codigo = row.Cells["codigo"].Value?.ToString(),
+                        nombre = row.Cells["nombre"].Value?.ToString(),
+                        cantidad = Convert.ToInt32(row.Cells["cantidad"].Value)
+                    }).ToList()
                 };
 
                 if (logSolicitudRecurso.Instancia.RegistrarSolicitud(obj, out string mensaje))

@@ -185,6 +185,42 @@ namespace CapaDatos.Sub_Trasplante_Datos
             return false;
         }
 
+        public bool ActualizarTrasplante(RegistTrasplante trasplante)
+        {
+            if (trasplante == null)
+                throw new ArgumentNullException(nameof(trasplante));
+            if (trasplante.idTrasplante <= 0)
+                throw new ArgumentException("Debe seleccionar un trasplante válido.");
+
+            const string sql = @"
+                UPDATE registtrasplante
+                SET codigotrasplante = @codigotrasplante,
+                    idmodulo = @idmodulo,
+                    fechatrasplante = @fechatrasplante,
+                    cantidadplantas = @cantidadplantas,
+                    observaciones = @observaciones,
+                    estado = @estado,
+                    activo = @activo
+                WHERE registtrasplanteid = @idtrasplante
+                  AND activo = 'Activo';";
+
+            using (NpgsqlConnection cn = Conexion.Instancia.Conectar())
+            using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
+            {
+                cmd.Parameters.AddWithValue("@idtrasplante", trasplante.idTrasplante.ToString());
+                cmd.Parameters.AddWithValue("@codigotrasplante", trasplante.codigoTrasplante);
+                cmd.Parameters.AddWithValue("@idmodulo", trasplante.idModulo.ToString());
+                cmd.Parameters.AddWithValue("@fechatrasplante", trasplante.fechaTrasplante);
+                cmd.Parameters.AddWithValue("@cantidadplantas", trasplante.cantidadPlantas);
+                cmd.Parameters.AddWithValue("@observaciones", (object)trasplante.observaciones ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@estado", trasplante.estado);
+                cmd.Parameters.AddWithValue("@activo", trasplante.activo);
+
+                cn.Open();
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+
         public bool RegistrarFinalizacion(int idTrasplante)
         {
             const string sql = @"

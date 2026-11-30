@@ -1,4 +1,4 @@
-﻿using CapaEntidad.SubinspeccionyTratamiento;
+using CapaEntidad.SubinspeccionyTratamiento;
 using CapaLogica.log_subinspeccionytratamiento;
 using System;
 using System.Collections.Generic;
@@ -19,6 +19,7 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
         public MuestraAreaDanoForms()
         {
             InitializeComponent();
+            Load += MuestraAreaDanoForms_Load;
         }
 
         private void MuestraAreaDanoForms_Load(object sender, EventArgs e)

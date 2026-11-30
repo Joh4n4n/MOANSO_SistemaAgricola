@@ -1,4 +1,4 @@
-﻿using CapaEntidad.SubinspeccionyTratamiento;
+using CapaEntidad.SubinspeccionyTratamiento;
 using CapaLogica.log_Sub_Seguimiento;
 using CapaLogica.log_subinspeccionytratamiento;
 using System;
@@ -18,6 +18,7 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
         public TratamientoForms()
         {
             InitializeComponent();
+            Load += TratamientoForms_Load;
         }
 
         private void TratamientoForms_Load(object sender, EventArgs e)
@@ -61,14 +62,14 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
                 cbModuloInspc.DataSource = listaModulos;
                 cbModuloInspc.DisplayMember = "NombreModulo";
                 cbModuloInspc.ValueMember = "idModulo";
-                cbModuloInspc.SelectedIndex = -1;
+                cbModuloInspc.SelectedIndex = cbModuloInspc.Items.Count > 0 ? 0 : -1;
 
                 // 2. Cargar Desviaciones registradas (ajusta el nombre de tu clase lógica de Desviaciones si difiere)
                 var listaDesviaciones = logDesviacionesSeguimiento.Instancia.ListarDesviaciones();
                 cbDesviacionInspc.DataSource = listaDesviaciones;
                 cbDesviacionInspc.DisplayMember = "Descripcion";
                 cbDesviacionInspc.ValueMember = "IdDesviacion";
-                cbDesviacionInspc.SelectedIndex = -1;
+                cbDesviacionInspc.SelectedIndex = cbDesviacionInspc.Items.Count > 0 ? 0 : -1;
             }
             catch (Exception ex)
             {
@@ -150,7 +151,16 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
                     fechaRegistro = dtpFechaInspc.Value,
                     diagnosticoGeneral = txDiagnosticoInspc.Text.Trim(),
                     estadoverificacion = "Pendiente",
-                    activo = "Activo"
+                    activo = "Activo",
+                    plagas = dtgPlagasInspc.Rows.Cast<DataGridViewRow>().Select(row => new TratamientoPlaga
+                    {
+                        idPlagaEnfermedad = Convert.ToInt32(row.Cells["idPlagaEnfermedad"].Value)
+                    }).ToList(),
+                    productos = dtgProductosInspc.Rows.Cast<DataGridViewRow>().Select(row => new TratamientoProducto
+                    {
+                        idProducto = Convert.ToInt32(row.Cells["idProducto"].Value),
+                        dosisPropuesta = row.Cells["dosisPropuesta"].Value?.ToString()
+                    }).ToList()
                 };
 
                 if (logTratamiento.Instancia.RegistrarTratamiento(obj, out string mensaje))
@@ -177,8 +187,8 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
 
         private void LimpiarFormulario()
         {
-            cbModuloInspc.SelectedIndex = -1;
-            cbDesviacionInspc.SelectedIndex = -1;
+            cbModuloInspc.SelectedIndex = cbModuloInspc.Items.Count > 0 ? 0 : -1;
+            cbDesviacionInspc.SelectedIndex = cbDesviacionInspc.Items.Count > 0 ? 0 : -1;
             dtpFechaInspc.Value = DateTime.Now;
             txDiagnosticoInspc.Clear();
             dtgPlagasInspc.Rows.Clear();
@@ -187,17 +197,53 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
 
         private void btnPlagaInspc_Click(object sender, EventArgs e)
         {
-            using (PlagaEnfermedadDanoForms frm = new PlagaEnfermedadDanoForms())
+            using (PlagaEnfermedadDanoForms frm = new PlagaEnfermedadDanoForms(modoSeleccion: true))
             {
-                frm.ShowDialog();
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                    AgregarPlagaAGrilla(frm.Seleccionada);
             }
         }
 
         private void btnProductosInspc_Click(object sender, EventArgs e)
         {
-            using (ProductoAplicarForms frm = new ProductoAplicarForms())
+            using (ProductoAplicarForms frm = new ProductoAplicarForms(modoSeleccion: true))
             {
-                frm.ShowDialog();
+                if (frm.ShowDialog(this) == DialogResult.OK && frm.Seleccionado != null)
+                {
+                    string dosis = SolicitarDosis(frm.Seleccionado.nombreProducto);
+                    if (!string.IsNullOrWhiteSpace(dosis))
+                        AgregarProductoAGrilla(frm.Seleccionado, dosis);
+                }
+            }
+        }
+
+        private string SolicitarDosis(string nombreProducto)
+        {
+            using (Form dialogo = new Form())
+            using (Label etiqueta = new Label())
+            using (TextBox entrada = new TextBox())
+            using (Button aceptar = new Button())
+            using (Button cancelar = new Button())
+            {
+                dialogo.Text = "Dosis propuesta";
+                dialogo.StartPosition = FormStartPosition.CenterParent;
+                dialogo.FormBorderStyle = FormBorderStyle.FixedDialog;
+                dialogo.MinimizeBox = false;
+                dialogo.MaximizeBox = false;
+                dialogo.ClientSize = new Size(380, 130);
+                etiqueta.Text = "Dosis para " + nombreProducto + ":";
+                etiqueta.SetBounds(12, 12, 350, 22);
+                entrada.SetBounds(12, 40, 350, 24);
+                aceptar.Text = "Aceptar";
+                aceptar.DialogResult = DialogResult.OK;
+                aceptar.SetBounds(190, 82, 80, 28);
+                cancelar.Text = "Cancelar";
+                cancelar.DialogResult = DialogResult.Cancel;
+                cancelar.SetBounds(282, 82, 80, 28);
+                dialogo.Controls.AddRange(new Control[] { etiqueta, entrada, aceptar, cancelar });
+                dialogo.AcceptButton = aceptar;
+                dialogo.CancelButton = cancelar;
+                return dialogo.ShowDialog(this) == DialogResult.OK ? entrada.Text.Trim() : null;
             }
         }
     }

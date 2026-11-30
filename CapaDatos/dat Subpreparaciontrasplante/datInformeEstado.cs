@@ -19,7 +19,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
 
             using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
-                string sql = @"SELECT informeestadoid, idmoduloturno, fechainforme, condicioncampo,
+                string sql = @"SELECT informeestadoid, idmoduloturno, idusuario, fechainforme, condicioncampo,
                                       observaciones, estadoinforme, activo
                                FROM informeestado
                                ORDER BY informeestadoid DESC;";
@@ -35,6 +35,7 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
                             {
                                 idInformeEstado = dr["informeestadoid"] != DBNull.Value ? Convert.ToInt32(dr["informeestadoid"]) : 0,
                                 idModuloTurno = dr["idmoduloturno"] != DBNull.Value ? Convert.ToInt32(dr["idmoduloturno"]) : 0,
+                                idUsuario = dr["idusuario"]?.ToString() ?? string.Empty,
                                 fechaInforme = dr["fechainforme"] != DBNull.Value ? Convert.ToDateTime(dr["fechainforme"]) : DateTime.Now,
                                 condicionCampo = dr["condicioncampo"]?.ToString() ?? string.Empty,
                                 observaciones = dr["observaciones"]?.ToString() ?? string.Empty,
@@ -54,13 +55,14 @@ namespace CapaDatos.dat_Subpreparaciontrasplante
             using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO informeestado
-                               (idmoduloturno, fechainforme, condicioncampo, observaciones, estadoinforme, activo)
+                               (idmoduloturno, idusuario, fechainforme, condicioncampo, observaciones, estadoinforme, activo)
                                VALUES
-                               (@idmoduloturno, @fechainforme, @condicioncampo, @observaciones, @estadoinforme, @activo);";
+                               (@idmoduloturno, @idusuario, @fechainforme, @condicioncampo, @observaciones, @estadoinforme, @activo);";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
                     cmd.Parameters.AddWithValue("@idmoduloturno", obj.idModuloTurno.ToString());
+                    cmd.Parameters.AddWithValue("@idusuario", (object)obj.idUsuario ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@fechainforme", obj.fechaInforme);
                     cmd.Parameters.AddWithValue("@condicioncampo", (object)obj.condicionCampo ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@observaciones", (object)obj.observaciones ?? DBNull.Value);

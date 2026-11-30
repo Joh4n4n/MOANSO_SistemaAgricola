@@ -1,4 +1,4 @@
-﻿using CapaEntidad.SubPreparacionTrasplante;
+using CapaEntidad.SubPreparacionTrasplante;
 using CapaLogica.log_subpreparaciontrasplante;
 using System;
 using System.Collections.Generic;
@@ -19,6 +19,7 @@ namespace MOANSO_SistemaAgricola.SubpreparaciontrasplanteForms
         public frmMantenedorMaquinaria()
         {
             InitializeComponent();
+            Load += frmMantenedorMaquinaria_Load;
         }
 
         private void frmMantenedorMaquinaria_Load(object sender, EventArgs e)

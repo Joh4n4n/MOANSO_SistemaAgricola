@@ -20,7 +20,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
             using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"SELECT aplicaciontratamientoid, tratamientoid AS idtratamiento, idproducto, fechaaplicacion,
-                                      dosisaplicacion, observaciones, estadoaplicacion
+                                      dosisaplicacion, observacion AS observaciones, estadoaplicacion
                                FROM aplicaciontratamiento
                                ORDER BY aplicaciontratamientoid DESC;";
 
@@ -54,7 +54,7 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
             using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
                 string sql = @"INSERT INTO aplicaciontratamiento
-                               (tratamientoid, idproducto, fechaaplicacion, dosisaplicacion, observaciones, estadoaplicacion)
+                               (tratamientoid, idproducto, fechaaplicacion, dosisaplicacion, observacion, estadoaplicacion)
                                VALUES
                                (@idtratamiento, @idproducto, @fechaaplicacion, @dosisaplicacion, @observaciones, @estadoaplicacion);";
 

@@ -16,5 +16,7 @@ namespace CapaEntidad
         public DateTime fechaevaluacion { get; set; }
 
         public string estado { get; set; }
+
+        public string Supervisor { get; set; }
     }
 }

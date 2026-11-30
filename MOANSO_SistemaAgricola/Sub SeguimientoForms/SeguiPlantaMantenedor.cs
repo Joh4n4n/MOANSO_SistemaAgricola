@@ -1,4 +1,4 @@
-﻿using CapaEntidad;
+using CapaEntidad;
 using CapaLogica.log_Sub_Seguimiento;
 using System;
 using System.Collections.Generic;
@@ -19,6 +19,7 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
         public SeguiPlantaMantenedor()
         {
             InitializeComponent();
+            Load += SeguiPlantaMantenedor_Load;
         }
         private void SeguiPlantaMantenedor_Load(object sender, EventArgs e)
         {

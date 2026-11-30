@@ -229,7 +229,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                 {
                     try
                     {
-                        int idAsignacionPrincipal = 0;
+                        var idsAsignaciones = new List<int>();
 
                         foreach (int idTrabajador in listaTrabajadores)
                         {
@@ -251,24 +251,29 @@ namespace CapaDatos.Sub_Trasplante_Datos
                                     if (!dr.Read())
                                         throw new Exception("No se pudo registrar la asignación.");
 
-                                    if (idAsignacionPrincipal == 0)
+                                    int idAsignacion = Convert.ToInt32(dr["registrodeasignacionid"]);
+                                    idsAsignaciones.Add(idAsignacion);
+
+                                    if (idsAsignaciones.Count == 1)
                                     {
-                                        idAsignacionPrincipal = Convert.ToInt32(dr["registrodeasignacionid"]);
-                                        asignacion.idAsignacion = idAsignacionPrincipal;
+                                        asignacion.idAsignacion = idAsignacion;
                                         asignacion.fechaAsignacion = Convert.ToDateTime(dr["fechaasignacion"]);
                                     }
                                 }
                             }
                         }
 
-                        foreach (int idMaquina in listaMaquinas)
+                        foreach (int idAsignacion in idsAsignaciones)
                         {
-                            using (NpgsqlCommand cmd =
-                                new NpgsqlCommand(sqlMaquina, cn, transaccion))
+                            foreach (int idMaquina in listaMaquinas)
                             {
-                                cmd.Parameters.AddWithValue("@registrodeasignacionid", idAsignacionPrincipal.ToString());
-                                cmd.Parameters.AddWithValue("@maquinariaid", idMaquina.ToString());
-                                cmd.ExecuteNonQuery();
+                                using (NpgsqlCommand cmd =
+                                    new NpgsqlCommand(sqlMaquina, cn, transaccion))
+                                {
+                                    cmd.Parameters.AddWithValue("@registrodeasignacionid", idAsignacion.ToString());
+                                    cmd.Parameters.AddWithValue("@maquinariaid", idMaquina.ToString());
+                                    cmd.ExecuteNonQuery();
+                                }
                             }
                         }
 

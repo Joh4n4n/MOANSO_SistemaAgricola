@@ -1,4 +1,4 @@
-﻿using CapaEntidad;
+using CapaEntidad;
 using CapaEntidad.Sub_Seguimiento;
 using CapaLogica.log_Sub_Seguimiento;
 using System;
@@ -18,6 +18,7 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
         public SeguiDesviaciones()
         {
             InitializeComponent();
+            Load += SeguiDesviaciones_Load;
         }
 
         private void SeguiDesviaciones_Load(object sender, EventArgs e)
@@ -40,7 +41,7 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
                 cbtipoInci.DisplayMember = "NombreTipo";
                 cbtipoInci.ValueMember = "IdTipoIncidencia";
                 cbtipoInci.DataSource = listaTipos;
-                cbtipoInci.SelectedIndex = -1;
+                cbtipoInci.SelectedIndex = cbtipoInci.Items.Count > 0 ? 0 : -1;
             }
             catch (Exception ex)
             {
@@ -59,7 +60,7 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
                 cbEvaluacionDesvia.DisplayMember = "idEvaluacion";
                 cbEvaluacionDesvia.ValueMember = "idEvaluacion";
                 cbEvaluacionDesvia.DataSource = listaEval;
-                cbEvaluacionDesvia.SelectedIndex = -1;
+                cbEvaluacionDesvia.SelectedIndex = cbEvaluacionDesvia.Items.Count > 0 ? 0 : -1;
             }
             catch (Exception ex)
             {
@@ -113,8 +114,8 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
 
         private void LimpiarCampos()
         {
-            cbEvaluacionDesvia.SelectedIndex = -1;
-            cbtipoInci.SelectedIndex = -1;
+            cbEvaluacionDesvia.SelectedIndex = cbEvaluacionDesvia.Items.Count > 0 ? 0 : -1;
+            cbtipoInci.SelectedIndex = cbtipoInci.Items.Count > 0 ? 0 : -1;
             dtpFechaDesvi.Value = DateTime.Now;
             txDescrip.Clear();
             cbEvaluacionDesvia.Focus();

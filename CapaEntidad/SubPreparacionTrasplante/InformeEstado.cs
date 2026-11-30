@@ -10,7 +10,7 @@ namespace CapaEntidad.SubPreparacionTrasplante
     {
         public int idInformeEstado { get; set; }
         public int idModuloTurno { get; set; }
-        public int idUsuario { get; set; }
+        public string idUsuario { get; set; }
         public DateTime fechaInforme { get; set; }
         public string condicionCampo { get; set; }
         public string observaciones { get; set; }

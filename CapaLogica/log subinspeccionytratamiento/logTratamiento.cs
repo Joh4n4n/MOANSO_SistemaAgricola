@@ -61,6 +61,15 @@ namespace CapaLogica.log_subinspeccionytratamiento
                 obj.fechaRegistro = DateTime.Now;
             }
 
+            if (obj.plagas == null) obj.plagas = new List<TratamientoPlaga>();
+            if (obj.productos == null) obj.productos = new List<TratamientoProducto>();
+            if (obj.plagas.Any(p => p == null || p.idPlagaEnfermedad <= 0) ||
+                obj.productos.Any(p => p == null || p.idProducto <= 0 || string.IsNullOrWhiteSpace(p.dosisPropuesta)))
+            {
+                mensaje = "Revise las plagas y productos seleccionados en el tratamiento.";
+                return false;
+            }
+
             bool ok = datTratamiento.Instancia.InsertarTratamiento(obj);
             mensaje = ok ? "Tratamiento registrado correctamente." : "No se pudo registrar el tratamiento.";
             return ok;

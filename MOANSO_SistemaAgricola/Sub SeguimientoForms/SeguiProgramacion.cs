@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using CapaLogica.log_Sub_Seguimiento;
+using CapaLogica.Sub_Trasplante_Logica;
 using CapaEntidad;
 
 namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
@@ -17,6 +18,7 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
         public SeguiProgramacion()
         {
             InitializeComponent();
+            Load += SeguiProgramacion_Load;
         }
 
         private void SeguiProgramacion_Load(object sender, EventArgs e)
@@ -47,11 +49,25 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
 
         private void CargarSupervisores()
         {
-            cbSupervisorPro.Items.Clear();
-            cbSupervisorPro.Items.Add("Juan Pérez");
-            cbSupervisorPro.Items.Add("María García");
-            cbSupervisorPro.Items.Add("Carlos López");
-            cbSupervisorPro.SelectedIndex = -1;
+            try
+            {
+                var trabajadores = MantenerTrabajadoresLogica.Instancia.ListarTrabajadoresActivos();
+                cbSupervisorPro.DataSource = null;
+                cbSupervisorPro.Items.Clear();
+                cbSupervisorPro.Items.AddRange(trabajadores
+                    .Where(t => !string.IsNullOrWhiteSpace(t.nombreCompleto))
+                    .Select(t => t.nombreCompleto)
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .Cast<object>()
+                    .ToArray());
+                cbSupervisorPro.SelectedIndex = cbSupervisorPro.Items.Count > 0 ? 0 : -1;
+            }
+            catch (Exception ex)
+            {
+                cbSupervisorPro.Items.Clear();
+                MessageBox.Show("No se pudieron cargar los trabajadores desde Supabase: " + ex.GetBaseException().Message,
+                    "Error de conexión", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void ListarProgramaciones()
@@ -78,8 +94,8 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
         private void LimpiarCampos()
         {
             dtpFechaEvaluacionPro.Value = DateTime.Today;
-            cbModuloPro.SelectedIndex = -1;
-            cbSupervisorPro.SelectedIndex = -1;
+            cbModuloPro.SelectedIndex = cbModuloPro.Items.Count > 0 ? 0 : -1;
+            cbSupervisorPro.SelectedIndex = cbSupervisorPro.Items.Count > 0 ? 0 : -1;
             cbModuloPro.Focus();
         }
 
@@ -94,7 +110,8 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
                 {
                     fechaevaluacion = dtpFechaEvaluacionPro.Value.Date,
                     IdModulo = Convert.ToInt32(cbModuloPro.SelectedValue),
-                    estado = "Programado"
+                    estado = "Programado",
+                    Supervisor = cbSupervisorPro.SelectedItem?.ToString()
                 };
 
                 logProgramacionSeguimiento.Instancia.InsertarProgramacion(prog);

@@ -53,13 +53,19 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
         {
             using (NpgsqlConnection cn = global::CapaDatos.Conexion.Instancia.Conectar())
             {
+                cn.Open();
+                using (NpgsqlTransaction tx = cn.BeginTransaction())
+                {
                 string sql = @"INSERT INTO tratamiento
                                (idmodulo, iddesviacion, fecharegistro, diagnosticogeneral, estadoverificacion, activo)
                                VALUES
-                               (@idmodulo, @iddesviacion, @fecharegistro, @diagnosticogeneral, @estadoverificacion, @activo);";
+                               (@idmodulo, @iddesviacion, @fecharegistro, @diagnosticogeneral, @estadoverificacion, @activo)
+                               RETURNING tratamientoid;";
 
+                int idTratamiento;
                 using (NpgsqlCommand cmd = new NpgsqlCommand(sql, cn))
                 {
+                    cmd.Transaction = tx;
                     cmd.Parameters.AddWithValue("@idmodulo", obj.idModulo.ToString());
                     cmd.Parameters.AddWithValue("@iddesviacion", obj.idDesviacion.ToString());
                     cmd.Parameters.AddWithValue("@fecharegistro", obj.fechaRegistro);
@@ -67,8 +73,34 @@ namespace CapaDatos.dat_SubInspeccionytratamiento
                     cmd.Parameters.AddWithValue("@estadoverificacion", (object)obj.estadoverificacion ?? "Pendiente");
                     cmd.Parameters.AddWithValue("@activo", (object)obj.activo ?? "Activo");
 
-                    cn.Open();
-                    return cmd.ExecuteNonQuery() > 0;
+                    idTratamiento = Convert.ToInt32(cmd.ExecuteScalar());
+                }
+
+                foreach (TratamientoPlaga plaga in obj.plagas)
+                {
+                    using (NpgsqlCommand cmd = new NpgsqlCommand(
+                        "INSERT INTO tratamiento_plaga (tratamientoid, plagaenfermedaddanoid) VALUES (@tratamiento, @plaga);", cn, tx))
+                    {
+                        cmd.Parameters.AddWithValue("@tratamiento", idTratamiento.ToString());
+                        cmd.Parameters.AddWithValue("@plaga", plaga.idPlagaEnfermedad.ToString());
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+
+                foreach (TratamientoProducto producto in obj.productos)
+                {
+                    using (NpgsqlCommand cmd = new NpgsqlCommand(
+                        "INSERT INTO tratamiento_producto (tratamientoid, productoaplicarid, dosispropuesta) VALUES (@tratamiento, @producto, @dosis);", cn, tx))
+                    {
+                        cmd.Parameters.AddWithValue("@tratamiento", idTratamiento.ToString());
+                        cmd.Parameters.AddWithValue("@producto", producto.idProducto.ToString());
+                        cmd.Parameters.AddWithValue("@dosis", producto.dosisPropuesta.Trim());
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+
+                tx.Commit();
+                return true;
                 }
             }
         }

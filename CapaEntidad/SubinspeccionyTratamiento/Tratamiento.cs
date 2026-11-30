@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 
 namespace CapaEntidad.SubinspeccionyTratamiento
 {
@@ -18,5 +19,18 @@ namespace CapaEntidad.SubinspeccionyTratamiento
         public string estadoverificacion { get; set; }
 
         public string activo {  get; set; }
+        public List<TratamientoPlaga> plagas { get; set; } = new List<TratamientoPlaga>();
+        public List<TratamientoProducto> productos { get; set; } = new List<TratamientoProducto>();
+    }
+
+    public class TratamientoPlaga
+    {
+        public int idPlagaEnfermedad { get; set; }
+    }
+
+    public class TratamientoProducto
+    {
+        public int idProducto { get; set; }
+        public string dosisPropuesta { get; set; }
     }
 }

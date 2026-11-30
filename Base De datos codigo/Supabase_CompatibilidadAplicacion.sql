@@ -32,6 +32,20 @@ CREATE TABLE IF NOT EXISTS public.solicitudrecurso (
     idusuario VARCHAR(100), observaciones TEXT, prioridad VARCHAR(50),
     solicitudrecursoid VARCHAR(100) PRIMARY KEY, ordentrasplanteid VARCHAR(100)
 );
+CREATE TABLE IF NOT EXISTS public.solicitudrecurso_detalle (
+    solicitudrecurso_detalleid VARCHAR(100) PRIMARY KEY,
+    solicitudrecursoid VARCHAR(100) NOT NULL,
+    tiporecurso VARCHAR(30) NOT NULL,
+    idrecurso VARCHAR(100) NOT NULL,
+    codigo VARCHAR(100), nombre VARCHAR(200), cantidad INTEGER NOT NULL CHECK (cantidad > 0),
+    CONSTRAINT fk_solicitudrecurso_detalle_cabecera FOREIGN KEY (solicitudrecursoid)
+        REFERENCES public.solicitudrecurso(solicitudrecursoid) ON DELETE CASCADE
+);
+CREATE SEQUENCE IF NOT EXISTS public.solicitudrecurso_detalleid_seq;
+ALTER TABLE public.solicitudrecurso_detalle ALTER COLUMN solicitudrecurso_detalleid
+    SET DEFAULT nextval('public.solicitudrecurso_detalleid_seq'::regclass)::text;
+CREATE INDEX IF NOT EXISTS ix_solicitudrecurso_detalle_solicitud
+    ON public.solicitudrecurso_detalle(solicitudrecursoid);
 
 -- Registro de incidencias y asignaciones
 CREATE TABLE IF NOT EXISTS public.registincidencia (
@@ -70,9 +84,11 @@ CREATE TABLE IF NOT EXISTS public.desviacion (
     desviacionid VARCHAR(100) PRIMARY KEY, enteevaluacionmoduloid VARCHAR(100)
 );
 CREATE TABLE IF NOT EXISTS public.entprogramacionsemanal (
-    estado VARCHAR(50), fechaevaluacion DATE, idmodulo VARCHAR(100),
+    estado VARCHAR(50), fechaevaluacion DATE, idmodulo VARCHAR(100), supervisor VARCHAR(200),
     entprogramacionsemanalid VARCHAR(100) PRIMARY KEY, enteevaluacionmoduloid VARCHAR(100)
 );
+ALTER TABLE public.entprogramacionsemanal
+    ADD COLUMN IF NOT EXISTS supervisor VARCHAR(200);
 CREATE TABLE IF NOT EXISTS public.modulo (
     activo VARCHAR(10), codigo VARCHAR(100), nombremodulo VARCHAR(150), zonaagricola VARCHAR(150),
     moduloid VARCHAR(100) PRIMARY KEY, entprogramacionsemanalid VARCHAR(100)
@@ -109,6 +125,25 @@ CREATE TABLE IF NOT EXISTS public.productoaplicar (
     activo VARCHAR(10), codigoproducto VARCHAR(100), nombreproducto VARCHAR(150),
     principioactivo VARCHAR(150), stockdisponible NUMERIC(12,2), unidadmedida VARCHAR(50),
     productoaplicarid VARCHAR(100) PRIMARY KEY, aplicaciontratamientoid VARCHAR(100)
+);
+CREATE TABLE IF NOT EXISTS public.tratamiento_plaga (
+    tratamientoid VARCHAR(100) NOT NULL,
+    plagaenfermedaddanoid VARCHAR(100) NOT NULL,
+    PRIMARY KEY (tratamientoid, plagaenfermedaddanoid),
+    CONSTRAINT fk_tratamiento_plaga_tratamiento FOREIGN KEY (tratamientoid)
+        REFERENCES public.tratamiento(tratamientoid) ON DELETE CASCADE,
+    CONSTRAINT fk_tratamiento_plaga_catalogo FOREIGN KEY (plagaenfermedaddanoid)
+        REFERENCES public.plagaenfermedaddano(plagaenfermedaddanoid)
+);
+CREATE TABLE IF NOT EXISTS public.tratamiento_producto (
+    tratamientoid VARCHAR(100) NOT NULL,
+    productoaplicarid VARCHAR(100) NOT NULL,
+    dosispropuesta VARCHAR(100) NOT NULL,
+    PRIMARY KEY (tratamientoid, productoaplicarid),
+    CONSTRAINT fk_tratamiento_producto_tratamiento FOREIGN KEY (tratamientoid)
+        REFERENCES public.tratamiento(tratamientoid) ON DELETE CASCADE,
+    CONSTRAINT fk_tratamiento_producto_catalogo FOREIGN KEY (productoaplicarid)
+        REFERENCES public.productoaplicar(productoaplicarid)
 );
 
 -- Campos que necesita la interfaz actual para registrar y consultar tratamientos.

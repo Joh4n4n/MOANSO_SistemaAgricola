@@ -1,4 +1,4 @@
-﻿using CapaEntidad.SubinspeccionyTratamiento;
+using CapaEntidad.SubinspeccionyTratamiento;
 using CapaLogica.log_subinspeccionytratamiento;
 using System;
 using System.Collections.Generic;
@@ -15,10 +15,15 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
     public partial class PlagaEnfermedadDanoForms : Form
     {
         private int _idPlagaSeleccionada = 0;
+        private readonly bool _modoSeleccion;
+        public PlagaEnfermedadDano Seleccionada { get; private set; }
         private List<PlagaEnfermedadDano> _listaPlagas = new List<PlagaEnfermedadDano>();
-        public PlagaEnfermedadDanoForms()
+        public PlagaEnfermedadDanoForms(bool modoSeleccion = false)
         {
             InitializeComponent();
+            _modoSeleccion = modoSeleccion;
+            Load += PlagaEnfermedadDanoForms_Load;
+            dtgvCatalogoPlagaInspc.CellDoubleClick += dtgvCatalogoPlagaInspc_CellDoubleClick;
         }
         private void PlagaEnfermedadDanoForms_Load(object sender, EventArgs e)
         {
@@ -41,6 +46,8 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
         private void ListarPlagas(string filtro = "")
         {
             _listaPlagas = logPlagaEnfermedadDano.Instancia.ListarPlagas();
+            if (_modoSeleccion)
+                _listaPlagas = _listaPlagas.Where(p => string.Equals(p.activo, "Activo", StringComparison.OrdinalIgnoreCase)).ToList();
 
             if (!string.IsNullOrWhiteSpace(filtro))
             {
@@ -166,6 +173,17 @@ namespace MOANSO_SistemaAgricola.InspeccionyTratamientoForms
             txNombrePlagaDetaInspc.Text = item.nombre;
             cbCategoriaplagaDetaInspc.Text = item.categoria;
             cbSeveridadPlagaDetaInspc.Text = item.severidad;
+        }
+
+        private void dtgvCatalogoPlagaInspc_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (!_modoSeleccion || e.RowIndex < 0) return;
+            Seleccionada = dtgvCatalogoPlagaInspc.Rows[e.RowIndex].DataBoundItem as PlagaEnfermedadDano;
+            if (Seleccionada != null)
+            {
+                DialogResult = DialogResult.OK;
+                Close();
+            }
         }
     }
 }

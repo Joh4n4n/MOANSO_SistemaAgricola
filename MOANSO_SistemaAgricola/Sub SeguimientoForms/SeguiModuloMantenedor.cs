@@ -1,4 +1,4 @@
-﻿using CapaEntidad;
+using CapaEntidad;
 using CapaLogica.log_Sub_Seguimiento;
 using System;
 using System.Collections.Generic;
@@ -18,6 +18,7 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
         public SeguiModuloMantenedor()
         {
             InitializeComponent();
+            Load += SeguiModuloMantenedor_Load;
         }
         private void SeguiModuloMantenedor_Load(object sender, EventArgs e)
         {
@@ -215,7 +216,7 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
             DataGridViewRow fila = dgvMantModulo.Rows[e.RowIndex];
 
             idModuloSeleccionado = Convert.ToInt32(fila.Cells["idModulo"].Value);
-            txCodiModulo.Text = fila.Cells["codigoModulo"].Value?.ToString() ?? string.Empty;
+            txCodiModulo.Text = fila.Cells["Codigo"].Value?.ToString() ?? string.Empty;
             txNombreMo.Text = fila.Cells["NombreModulo"].Value?.ToString() ?? string.Empty;
 
             string zona = fila.Cells["ZonaAgricola"].Value?.ToString() ?? string.Empty;

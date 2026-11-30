@@ -1,4 +1,4 @@
-﻿using CapaEntidad;
+using CapaEntidad;
 using CapaEntidad.Sub_Seguimiento;
 using CapaLogica.log_Sub_Seguimiento;
 using System;
@@ -18,6 +18,7 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
         public SeguiEvaluacion()
         {
             InitializeComponent();
+            Load += SeguiEvaluacion_Load;
         }
 
         private void SeguiEvaluacion_Load(object sender, EventArgs e)
@@ -36,7 +37,7 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
                 cbSeleccionarPro.DisplayMember = "IdProgramacion";
                 cbSeleccionarPro.ValueMember = "IdProgramacion";
                 cbSeleccionarPro.DataSource = listaProg;
-                cbSeleccionarPro.SelectedIndex = -1;
+                cbSeleccionarPro.SelectedIndex = cbSeleccionarPro.Items.Count > 0 ? 0 : -1;
             }
             catch (Exception ex)
             {
@@ -165,7 +166,7 @@ namespace MOANSO_SistemaAgricola.Sub_SeguimientoForms
 
         private void LimpiarCampos()
         {
-            cbSeleccionarPro.SelectedIndex = -1;
+            cbSeleccionarPro.SelectedIndex = cbSeleccionarPro.Items.Count > 0 ? 0 : -1;
             txPlantasEva.Clear();
             txPlantasAfec.Clear();
             txPerdidas.Clear();

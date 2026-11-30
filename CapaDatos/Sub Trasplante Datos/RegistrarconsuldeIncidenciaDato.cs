@@ -43,7 +43,7 @@ namespace CapaDatos.Sub_Trasplante_Datos
                     @estado,
                     @activo
                 )
-                RETURNING registrarconsuldeincidenciaid, fechaconsulta;";
+                RETURNING registrarconsuldeincidenciaid AS idconsulta, fechaconsulta;";
 
             DateTime fecha = consulta.fechaConsulta == default(DateTime)
                 ? DateTime.Now

@@ -33,7 +33,17 @@ namespace CapaDatos
                 throw new InvalidOperationException(
                     "Falta configurar Supabase. Defina MOANSO_SUPABASE_CONNECTION o copie Supabase.connection.example.config como Supabase.connection.config y complete sus datos locales.");
 
-            return new NpgsqlConnection(cadena);
+            // Supabase transaction pooler can close idle pooled sessions. A fresh
+            // connection avoids reusing a dead socket that fails on the first read.
+            var opciones = new NpgsqlConnectionStringBuilder(cadena)
+            {
+                Pooling = false,
+                Timeout = 20,
+                CommandTimeout = 30,
+                KeepAlive = 30
+            };
+
+            return new NpgsqlConnection(opciones.ConnectionString);
         }
 
         private static string LeerConfiguracionLocal()

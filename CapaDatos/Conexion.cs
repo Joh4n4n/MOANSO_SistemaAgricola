@@ -1,9 +1,6 @@
-﻿using Npgsql;
+﻿
+using Npgsql;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CapaDatos
 {
@@ -21,8 +18,9 @@ namespace CapaDatos
             "Port=6543;" +
             "Database=postgres;" +
             "Username=postgres.kmppednirbfscdajxtss;" +
-            "Password=TU_CONTRASEÑA;" +
-            "SSL Mode=Require;";
+            "Password=TUMISSFAVORITA;" +
+            "SSL Mode=Require;" +
+            "Trust Server Certificate=true;";
 
         public NpgsqlConnection Conectar()
         {
@@ -39,13 +37,16 @@ namespace CapaDatos
                     return true;
                 }
             }
-            catch (NpgsqlException)
+            catch (NpgsqlException ex)
             {
+                Console.WriteLine("Error de conexión: " + ex.Message);
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
                 return false;
             }
         }
     }
-
-
-
 }

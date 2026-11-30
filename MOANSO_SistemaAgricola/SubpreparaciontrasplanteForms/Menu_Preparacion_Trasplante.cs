@@ -8,14 +8,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace MOANSO_SistemaAgricola
+namespace MOANSO_SistemaAgricola.SubpreparaciontrasplanteForms
 {
-    public partial class Form1 : Form
+    public partial class Menu_Preparacion_Trasplante : Form
     {
-        public Form1()
+        public Menu_Preparacion_Trasplante()
         {
             InitializeComponent();
-            InicializarMenuFitosanidad();
         }
     }
 }

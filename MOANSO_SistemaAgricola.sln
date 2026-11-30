@@ -4,6 +4,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 VisualStudioVersion = 17.13.35931.197
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MOANSO_SistemaAgricola", "MOANSO_SistemaAgricola\MOANSO_SistemaAgricola.csproj", "{94DCC7B6-4750-437E-93E9-DB429F3AD38A}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2F3FD2C6-EF85-49EB-9DC8-64D57260EB96} = {2F3FD2C6-EF85-49EB-9DC8-64D57260EB96}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CapaEntidad", "CapaEntidad\CapaEntidad.csproj", "{6E576E07-34CB-475A-B767-90D99F3FC0FD}"
 EndProject

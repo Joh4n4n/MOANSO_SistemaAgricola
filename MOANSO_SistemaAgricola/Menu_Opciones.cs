@@ -58,5 +58,10 @@ namespace MOANSO_SistemaAgricola.SubpreparaciontrasplanteForms
             menu_Inspeccion_Tratamiento.Show();
             this.Hide();
         }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

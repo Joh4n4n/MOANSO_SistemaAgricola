@@ -327,6 +327,12 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Sub SeguimientoForms\Menu_Seguimiento.resx">
+      <DependentUpon>Menu_Seguimiento.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sub Trasplante Froms\Menu_Trasplante.resx">
+      <DependentUpon>Menu_Trasplante.cs</DependentUpon>
+    </EmbeddedResource>
     <!-- RECURSOS DE TRASPLANTES -->
     <EmbeddedResource Include="Sub Trasplante Froms\Pantalla1.resx">
       <DependentUpon>Pantalla1.cs</DependentUpon>
@@ -373,6 +379,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SubpreparaciontrasplanteForms\frmSolicitudRecurso.resx">
       <DependentUpon>frmSolicitudRecurso.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SubpreparaciontrasplanteForms\Menu_Preparacion_Trasplante.resx">
+      <DependentUpon>Menu_Preparacion_Trasplante.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
